@@ -120,7 +120,7 @@ const THUMB_WH = [
 ];
 const FLY_SHEET = "asset:img-t1.jpg";
 const FLY_ATLAS = { sw: 2604, sh: 7689, x: 2, y: 6225, w: 2600, h: 1462 };
-const FLY_MS = 11e3;
+const FLY_MS = 14e3;
 const FLY_N = 840;
 const THUMB_REC = {
   "lunar-eclipse": [0, 2, 2, 1e3, 1e3],
@@ -1033,21 +1033,30 @@ function flyEase(t) {
   const x = t < 0 ? 0 : t > 1 ? 1 : t;
   return x * x * (3 - 2 * x);
 }
-function flySpeed(t) {
-  const start = 0.12;
-  const cruise = 0.145;
-  const drift = 0.09;
-  if (t <= 0) return start;
-  if (t >= 1) return drift;
-  const up = flyEase(Math.min(1, t / 0.2));
-  const down = flyEase(Math.max(0, (t - 0.75) / 0.25));
-  const v = start + (cruise - start) * up;
-  return v + (drift - v) * down;
+function glideEase(t) {
+  const x = t < 0 ? 0 : t > 1 ? 1 : t;
+  return x * x * x * (x * (x * 6 - 15) + 10);
 }
-function flyNebScale(t) {
-  if (t <= 0) return 1;
-  if (t <= 1) return 1 + 0.12 * (0.85 * t + 0.15 * flyEase(t));
-  return 1.12 + 0.08 * (1 - Math.exp(-(t - 1) * 0.15));
+function flyStarCount() {
+  if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 600px)").matches) return 280;
+  return FLY_N;
+}
+function flyCamera(t, w, h) {
+  const e = glideEase(t);
+  const u = 1 - e;
+  const x0 = w * 0.38;
+  const y0 = -h * 0.07;
+  const bx = w * 0.04;
+  const by = h * 0.11;
+  return {
+    x: u * u * x0 + 2 * u * e * bx,
+    y: u * u * y0 + 2 * u * e * by,
+    e
+  };
+}
+function flyNebPose(t, w, h) {
+  const e = glideEase(t);
+  return { scale: 1 + 0.012 * e, x: e * w * 0.005, y: e * -h * 0.0025 };
 }
 const FLY_COLS = [
   [214, 226, 245],
@@ -1060,11 +1069,14 @@ function makeFlyStars(n) {
   for (let i = 0; i < n; i++) {
     const pick = rnd();
     const tint = pick < 0.5 ? 1 : pick < 0.78 ? 0 : 2;
+    const layerRoll = rnd();
+    const layer = layerRoll < 0.58 ? 0 : layerRoll < 0.86 ? 1 : 2;
+    const lumBase = layer === 2 ? 0.55 + rnd() * 0.45 : layer === 1 ? 0.28 + rnd() * 0.5 : 0.12 + rnd() * 0.38;
     out.push({
-      x: 0,
-      y: 0,
-      z: 0.16 + Math.pow(rnd(), 0.75) * 0.84,
-      lum: Math.pow(rnd(), 2.4) * 0.88 + 0.14,
+      u: rnd(),
+      v: rnd(),
+      layer,
+      lum: lumBase,
       tint,
       spike: 0
     });
@@ -1105,7 +1117,7 @@ function FlyIntro({ onOpenSky }) {
   const wrapRef = useRef(null);
   const canvasRef = useRef(null);
   const sheetRef = useRef(null);
-  const starsRef = useRef(makeFlyStars(FLY_N));
+  const starsRef = useRef(makeFlyStars(flyStarCount()));
   const endNow = useRef(false);
   const skipJump = useRef(0);
   const reduced0 = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1143,12 +1155,10 @@ function FlyIntro({ onOpenSky }) {
     let phaseSet = reduced;
     const stars = starsRef.current;
     const titleOn = { v: reduced };
-    const rnd = flyRand(40503 + run);
-    let fieldW = 0;
-    let fieldH = 0;
     const cores = [];
     const spikes = [];
-    const streaks = [];
+    const phone = typeof window.matchMedia === "function" && window.matchMedia("(max-width: 600px)").matches;
+    const dust = [];
     function bakePsf(size, sigma, rgb) {
       const c = document.createElement("canvas");
       c.width = size;
@@ -1209,36 +1219,46 @@ function FlyIntro({ onOpenSky }) {
       g.putImageData(img, 0, 0);
       return c;
     }
-    function bakeStreak(w, h, rgb) {
-      const c = document.createElement("canvas");
-      c.width = w;
-      c.height = h;
-      const g = c.getContext("2d");
-      if (!g) return c;
-      const img = g.createImageData(w, h);
-      const px = img.data;
-      const cx = w * 0.62;
-      const cy = (h - 1) / 2;
-      const invX = 1 / (2 * (w * 0.28) * (w * 0.28));
-      const invY = 1 / (2 * (h * 0.22) * (h * 0.22));
-      let i = 0;
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const a = Math.exp(-((x - cx) * (x - cx) * invX + (y - cy) * (y - cy) * invY));
-          px[i] = rgb[0];
-          px[i + 1] = rgb[1];
-          px[i + 2] = rgb[2];
-          px[i + 3] = Math.round(a * 255);
-          i += 4;
-        }
-      }
-      g.putImageData(img, 0, 0);
-      return c;
-    }
     for (let c = 0; c < FLY_COLS.length; c++) {
       cores.push(bakePsf(64, 6.2, FLY_COLS[c]));
       spikes.push(bakeSpikes(64, FLY_COLS[c]));
-      streaks.push(bakeStreak(48, 16, FLY_COLS[c]));
+    }
+    function bakeHaze(bw, bh, rgb, count, peak, seed) {
+      const c = document.createElement("canvas");
+      c.width = bw;
+      c.height = bh;
+      const g = c.getContext("2d");
+      if (!g) return c;
+      const rnd = flyRand(seed);
+      for (let i = 0; i < count; i++) {
+        const x = rnd() * bw;
+        const y = rnd() * bh;
+        const rx = (0.16 + rnd() * 0.34) * bw;
+        const ry = rx * (0.18 + rnd() * 0.42);
+        const rot = rnd() * Math.PI;
+        const a = peak * (0.35 + rnd() * 0.65);
+        g.save();
+        g.translate(x, y);
+        g.rotate(rot);
+        g.scale(1, ry / Math.max(1, rx));
+        const grd = g.createRadialGradient(0, 0, 0, 0, 0, rx);
+        grd.addColorStop(0, "rgba(" + rgb + "," + a.toFixed(3) + ")");
+        grd.addColorStop(1, "rgba(" + rgb + ",0)");
+        g.fillStyle = grd;
+        g.beginPath();
+        g.arc(0, 0, rx, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      return c;
+    }
+    function buildDust() {
+      if (dust.length) return;
+      const bw = phone ? 480 : 720;
+      const bh = phone ? 270 : 405;
+      dust.push({ img: bakeHaze(bw, bh, "42, 32, 26", phone ? 7 : 11, 0.72, 8101), parallax: 1.15, alpha: 0.34 });
+      dust.push({ img: bakeHaze(bw, bh, "30, 34, 42", phone ? 6 : 9, 0.62, 8102), parallax: 0.7, alpha: 0.22 });
+      if (!phone) dust.push({ img: bakeHaze(bw, bh, "126, 146, 164", 8, 0.5, 8103), parallax: 0.42, alpha: 0.13 });
     }
     function resize() {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -1249,49 +1269,7 @@ function FlyIntro({ onOpenSky }) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
     }
-    function spawnFar(st, extent) {
-      st.x = (rnd() * 2 - 1) * extent;
-      st.y = (rnd() * 2 - 1) * extent;
-      st.z = 0.9 + rnd() * 0.1;
-    }
-    function fillField(w, h, focal) {
-      if (fieldW === w && fieldH === h) return;
-      fieldW = w;
-      fieldH = h;
-      const extent = 1.2 * (Math.max(w, h) * 0.5) / focal;
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        st.x = (rnd() * 2 - 1) * extent;
-        st.y = (rnd() * 2 - 1) * extent;
-        st.z = 0.16 + Math.pow(rnd(), 0.75) * 0.84;
-      }
-    }
-    function stepStars(dt, speed, w, h, cx, cy, focal) {
-      if (dt <= 0 || speed <= 0) return;
-      const step = speed * dt;
-      const extent = 1.2 * (Math.max(w, h) * 0.5) / focal;
-      const margin = 0.12 * Math.min(w, h);
-      for (let i = 0; i < stars.length; i++) {
-        const st = stars[i];
-        st.z -= step;
-        const s = focal / Math.max(0.06, st.z);
-        const sx = cx + st.x * s;
-        const sy = cy + st.y * s;
-        if (st.z < 0.08 || sx < -margin || sx > w + margin || sy < -margin || sy > h + margin) {
-          spawnFar(st, extent);
-        }
-      }
-    }
-    function prewarm(seconds, w, h, cx, cy, focal) {
-      const dt = 1 / 60;
-      const speed = flySpeed(0.35);
-      let acc = 0;
-      while (acc < seconds) {
-        stepStars(dt, speed, w, h, cx, cy, focal);
-        acc += dt;
-      }
-    }
-    function drawNebula(cx, cy, w, h, t) {
+    function drawNebula(w, h, t) {
       const img = atlas;
       if (!flyImgReady(img)) return false;
       const crop = img.getAttribute("data-fly-crop") === "1";
@@ -1299,89 +1277,82 @@ function FlyIntro({ onOpenSky }) {
       const sy = crop ? 0 : FLY_ATLAS.y;
       const iw = crop ? img.naturalWidth : FLY_ATLAS.w;
       const ih = crop ? img.naturalHeight : FLY_ATLAS.h;
-      const scale = reduced ? 1 : flyNebScale(t);
-      const cover = Math.max(w / iw, h / ih) * scale;
+      const pose = reduced ? { scale: 1, x: 0, y: 0 } : flyNebPose(t, w, h);
+      const cover = Math.max(w / iw, h / ih) * pose.scale;
       const dw = iw * cover;
       const dh = ih * cover;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, sx, sy, iw, ih, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.drawImage(img, sx, sy, iw, ih, (w - dw) / 2 + pose.x, (h - dh) / 2 + pose.y, dw, dh);
       return true;
     }
-    function drawStars(t, w, h, cx, cy, focal, speed) {
-      const margin = 0.12 * Math.min(w, h);
+    function drawStarPass(cam, w, h, layerMin, layerMax) {
+      const margin = 0.1 * Math.min(w, h);
+      const parallax = [0.18, 0.46, 1];
+      const dprScale = w / Math.max(1, wrap.clientWidth);
       ctx.globalCompositeOperation = "lighter";
       for (let i = 0; i < stars.length; i++) {
         const st = stars[i];
-        const z = Math.max(0.06, st.z);
-        const s = focal / z;
-        const sx = cx + st.x * s;
-        const sy = cy + st.y * s;
-        if (sx < -40 || sx > w + 40 || sy < -40 || sy > h + 40) continue;
-        const dist = 0.34 + 0.66 * (1 - z);
-        const far = z > 0.8 ? flyEase((1 - z) / 0.2) : 1;
-        const near = z < 0.18 ? flyEase((z - 0.08) / 0.1) : 1;
+        if (st.layer < layerMin || st.layer > layerMax) continue;
+        const shift = parallax[st.layer] || 0.2;
+        let sx = st.u * w - cam.x * shift;
+        let sy = st.v * h - cam.y * shift;
+        sx = (sx % w + w) % w;
+        sy = (sy % h + h) % h;
         let edge = 1;
-        if (sx < margin) edge = Math.min(edge, sx / margin);
+        if (sx < margin) edge = sx / margin;
+        else if (sx > w - margin) edge = (w - sx) / margin;
         if (sy < margin) edge = Math.min(edge, sy / margin);
-        if (sx > w - margin) edge = Math.min(edge, (w - sx) / margin);
-        if (sy > h - margin) edge = Math.min(edge, (h - sy) / margin);
+        else if (sy > h - margin) edge = Math.min(edge, (h - sy) / margin);
         if (edge < 0) edge = 0;
-        const fade = st.lum * dist * far * near * edge;
-        if (fade < 0.03) continue;
+        const fade = st.lum * edge;
+        if (fade < 0.04) continue;
         const tint = st.tint;
-        const dprScale = w / Math.max(1, wrap.clientWidth);
-        const coreCss = 1.3 + 2.2 * Math.min(1, st.lum * dist);
+        const coreCss = st.layer === 0 ? 0.7 + 0.55 * st.lum : st.layer === 1 ? 1.15 + 0.85 * st.lum : 1.8 + 1.35 * st.lum;
         const basePx = coreCss * dprScale;
-        const corePx = basePx * 1.2;
-        const haloPx = basePx * 2;
-        if (speed > 0.05 && z < 0.55 && fade > 0.2) {
-          const backZ = z + speed * 0.016 * 2.2;
-          const s2 = focal / Math.max(0.06, backZ);
-          const qx = cx + st.x * s2;
-          const qy = cy + st.y * s2;
-          const dx = sx - qx;
-          const dy = sy - qy;
-          const len = Math.sqrt(dx * dx + dy * dy);
-          if (len > 1.2 && len < 12) {
-            const ang = Math.atan2(dy, dx);
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-            ctx.translate(sx, sy);
-            ctx.rotate(ang);
-            const tw = Math.max(3, Math.min(8, len + 1)) * dprScale;
-            const th = Math.max(1, basePx * 0.55);
-            ctx.globalAlpha = Math.min(0.7, fade * 0.85);
-            ctx.drawImage(streaks[tint], -tw * 0.7, -th / 2, tw, th);
-            ctx.setTransform(1, 0, 0, 1, 0, 0);
-          }
-        }
         if (st.spike) {
-          const sp = basePx * 5.5;
-          ctx.globalAlpha = Math.min(0.22, fade * 0.28);
+          const sp = basePx * 4.2;
+          ctx.globalAlpha = Math.min(0.16, fade * 0.2);
           ctx.drawImage(spikes[tint], sx - sp / 2, sy - sp / 2, sp, sp);
         }
-        ctx.globalAlpha = Math.min(0.28, fade * 0.32);
-        ctx.drawImage(cores[tint], sx - haloPx / 2, sy - haloPx / 2, haloPx, haloPx);
-        ctx.globalAlpha = Math.min(0.98, fade * 1.25);
-        ctx.drawImage(cores[tint], sx - corePx / 2, sy - corePx / 2, corePx, corePx);
+        ctx.globalAlpha = Math.min(0.22, fade * 0.28);
+        ctx.drawImage(cores[tint], sx - basePx, sy - basePx, basePx * 2, basePx * 2);
+        ctx.globalAlpha = Math.min(0.95, fade);
+        ctx.drawImage(cores[tint], sx - basePx * 0.55, sy - basePx * 0.55, basePx * 1.1, basePx * 1.1);
       }
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = "source-over";
     }
-    function draw(t, dt) {
+    function drawDust(cam, w, h) {
+      if (!dust.length) return;
+      const thin = 1 - 0.82 * cam.e;
+      const dw = w * 2.2;
+      const dh = h * 1.7;
+      for (let i = 0; i < dust.length; i++) {
+        const layer = dust[i];
+        const x = -w * 0.58 - cam.x * layer.parallax;
+        const y = -h * 0.34 - cam.y * layer.parallax;
+        ctx.globalAlpha = Math.max(0.02, layer.alpha * thin);
+        ctx.drawImage(layer.img, x, y, dw, dh);
+      }
+      ctx.globalAlpha = 1;
+    }
+    function draw(t) {
       const w = canvas.width;
       const h = canvas.height;
-      const cx = w / 2;
-      const cy = h / 2;
-      const focal = 0.72 * Math.min(w, h);
-      fillField(w, h, focal);
-      const speed = reduced ? 0 : flySpeed(t);
-      if (dt > 0) stepStars(dt, speed, w, h, cx, cy, focal);
-      ctx.fillStyle = "#000000";
+      const cam = reduced ? { x: 0, y: 0, e: 0 } : flyCamera(t, w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = "source-over";
+      ctx.fillStyle = "#05060a";
       ctx.fillRect(0, 0, w, h);
-      const ok = drawNebula(cx, cy, w, h, t);
-      if (ok) drawStars(t, w, h, cx, cy, focal, speed);
-      return ok;
+      const ok = drawNebula(w, h, t);
+      if (!ok) return false;
+      buildDust();
+      drawStarPass(cam, w, h, 0, 1);
+      drawDust(cam, w, h);
+      drawStarPass(cam, w, h, 2, 2);
+      return true;
     }
     function tick(now) {
       if (stopped) return;
@@ -1395,14 +1366,17 @@ function FlyIntro({ onOpenSky }) {
       const t = (now - start + skipJump.current) / FLY_MS;
       const dt = Math.min(0.05, (now - last) / 1e3);
       last = now;
-      draw(t, dt);
+      draw(Math.min(1, t));
       if (t > 0.82 && !titleOn.v) {
         titleOn.v = true;
         setShowTitle(true);
       }
-      if (t >= 1 && !phaseSet) {
-        phaseSet = true;
-        setPhase("done");
+      if (t >= 1) {
+        if (!phaseSet) {
+          phaseSet = true;
+          setPhase("done");
+        }
+        return;
       }
       raf = window.requestAnimationFrame(tick);
     }
@@ -1442,7 +1416,7 @@ function FlyIntro({ onOpenSky }) {
     canvas.style.opacity = "0";
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
       resize();
-      if (ready) draw(reduced ? 0 : Math.max(0, start ? (performance.now() - start + skipJump.current) / FLY_MS : 0), 0);
+      if (ready) draw(reduced ? 0 : Math.max(0, Math.min(1, start ? (performance.now() - start + skipJump.current) / FLY_MS : 0)));
     }) : null;
     if (ro) ro.observe(wrap);
     waitForFullRes().then((img) => {
@@ -1451,19 +1425,15 @@ function FlyIntro({ onOpenSky }) {
       atlas = img;
       ready = true;
       resize();
-      const w = canvas.width;
-      const h = canvas.height;
-      fillField(w, h, 0.72 * Math.min(w, h));
-      if (!reduced) prewarm(4.8, w, h, w / 2, h / 2, 0.72 * Math.min(w, h));
       if (reduced || endNow.current) {
-        draw(reduced ? 0 : 1, 0);
+        draw(reduced ? 0 : 1);
         canvas.style.opacity = "1";
         setShowTitle(true);
         setPhase("done");
         if (!reduced) raf = window.requestAnimationFrame(tick);
         return;
       }
-      draw(0, 0);
+      draw(0);
       canvas.style.opacity = "1";
       raf = window.requestAnimationFrame(tick);
     });
@@ -1481,7 +1451,7 @@ function FlyIntro({ onOpenSky }) {
   function replay() {
     endNow.current = false;
     skipJump.current = 0;
-    starsRef.current = makeFlyStars(FLY_N);
+    starsRef.current = makeFlyStars(flyStarCount());
     setShowTitle(false);
     setPhase("play");
     setRun((n) => n + 1);
