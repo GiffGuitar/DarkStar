@@ -527,6 +527,39 @@ const FAMILY = {
   m31: ["m31-13h", "m31"],
   "m31-13h": ["m31-13h", "m31"]
 };
+const LOGS_LIVE = false;
+const VERSION_LABELS = {
+  "soul-foraxx": "Featured (2025)",
+  soul: "Nov 2026",
+  "soul-part": "Part of the Soul"
+};
+function versionLabel(im) {
+  if (!im) return "";
+  if (VERSION_LABELS[im.id]) return VERSION_LABELS[im.id];
+  if (im.role === "featured-default") return "Featured";
+  const year = im.dor && String(im.dor).slice(0, 4);
+  return year && /^\d{4}$/.test(year) ? year : im.name;
+}
+function versionRow(img, go) {
+  const family = FAMILY[img.id] || [];
+  if (family.length < 2) return null;
+  return /* @__PURE__ */ React.createElement("div", { className: "dso-ver-row", role: "group", "aria-label": "Versions of this object" }, family.map((id) => {
+    const it = BY_ID[id];
+    if (!it) return null;
+    const label = versionLabel(it);
+    if (id === img.id) {
+      return /* @__PURE__ */ React.createElement("span", { key: id, className: "dso-ver-pill is-current", "aria-current": "true" }, label);
+    }
+    return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", className: "dso-ver-pill", onClick: () => go({ v: "image", id }) }, label);
+  }));
+}
+function versionNote(it) {
+  const family = FAMILY[it.id] || [];
+  if (family.length < 2) return null;
+  const idx = family.indexOf(it.id);
+  if (idx < 0) return null;
+  return /* @__PURE__ */ React.createElement("span", { className: "dso-gal-tag dso-gal-versions" }, idx + 1 + " of " + family.length + " versions");
+}
 function groupOf(im) {
   if (!im.sky) return "solar";
   const t = im.type.toLowerCase();
@@ -1571,7 +1604,7 @@ function SoulWash() {
   return /* @__PURE__ */ React.createElement("div", { className: "dso-gal-wash", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("img", { src: SOUL_WASH_SRC, alt: "" }), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-vignette" }));
 }
 function logLedger(rows, go) {
-  return /* @__PURE__ */ React.createElement("div", { className: "dso-ledger" }, rows.map((l) => /* @__PURE__ */ React.createElement("article", { className: "dso-log-row", key: l.file }, /* @__PURE__ */ React.createElement("div", { className: "dso-log-date" }, showDate(l.date)), /* @__PURE__ */ React.createElement("div", { className: "dso-log-names" }, l.targets.map((id) => BY_ID[id] ? BY_ID[id].name : id).join("; ")), /* @__PURE__ */ React.createElement("dl", { className: "dso-fields" }, /* @__PURE__ */ React.createElement("dt", null, "Log"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement(Button, { label: l.file, onClick: () => go({ v: "log", id: l.file }) }))))));
+  return /* @__PURE__ */ React.createElement("div", { className: "dso-ledger" }, rows.map((l) => /* @__PURE__ */ React.createElement("article", { className: "dso-log-row", key: l.file }, /* @__PURE__ */ React.createElement("div", { className: "dso-log-date" }, showDate(l.date)), /* @__PURE__ */ React.createElement("div", { className: "dso-log-names" }, l.targets.map((id) => BY_ID[id] ? BY_ID[id].name : id).join("; ")), LOGS_LIVE ? /* @__PURE__ */ React.createElement("dl", { className: "dso-fields" }, /* @__PURE__ */ React.createElement("dt", null, "Log"), /* @__PURE__ */ React.createElement("dd", null, /* @__PURE__ */ React.createElement(Button, { label: l.file, onClick: () => go({ v: "log", id: l.file }) }))) : /* @__PURE__ */ React.createElement("p", { className: "dso-logs-coming" }, "Logs coming"))));
 }
 function galleryCard(it, go) {
   return /* @__PURE__ */ React.createElement(
@@ -1589,7 +1622,7 @@ function galleryCard(it, go) {
         }
       }
     },
-    /* @__PURE__ */ React.createElement("div", { className: "dso-gal-media" }, it.role === "featured-default" ? /* @__PURE__ */ React.createElement("span", { className: "dso-gal-tag", style: { background: "rgba(10,12,16,0.75)", color: "#f3ead0" } }, "Featured") : null, it.role === "alternate" ? /* @__PURE__ */ React.createElement("span", { className: "dso-gal-tag", style: { background: "rgba(10,12,16,0.75)", color: "#f3ead0" } }, "Alternate") : null, frame(it, "thumb")),
+    /* @__PURE__ */ React.createElement("div", { className: "dso-gal-media" }, it.role === "featured-default" ? /* @__PURE__ */ React.createElement("span", { className: "dso-gal-tag", style: { background: "rgba(10,12,16,0.75)", color: "#f3ead0" } }, "Featured") : null, it.role === "alternate" ? /* @__PURE__ */ React.createElement("span", { className: "dso-gal-tag", style: { background: "rgba(10,12,16,0.75)", color: "#f3ead0" } }, "Alternate") : null, versionNote(it), frame(it, "thumb")),
     /* @__PURE__ */ React.createElement("div", { className: "dso-gal-cap" }, /* @__PURE__ */ React.createElement("h2", { className: "dso-gal-name" }, it.name), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-cat" }, it.catalog))
   );
 }
@@ -2272,7 +2305,6 @@ function App() {
     )), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Fifty-six curated stills. Lunar, planetary, comet, and eclipse images are grouped in the Solar System section. Saturn, the white-light Sun, and the April 8, 2024 total solar eclipse from Carmel, Indiana, are in that section and are not marked on the sky map. The sky map uses the 33-hour Andromeda image and the one 29-hour Triangulum image (M33_Subselect). Soul still has more than one version, with a featured default marked until a final choice is made. Alternates are labeled."), filter !== "all" ? /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Showing ", visible.length, " of ", IMAGES.length, ".") : null, filter !== "solar" ? /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, visible.filter((it) => groupOf(it) !== "solar").map((it) => galleryCard(it, go))) : null, filter === "all" || filter === "solar" ? /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", { className: "dso-gal-subhead" }, "Solar System"), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Lunar, planetary, comet, and eclipse images from the gallery, grouped here. These objects are not marked on the sky map because they have no fixed sky position."), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, IMAGES.filter((it) => groupOf(it) === "solar").map((it) => galleryCard(it, go)))) : null));
   } else if (cur.v === "image" && img) {
     const logs = img.log ? img.log.split(";").map((s) => s.trim()).filter(Boolean) : [];
-    const family = FAMILY[img.id] || [];
     const idx = IMAGES.findIndex((x) => x.id === img.id);
     const prevI = idx > 0 ? IMAGES[idx - 1] : void 0;
     const nextI = idx >= 0 && idx < IMAGES.length - 1 ? IMAGES[idx + 1] : void 0;
@@ -2305,14 +2337,10 @@ function App() {
           }
         },
         img.name
-      )), /* @__PURE__ */ React.createElement(Section, { heading: img.name }, img.role === "featured-default" ? /* @__PURE__ */ React.createElement(Status, { tone: "success" }, "Featured version") : null, img.role === "alternate" ? /* @__PURE__ */ React.createElement(Status, { tone: "accent" }, "Alternate version") : null, /* @__PURE__ */ React.createElement(Properties, { items: props }), /* @__PURE__ */ React.createElement(Text, null, draftStory(img)), img.logNote ? /* @__PURE__ */ React.createElement(Text, null, img.logNote) : null), logs.length ? /* @__PURE__ */ React.createElement(Section, { heading: "Imaging logs" }, logs.map((fn) => /* @__PURE__ */ React.createElement(Button, { key: fn, label: fn, onClick: () => go({ v: "log", id: fn }) }))) : null, family.length > 1 ? /* @__PURE__ */ React.createElement(Section, { heading: "Other versions of this object" }, /* @__PURE__ */ React.createElement(Text, null, "A featured version is shown by default; other versions are listed here."), family.filter((id) => id !== img.id).map((id) => {
-        const it = BY_ID[id];
-        if (!it) return null;
-        return /* @__PURE__ */ React.createElement(Button, { key: id, label: it.name, onClick: () => go({ v: "image", id }) });
-      })) : null, img.astrobin ? /* @__PURE__ */ React.createElement(Section, { heading: "AstroBin" }, /* @__PURE__ */ React.createElement(Text, null, img.astrobin)) : null, /* @__PURE__ */ React.createElement(Section, { heading: "Continue" }, prevI ? /* @__PURE__ */ React.createElement(Button, { label: "Previous: " + prevI.name, onClick: () => setStack([{ v: "image", id: prevI.id }]) }) : null, nextI ? /* @__PURE__ */ React.createElement(Button, { label: "Next: " + nextI.name, onClick: () => setStack([{ v: "image", id: nextI.id }]) }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Back to gallery", onClick: () => jump({ v: "gallery" }) })))
+      )), versionRow(img, go), /* @__PURE__ */ React.createElement(Section, { heading: img.name }, img.role === "featured-default" ? /* @__PURE__ */ React.createElement(Status, { tone: "success" }, "Featured version") : null, img.role === "alternate" ? /* @__PURE__ */ React.createElement(Status, { tone: "accent" }, "Alternate version") : null, /* @__PURE__ */ React.createElement(Properties, { items: props }), /* @__PURE__ */ React.createElement(Text, null, draftStory(img)), img.logNote ? /* @__PURE__ */ React.createElement(Text, null, img.logNote) : null), logs.length ? /* @__PURE__ */ React.createElement(Section, { heading: "Imaging logs" }, LOGS_LIVE ? logs.map((fn) => /* @__PURE__ */ React.createElement(Button, { key: fn, label: fn, onClick: () => go({ v: "log", id: fn }) })) : /* @__PURE__ */ React.createElement("p", { className: "dso-logs-coming" }, "Logs coming")) : null, img.astrobin ? /* @__PURE__ */ React.createElement(Section, { heading: "AstroBin" }, /* @__PURE__ */ React.createElement(Text, null, img.astrobin)) : null, /* @__PURE__ */ React.createElement(Section, { heading: "Continue" }, prevI ? /* @__PURE__ */ React.createElement(Button, { label: "Previous: " + prevI.name, onClick: () => setStack([{ v: "image", id: prevI.id }]) }) : null, nextI ? /* @__PURE__ */ React.createElement(Button, { label: "Next: " + nextI.name, onClick: () => setStack([{ v: "image", id: nextI.id }]) }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Back to gallery", onClick: () => jump({ v: "gallery" }) })))
     );
   } else if (cur.v === "logs") {
-    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" }, /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "These are the date-matched logs that go with the gallery images. Every sky-map target now has a linked log, including the Western Veil (both nights, 7 and 8 Sep 2025) and the Lion (1 Oct 2025) after the typo filenames were corrected on WGSASTRO on 28 Nov 2026. Where an original-log render exists, it is named on the log page."), logLedger(PRIMARY, go)), /* @__PURE__ */ React.createElement(Section, { heading: "Earlier sessions", collapsible: true, defaultOpen: false }, /* @__PURE__ */ React.createElement(Text, null, "Other log filenames that name a site target but are not the linked log for the current gallery image. Unparsed filename dates are not guessed."), logLedger(EARLIER, go)))));
+    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" }, /* @__PURE__ */ React.createElement("p", { className: "dso-logs-note" }, "Imaging logs are being converted; links will appear here as they're ready."), /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "These are the date-matched logs that go with the gallery images. Every sky-map target now has a linked log, including the Western Veil (both nights, 7 and 8 Sep 2025) and the Lion (1 Oct 2025) after the typo filenames were corrected on WGSASTRO on 28 Nov 2026. Where an original-log render exists, it is named on the log page."), logLedger(PRIMARY, go)), /* @__PURE__ */ React.createElement(Section, { heading: "Earlier sessions", collapsible: true, defaultOpen: false }, /* @__PURE__ */ React.createElement(Text, null, "Other log filenames that name a site target but are not the linked log for the current gallery image. Unparsed filename dates are not guessed."), logLedger(EARLIER, go)))));
   } else if (cur.v === "log" && log) {
     body = pageGrid(
       /* @__PURE__ */ React.createElement(Section, { heading: log.file }, /* @__PURE__ */ React.createElement(

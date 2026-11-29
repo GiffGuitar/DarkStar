@@ -743,6 +743,72 @@
       background-color: rgba(10, 14, 26, 0.92) !important;
     }
   }
+  .dso-ver-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0 4px;
+  }
+  html.dso-bg-site #root .dso-ver-pill,
+  html.dso-bg-logs #root .dso-ver-pill,
+  html.dso-bg-gallery #root .dso-ver-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.75) !important;
+    background: rgba(10, 14, 26, 0.82) !important;
+    background-color: rgba(10, 14, 26, 0.82) !important;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    font: 600 15px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: none !important;
+  }
+  html.dso-bg-site #root .dso-ver-pill.is-current,
+  html.dso-bg-logs #root .dso-ver-pill.is-current,
+  html.dso-bg-gallery #root .dso-ver-pill.is-current {
+    background: #d4af37 !important;
+    background-color: #d4af37 !important;
+    color: #141820 !important;
+    -webkit-text-fill-color: #141820 !important;
+    border-color: #d4af37 !important;
+    cursor: default;
+  }
+  html.dso-bg-gallery #root .dso-gal-tag,
+  html.dso-bg-site #root .dso-gal-tag,
+  html.dso-bg-logs #root .dso-gal-tag {
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    background: rgba(10, 12, 16, 0.75) !important;
+    background-color: rgba(10, 12, 16, 0.75) !important;
+  }
+  html.dso-bg-gallery #root .dso-gal-versions,
+  html.dso-bg-site #root .dso-gal-versions {
+    left: auto;
+    right: 8px;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+  html.dso-bg-site #root .dso-logs-coming,
+  html.dso-bg-logs #root .dso-logs-coming,
+  html.dso-bg-gallery #root .dso-logs-coming {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.4;
+    color: #a8a297 !important;
+    -webkit-text-fill-color: #a8a297 !important;
+  }
+  html.dso-bg-logs #root .dso-logs-note,
+  html.dso-bg-site #root .dso-logs-note {
+    margin: 0 0 16px;
+    font-size: 16px;
+    line-height: 1.45;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+  }
 </style>
 </head>
 <body>
