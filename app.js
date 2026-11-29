@@ -1084,14 +1084,19 @@ function makeFlyStars(n) {
   if (b >= 0) out[b].spike = 1;
   return out;
 }
+function flyImgReady(im) {
+  if (!im || !im.complete || !im.naturalWidth) return false;
+  if (im.getAttribute("data-fly-crop") === "1") return true;
+  return im.naturalWidth >= FLY_ATLAS.sw;
+}
 function findImg(node) {
   if (!node) return null;
-  if (node.tagName === "IMG") return node;
+  if (node.tagName === "IMG" && flyImgReady(node)) return node;
   const list = node.querySelectorAll("img");
   let best = null;
   for (let i = 0; i < list.length; i++) {
     const im = list[i];
-    if (im.naturalWidth >= FLY_ATLAS.sw) return im;
+    if (flyImgReady(im)) return im;
     if (!best || im.naturalWidth > best.naturalWidth) best = im;
   }
   return best;
@@ -1111,7 +1116,7 @@ function FlyIntro({ onOpenSky }) {
   useEffect(() => {
     if (typeof document === "undefined") return;
     const id = "dso-fly-css";
-    const css = ".dso-fly{width:100%;aspect-ratio:16/9;background:#000;position:relative;overflow:hidden}.dso-fly canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}.dso-fly-load{position:absolute;width:0;height:0;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none}.dso-fly-ui{position:absolute;z-index:3}@media (max-width:1100px){.dso-fly{aspect-ratio:4/3}}";
+    const css = ".dso-fly{width:100%;height:100%;background:transparent;position:absolute;inset:0;overflow:hidden}.dso-fly canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;transition:opacity .7s ease}.dso-fly-load{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}.dso-fly-ui{position:absolute;top:12px;right:16px;z-index:3;pointer-events:auto}";
     let s = document.getElementById(id);
     if (!s) {
       s = document.createElement("style");
@@ -1288,16 +1293,19 @@ function FlyIntro({ onOpenSky }) {
     }
     function drawNebula(cx, cy, w, h, t) {
       const img = atlas;
-      if (!img || img.naturalWidth < FLY_ATLAS.sw) return false;
-      const iw = FLY_ATLAS.w;
-      const ih = FLY_ATLAS.h;
+      if (!flyImgReady(img)) return false;
+      const crop = img.getAttribute("data-fly-crop") === "1";
+      const sx = crop ? 0 : FLY_ATLAS.x;
+      const sy = crop ? 0 : FLY_ATLAS.y;
+      const iw = crop ? img.naturalWidth : FLY_ATLAS.w;
+      const ih = crop ? img.naturalHeight : FLY_ATLAS.h;
       const scale = reduced ? 1 : flyNebScale(t);
       const cover = Math.max(w / iw, h / ih) * scale;
       const dw = iw * cover;
       const dh = ih * cover;
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, FLY_ATLAS.x, FLY_ATLAS.y, iw, ih, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.drawImage(img, sx, sy, iw, ih, cx - dw / 2, cy - dh / 2, dw, dh);
       return true;
     }
     function drawStars(t, w, h, cx, cy, focal, speed) {
@@ -1414,7 +1422,7 @@ function FlyIntro({ onOpenSky }) {
             return;
           }
           const img = findImg(sheetRef.current);
-          if (img && img.complete && img.naturalWidth >= FLY_ATLAS.sw) {
+          if (flyImgReady(img)) {
             finish(img);
             return;
           }
@@ -1439,7 +1447,7 @@ function FlyIntro({ onOpenSky }) {
     if (ro) ro.observe(wrap);
     waitForFullRes().then((img) => {
       if (stopped) return;
-      if (!img || img.naturalWidth < FLY_ATLAS.sw) return;
+      if (!flyImgReady(img)) return;
       atlas = img;
       ready = true;
       resize();
@@ -1486,7 +1494,7 @@ function FlyIntro({ onOpenSky }) {
     letterSpacing: "0.04em",
     textShadow: "0 1px 6px rgba(0,0,0,0.9)"
   };
-  return /* @__PURE__ */ React.createElement("div", { className: "dso-fly", ref: wrapRef, style: { width: "100%", aspectRatio: "16 / 9", backgroundColor: "#000000", position: "relative", overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { className: "dso-hero-still" }, /* @__PURE__ */ React.createElement("div", { className: "dso-hero-cover" }, atlasWindow(FLY_SHEET, FLY_ATLAS.sw, FLY_ATLAS.sh, FLY_ATLAS.x, FLY_ATLAS.y, FLY_ATLAS.w, FLY_ATLAS.h, "The Soul Nebula"))), /* @__PURE__ */ React.createElement("div", { className: "dso-fly-load", ref: sheetRef, style: { position: "absolute", width: 0, height: 0, overflow: "hidden", opacity: 0, visibility: "hidden", pointerEvents: "none" }, "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Image, { src: FLY_SHEET, alt: "The Soul Nebula, used in the home entry animation.", width: "1", ratio: "2604/7689" })), /* @__PURE__ */ React.createElement("canvas", { ref: canvasRef, style: { position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", zIndex: 1, opacity: 0 } }), /* @__PURE__ */ React.createElement("div", { className: "dso-fly-ui", style: { position: "absolute", top: 12, right: 16, zIndex: 3, display: "flex", gap: 16 } }, phase === "play" && !reduced ? /* @__PURE__ */ React.createElement("span", { role: "button", tabIndex: 0, onClick: skip, onKeyDown: (e) => {
+  return /* @__PURE__ */ React.createElement("div", { className: "dso-fly", ref: wrapRef, style: { width: "100%", height: "100%", backgroundColor: "transparent", position: "absolute", inset: 0, overflow: "hidden" } }, /* @__PURE__ */ React.createElement("div", { className: "dso-fly-load", ref: sheetRef, style: { position: "absolute", width: 1, height: 1, overflow: "hidden", opacity: 0, pointerEvents: "none" }, "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("picture", null, /* @__PURE__ */ React.createElement("source", { type: "image/webp", srcSet: typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 700px)").matches ? "hero/fly-1300.webp" : "hero/fly-2600.webp" }), /* @__PURE__ */ React.createElement("img", { "data-fly-crop": "1", alt: "", decoding: "async", src: typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width: 700px)").matches ? "hero/fly-1300.jpg" : "hero/fly-2600.jpg" }))), /* @__PURE__ */ React.createElement("canvas", { ref: canvasRef, style: { position: "absolute", inset: 0, width: "100%", height: "100%", display: "block", zIndex: 1, opacity: 0 } }), /* @__PURE__ */ React.createElement("div", { className: "dso-fly-ui", style: { position: "absolute", top: 12, right: 16, zIndex: 3, display: "flex", gap: 16 } }, phase === "play" && !reduced ? /* @__PURE__ */ React.createElement("span", { role: "button", tabIndex: 0, onClick: skip, onKeyDown: (e) => {
     if (e.key === "Enter" || e.key === " ") skip();
   }, style: ctrl }, "Skip") : null, phase === "done" && !reduced ? /* @__PURE__ */ React.createElement("span", { role: "button", tabIndex: 0, onClick: replay, onKeyDown: (e) => {
     if (e.key === "Enter" || e.key === " ") replay();
@@ -1619,43 +1627,32 @@ function App() {
   const [filter, setFilter] = useState("all");
   const [equipFocus, setEquipFocus] = useState(null);
   const [returnHist, setReturnHist] = useState([]);
-  const [homeSky, setHomeSky] = useState(false);
+  const [showFly, setShowFly] = useState(false);
   const cur = stack[stack.length - 1];
-  useEffect(() => {
-    if (cur.v !== "home" && homeSky) setHomeSky(false);
-  }, [cur.v, homeSky]);
   useEffect(() => {
     const home = cur.v === "home";
     const root = document.documentElement;
-    root.classList.toggle("dso-home-hero", home && !homeSky);
-    root.classList.toggle("dso-home-open", home && !!homeSky);
+    root.classList.toggle("dso-home-hero", home);
     root.classList.toggle("dso-not-home", !home);
-  }, [cur.v, homeSky]);
-  useEffect(() => {
-    const btn = document.getElementById("dso-open-sky");
-    const open = () => {
-      window.__dsoOpenSky = true;
-      if (cur.v === "home") setHomeSky(true);
-    };
-    if (btn) btn.addEventListener("click", open);
-    if (window.__dsoOpenSky && cur.v === "home") setHomeSky(true);
-    return () => { if (btn) btn.removeEventListener("click", open); };
+    root.classList.remove("dso-home-open");
   }, [cur.v]);
   useEffect(() => {
-    if (cur.v !== "home" || !homeSky) return;
-    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let cancelled = false;
-    const run = () => {
-      if (cancelled) return;
-      const el = document.getElementById("dso-home-sky");
-      if (el && typeof el.scrollIntoView === "function") el.scrollIntoView({ block: "start", behavior: reduced ? "auto" : "smooth" });
+    if (cur.v !== "home") return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let cancel = false;
+    const start = () => {
+      if (!cancel) setShowFly(true);
     };
-    const raf = window.requestAnimationFrame(() => window.requestAnimationFrame(run));
+    let idle = 0;
+    let timer = 0;
+    if (window.requestIdleCallback) idle = window.requestIdleCallback(start, { timeout: 700 });
+    else timer = window.setTimeout(start, 250);
     return () => {
-      cancelled = true;
-      window.cancelAnimationFrame(raf);
+      cancel = true;
+      if (idle && window.cancelIdleCallback) window.cancelIdleCallback(idle);
+      if (timer) window.clearTimeout(timer);
     };
-  }, [cur.v, homeSky]);
+  }, [cur.v]);
   useEffect(() => {
     if (typeof window === "undefined") return;
     const want = dsoSerialize(cur);
@@ -1676,7 +1673,11 @@ function App() {
       });
     };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("hashchange", onPop);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("hashchange", onPop);
+    };
   }, []);
   const theme = useGrokTheme();
   const topRef = useRef(null);
@@ -2082,7 +2083,7 @@ function App() {
   )))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, mapTip ? mapTip.names.join(", ") + ". Tap the marker to open its page." : "Tap a gold marker to open that image. The name and equipment appear here on hover or focus."), tipIm && (tipIm.gear || tipIm.filter) ? /* @__PURE__ */ React.createElement(Text, null, "Equipment: ", tipIm.gear ? gearLinks(tipIm.gear, goEquip) : "not recorded", tipIm.filter ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 Filter: ", gearLinks(tipIm.filter, goEquip)) : null) : null);
   let body = null;
   if (cur.v === "home") {
-    body = homeSky ? /* @__PURE__ */ React.createElement("div", { className: "dso-light", id: "dso-home-sky" }, null, /* @__PURE__ */ React.createElement(Section, { heading: "The sky map" }, skyChart, mapCaption)) : null;
+    body = showFly ? /* @__PURE__ */ React.createElement(FlyIntro, { onOpenSky: () => jump({ v: "skymap" }) }) : null;
   } else if (cur.v === "skymap") {
     body = /* @__PURE__ */ React.createElement(Section, { heading: "Sky Map" }, /* @__PURE__ */ React.createElement(Text, null, "Tap a gold marker to open that image. Where more than one image shares a marker, or two markers sit close together, choose from the list."), skyChart, mapCaption);
   } else if (cur.v === "gallery") {

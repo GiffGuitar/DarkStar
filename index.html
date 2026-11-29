@@ -253,19 +253,36 @@
     width: 100%;
     height: 100%;
   }
-  .dso-fly canvas {
-    opacity: 0 !important;
-    z-index: 0 !important;
+  html.dso-home-hero .dso-fly {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+    max-width: none !important;
+    margin: 0 !important;
+    aspect-ratio: auto !important;
+    background: transparent !important;
+    z-index: 2;
+    pointer-events: none;
   }
-  .dso-fly-ui {
-    visibility: hidden !important;
-    pointer-events: none !important;
+  html.dso-home-hero .dso-fly canvas {
+    opacity: 0;
+    z-index: 1 !important;
+    transition: opacity 0.7s ease;
   }
-  .dso-hero-panel {
-    opacity: 1 !important;
+  html.dso-home-hero .dso-fly-ui {
+    visibility: visible !important;
     pointer-events: auto !important;
-    z-index: 3;
-    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+    z-index: 6;
+  }
+  html.dso-home-hero .dso-fly .dso-hero-panel {
+    display: none !important;
+  }
+  @media (max-width: 600px) {
+    html.dso-home-hero .dso-fly-ui { top: 58px !important; }
   }
   html.dso-bg-site #root .dso-hero-panel button {
     background: #d4af37 !important;
@@ -344,7 +361,7 @@
   #dso-static-hero {
     position: fixed;
     inset: 0;
-    z-index: 1;
+    z-index: auto;
     overflow: hidden;
     background: #07080d center / cover no-repeat;
     background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDGs7XzmG7GKkksCs6AHIY4xUNtLtBycGpWumZSAfmXoarSxNnfyG3lm0TYTDD2qqY2zgjBqxCwZ/3jtnrxVi9nj+z5RPmxjNNpbkpu9jOzSZwwoopFEomZDletNllaXG6iilYLn//Z");
@@ -378,13 +395,14 @@
     height: 100%;
     object-fit: cover;
     display: block;
+    z-index: 1;
   }
   #dso-static-hero .dso-hero-copy {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 2;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -420,6 +438,10 @@
     padding: 12px 22px;
     border-radius: 999px;
     box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
   }
   @media (max-width: 600px) {
     #dso-hero-title {
@@ -442,18 +464,11 @@
   <div class="dso-hero-copy">
     <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
     <p class="dso-hero-sub">On Becky's Creek</p>
-    <button id="dso-open-sky" type="button">Open Sky Map</button>
+    <a id="dso-open-sky" href="#/skymap">Open Sky Map</a>
   </div>
 </div>
 <div id="dso-error">Sorry, this page could not load. Please reload.</div>
 <div id="root"></div>
-<script>
-document.getElementById("dso-open-sky").addEventListener("click", function () {
-  window.__dsoOpenSky = true;
-  document.documentElement.classList.add("dso-home-open");
-  document.documentElement.classList.remove("dso-home-hero");
-});
-</script>
 <script type="module">
 const META = {"eq-30f4.jpg": {"width": 1848, "height": 1175}, "eq-am5.jpg": {"width": 3024, "height": 4032}, "eq-asi2600.jpg": {"width": 2056, "height": 3163}, "eq-asiair.jpg": {"width": 2469, "height": 1612}, "eq-askar.jpg": {"width": 3024, "height": 4032}, "eq-at72.jpg": {"width": 4032, "height": 3024}, "eq-c8.jpg": {"width": 3024, "height": 4032}, "eq-eaf.jpg": {"width": 3024, "height": 4032}, "home-map-hero.jpg": {"width": 5206, "height": 6054}, "img-h3.jpg": {"width": 5206, "height": 3482}, "img-h4.jpg": {"width": 5206, "height": 5216}, "img-h5.jpg": {"width": 5206, "height": 8764}, "img-h6.jpg": {"width": 5206, "height": 7939}, "img-solar.jpg": {"width": 5206, "height": 8254}, "img-t1.jpg": {"width": 2604, "height": 7689}, "leo-triplet.jpg": {"width": 5183, "height": 8578}, "nexstar6se.jpg": {"width": 3024, "height": 4032}, "site-heroes.jpg": {"width": 5206, "height": 7808}, "site-thumbs.jpg": {"width": 2006, "height": 12800}, "sky-map-base.jpg": {"width": 3600, "height": 1800}};
 const assets = {};
