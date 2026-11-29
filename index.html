@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dark Star Observatory</title>
+<meta name="description" content="Dark Star Observatory: astrophotography gallery, sky map, imaging logs, and equipment."/>
+<meta name="theme-color" content="#141820"/>
+<link rel="icon" href="data:,"/>
+<style>
+  html,body,#root{margin:0;padding:0;min-height:100%;background:#141820;color:#F3E9D2;}
+  #dso-loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:15px/1.4 system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#cfc6ae;background:#141820;}
+  #dso-error{display:none;position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#2a1414;color:#f3e9d2;padding:12px 16px;font:13px/1.4 system-ui,sans-serif;}
+</style>
+</head>
+<body>
+<div id="dso-loading">Dark Star Observatory</div>
+<div id="dso-error">Sorry, this page could not load. Please reload.</div>
+<div id="root"></div>
+<script type="module">
+const META = {"eq-30f4.jpg": {"width": 1848, "height": 1175}, "eq-am5.jpg": {"width": 3024, "height": 4032}, "eq-asi2600.jpg": {"width": 2056, "height": 3163}, "eq-asiair.jpg": {"width": 2469, "height": 1612}, "eq-askar.jpg": {"width": 3024, "height": 4032}, "eq-at72.jpg": {"width": 4032, "height": 3024}, "eq-c8.jpg": {"width": 3024, "height": 4032}, "eq-eaf.jpg": {"width": 3024, "height": 4032}, "home-map-hero.jpg": {"width": 5206, "height": 6054}, "img-h3.jpg": {"width": 5206, "height": 3482}, "img-h4.jpg": {"width": 5206, "height": 5216}, "img-h5.jpg": {"width": 5206, "height": 8764}, "img-h6.jpg": {"width": 5206, "height": 7939}, "img-solar.jpg": {"width": 5206, "height": 8254}, "img-t1.jpg": {"width": 2604, "height": 7689}, "leo-triplet.jpg": {"width": 5183, "height": 8578}, "nexstar6se.jpg": {"width": 3024, "height": 4032}, "site-heroes.jpg": {"width": 5206, "height": 7808}, "site-thumbs.jpg": {"width": 2006, "height": 12800}, "sky-map-base.jpg": {"width": 3600, "height": 1800}};
+const assets = {};
+for (const name of Object.keys(META)) assets[name] = new URL("assets/" + name, document.baseURI).href;
+window.__cursorCanvas = {
+  state: new Map(),
+  data: new Map(),
+  reportError(message, phase) { console.warn("render issue [" + phase + "]: " + message); }
+};
+window.__cursorCanvas.state.set("assets", assets);
+window.__cursorCanvas.state.set("assetMeta", META);
+try {
+  const { mountCanvas } = await import("./runtime.js");
+  await mountCanvas(new URL("./app.js", import.meta.url).href);
+  window.__mounted = true;
+} catch (e) {
+  window.__mounted = false;
+  document.getElementById("dso-error").style.display = "block";
+  console.error(e);
+} finally {
+  const l = document.getElementById("dso-loading");
+  if (l) l.remove();
+}
+</script>
+</body>
+</html>
