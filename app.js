@@ -2035,6 +2035,7 @@ function App() {
     mapTip ? /* @__PURE__ */ React.createElement(
       "div",
       {
+        className: "dso-map-tip",
         style: {
           position: "absolute",
           left: mapTip.x + "%",
@@ -2054,6 +2055,7 @@ function App() {
       /* @__PURE__ */ React.createElement(
         "div",
         {
+          className: "dso-map-tip-name",
           style: {
             color: "#f3ead0",
             fontFamily: theme.font.family,
@@ -2067,7 +2069,7 @@ function App() {
     ) : null
   ));
   const mapChoices = mapPick ? choicesOf(mapPick) : [];
-  const mapCaption = mapChoices.length > 1 ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Several images sit on this part of the sky. Choose one:"), mapChoices.map((m) => /* @__PURE__ */ React.createElement(
+  const mapCaption = mapChoices.length > 1 ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Several images sit on this part of the sky. Choose one:"), /* @__PURE__ */ React.createElement("div", { className: "dso-map-choices" }, mapChoices.map((m) => /* @__PURE__ */ React.createElement(
     Button,
     {
       key: m.id,
@@ -2077,7 +2079,7 @@ function App() {
         go({ v: "image", id: m.id });
       }
     }
-  ))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, mapTip ? mapTip.names.join(", ") + ". Tap the marker to open its page." : "Tap a gold marker to open that image. The name and equipment appear here on hover or focus."), tipIm && (tipIm.gear || tipIm.filter) ? /* @__PURE__ */ React.createElement(Text, null, "Equipment: ", tipIm.gear ? gearLinks(tipIm.gear, goEquip) : "not recorded", tipIm.filter ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 Filter: ", gearLinks(tipIm.filter, goEquip)) : null) : null);
+  )))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, mapTip ? mapTip.names.join(", ") + ". Tap the marker to open its page." : "Tap a gold marker to open that image. The name and equipment appear here on hover or focus."), tipIm && (tipIm.gear || tipIm.filter) ? /* @__PURE__ */ React.createElement(Text, null, "Equipment: ", tipIm.gear ? gearLinks(tipIm.gear, goEquip) : "not recorded", tipIm.filter ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 Filter: ", gearLinks(tipIm.filter, goEquip)) : null) : null);
   let body = null;
   if (cur.v === "home") {
     body = homeSky ? /* @__PURE__ */ React.createElement("div", { className: "dso-light", id: "dso-home-sky" }, null, /* @__PURE__ */ React.createElement(Section, { heading: "The sky map" }, skyChart, mapCaption)) : null;
