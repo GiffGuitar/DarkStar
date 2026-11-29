@@ -12,6 +12,7 @@
 </script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="preload" as="image" href="hero/dso-logo.svg" fetchpriority="high"/>
 <link rel="preload" as="image" fetchpriority="high" type="image/avif" imagesizes="100vw" imagesrcset="hero/soul-828.avif 828w, hero/soul-1170.avif 1170w, hero/soul-1280.avif 1280w, hero/soul-1920.avif 1920w, hero/soul-2560.avif 2560w"/>
 <title>Dark Star Observatory</title>
 <meta name="description" content="Dark Star Observatory: astrophotography gallery, sky map, imaging logs, and equipment."/>
@@ -109,7 +110,7 @@
       padding-left: 12px !important;
       padding-right: 12px !important;
     }
-    button:not([data-sky-mark]) {
+    button:not([data-sky-mark]):not(.dso-solar-body) {
       min-width: 44px !important;
       min-height: 44px !important;
       font-size: 16px !important;
@@ -402,6 +403,29 @@
     align-items: flex-start;
     gap: 10px;
     padding: 28px 32px calc(32px + env(safe-area-inset-bottom, 0px));
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .dso-hero-lockup {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+  }
+  .dso-hero-lockup-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    min-width: 0;
+  }
+  .dso-hero-logo {
+    height: clamp(72px, 10vw, 110px);
+    width: auto;
+    display: block;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 12px rgba(0,0,0,.75));
   }
   #dso-hero-title {
     margin: 0;
@@ -439,12 +463,13 @@
   }
   @media (max-width: 600px) {
     #dso-hero-title {
-      font-size: clamp(22px, 6.4vw, 32px);
-      letter-spacing: 0.06em;
+      font-size: clamp(17px, 4.7vw, 24px);
+      letter-spacing: 0.05em;
     }
     .dso-hero-copy {
       padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
     }
+    .dso-hero-logo { height: 64px; }
   }
   html.dso-view-skymap.dso-bg-site,
   html.dso-view-skymap.dso-bg-site body,
@@ -537,6 +562,168 @@
   @media (max-width: 600px) {
     html.dso-view-skymap .dso-skymap-stage { top: 56px; }
   }
+  .dso-solar-hud {
+    position: absolute;
+    top: 10px;
+    right: max(12px, env(safe-area-inset-right, 0px));
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: min(320px, calc(100% - 24px));
+    pointer-events: none;
+  }
+  .dso-solar-switch {
+    pointer-events: auto;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 234, 208, 0.35);
+    background: rgba(10, 14, 26, 0.82);
+    color: #f3ead0;
+    font: 600 14px/1 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+  }
+  .dso-solar-switch.is-on { border-color: #d4af37; }
+  .dso-solar-track {
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: #6a675f;
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .dso-solar-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #f3ead0;
+    transition: transform 0.15s ease;
+  }
+  .dso-solar-switch.is-on .dso-solar-track { background: #d4af37; }
+  .dso-solar-switch.is-on .dso-solar-knob { transform: translateX(16px); }
+  .dso-solar-legend {
+    pointer-events: none;
+    background: rgba(10, 14, 26, 0.82);
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    color: #f3ead0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font: 13px/1.35 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    text-align: right;
+  }
+  .dso-solar-ecliptic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .dso-solar-body {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid #d4af37;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    cursor: pointer;
+    overflow: visible;
+  }
+  .dso-solar-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    white-space: nowrap;
+    font: 600 13px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #f3ead0;
+    text-shadow: 0 1px 2px #000, 0 0 6px rgba(0,0,0,.95);
+    pointer-events: none;
+  }
+  .dso-solar-label.is-sun { color: #f0d078; transform: translate(8px, -18px); }
+  .dso-solar-label.is-moon { transform: translate(-100%, -18px); }
+  .dso-solar-label.is-jupiter { transform: translate(8px, 6px); }
+  .dso-solar-label.is-saturn { transform: translate(-100%, -18px); }
+  html.dso-bg-site button.dso-solar-switch,
+  html.dso-bg-logs button.dso-solar-switch {
+    background: rgba(10, 14, 26, 0.82) !important;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    border: 1px solid rgba(243, 234, 208, 0.35) !important;
+    box-shadow: none !important;
+  }
+  html.dso-bg-site button.dso-solar-switch.is-on,
+  html.dso-bg-logs button.dso-solar-switch.is-on {
+    border-color: #d4af37 !important;
+  }
+  html.dso-bg-site button.dso-solar-switch > span,
+  html.dso-bg-logs button.dso-solar-switch > span {
+    background: transparent !important;
+    border: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  html.dso-bg-site button.dso-solar-switch .dso-solar-track,
+  html.dso-bg-logs button.dso-solar-switch .dso-solar-track {
+    background: #6a675f !important;
+  }
+  html.dso-bg-site button.dso-solar-switch.is-on .dso-solar-track,
+  html.dso-bg-logs button.dso-solar-switch.is-on .dso-solar-track {
+    background: #d4af37 !important;
+  }
+  html.dso-bg-site button.dso-solar-switch .dso-solar-knob,
+  html.dso-bg-logs button.dso-solar-switch .dso-solar-knob {
+    background: #f3ead0 !important;
+  }
+  html.dso-bg-site button.dso-solar-body,
+  html.dso-bg-logs button.dso-solar-body {
+    width: 12px !important;
+    height: 12px !important;
+    min-width: 12px !important;
+    min-height: 12px !important;
+    max-width: 12px !important;
+    padding: 0 !important;
+    border: 1.5px solid #d4af37 !important;
+    border-radius: 50% !important;
+  }
+  html.dso-bg-site button.dso-solar-body.is-sun { background: #f6c445 !important; box-shadow: 0 0 10px #f6c445, 0 0 3px #f6c445 !important; }
+  html.dso-bg-site button.dso-solar-body.is-moon { background: #f4f1e6 !important; box-shadow: 0 0 10px #f4f1e6, 0 0 3px #f4f1e6 !important; }
+  html.dso-bg-site button.dso-solar-body.is-jupiter { background: #e8c39a !important; box-shadow: 0 0 10px #e8c39a, 0 0 3px #e8c39a !important; }
+  html.dso-bg-site button.dso-solar-body.is-saturn { background: #ead7a8 !important; box-shadow: 0 0 10px #ead7a8, 0 0 3px #ead7a8 !important; }
+  html.dso-bg-site button.dso-solar-body span.dso-solar-label,
+  html.dso-bg-logs button.dso-solar-body span.dso-solar-label {
+    background: transparent !important;
+    border: 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+  }
+  html.dso-bg-site button.dso-solar-body span.dso-solar-label.is-sun,
+  html.dso-bg-logs button.dso-solar-body span.dso-solar-label.is-sun {
+    color: #f0d078 !important;
+    -webkit-text-fill-color: #f0d078 !important;
+  }
+  @media (max-width: 600px) {
+    .dso-solar-hud { top: 8px; right: 8px; max-width: min(220px, calc(100% - 16px)); }
+    .dso-solar-legend { font-size: 12px; padding: 6px 8px; background: rgba(10, 14, 26, 0.92); }
+  }
 </style>
 </head>
 <body>
@@ -548,8 +735,13 @@
   </picture>
 </div>
 <div class="dso-hero-copy">
-  <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
-  <p class="dso-hero-sub">On Becky's Creek</p>
+  <div class="dso-hero-lockup">
+    <img class="dso-hero-logo" src="hero/dso-logo.svg" alt="Dark Star Observatory" width="158" height="182" fetchpriority="high" decoding="async"/>
+    <div class="dso-hero-lockup-text">
+      <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
+      <p class="dso-hero-sub">On Becky's Creek</p>
+    </div>
+  </div>
   <a id="dso-open-sky" href="#/skymap">Open Sky Map</a>
 </div>
 <div id="dso-error">Sorry, this page could not load. Please reload.</div>

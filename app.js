@@ -1622,6 +1622,83 @@ function dsoInitialStack() {
   if (f.v === "equip") return [{ v: "equipment" }, f];
   return [f];
 }
+function wrap180(lon) {
+  return ((lon + 180) % 360 + 360) % 360 - 180;
+}
+function mollweideTheta(decDeg) {
+  const target = Math.PI * Math.sin(decDeg * Math.PI / 180);
+  let theta = decDeg * Math.PI / 180;
+  for (let i = 0; i < 12; i++) {
+    const fp = 2 + 2 * Math.cos(2 * theta);
+    if (Math.abs(fp) < 1e-9) break;
+    const next = theta - (2 * theta + Math.sin(2 * theta) - target) / fp;
+    if (Math.abs(next - theta) < 1e-12) return next;
+    theta = next;
+  }
+  return theta;
+}
+function projectEquatorial(raDeg, decDeg) {
+  const lon = wrap180(raDeg - 170.9015);
+  const theta = mollweideTheta(decDeg);
+  const X = (2 * Math.SQRT2 / Math.PI) * (-lon * Math.PI / 180) * Math.cos(theta);
+  const Y = Math.SQRT2 * Math.sin(theta);
+  return { x: 49.7411 + 17.6879 * X, y: 49.9902 - 35.3353 * Y };
+}
+function solarEvening(now) {
+  const t = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 1, 0, 0));
+  if (now.getTime() > t.getTime()) t.setUTCDate(t.getUTCDate() + 1);
+  return t;
+}
+function equatorOfDate(Astronomy, body, date) {
+  const ofDate = Astronomy.RotateVector(Astronomy.Rotation_EQJ_EQD(date), Astronomy.GeoVector(body, date, true));
+  return Astronomy.EquatorFromVector(ofDate);
+}
+function splitProjected(points) {
+  const segs = [];
+  let cur = [];
+  for (const p of points) {
+    const prev = cur[cur.length - 1];
+    if (prev && Math.abs(p.x - prev.x) > 30) {
+      if (cur.length > 1) segs.push(cur);
+      cur = [];
+    }
+    cur.push(p);
+  }
+  if (cur.length > 1) segs.push(cur);
+  return segs;
+}
+function solarImageIds(kind) {
+  if (kind === "sun") return IMAGES.filter((im) => im.id === "sun-whitelight" || im.id.indexOf("eclipse-") === 0).map((im) => im.id);
+  if (kind === "moon") return IMAGES.filter((im) => im.id.indexOf("moon-") === 0 || im.id === "lunar-eclipse").map((im) => im.id);
+  return [];
+}
+const SOLAR_SPEC = [
+  { body: "Sun", color: "#f6c445", labelColor: "#f0d078", kind: "sun" },
+  { body: "Moon", color: "#f4f1e6", labelColor: "#f3ead0", kind: "moon" },
+  { body: "Jupiter", color: "#e8c39a", labelColor: "#f3ead0", ids: ["jupiter"] },
+  { body: "Saturn", color: "#ead7a8", labelColor: "#f3ead0", ids: ["saturn"] }
+];
+function buildSolarLayer(Astronomy, now) {
+  const whenDate = now || new Date();
+  const instant = solarEvening(whenDate);
+  const when = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(whenDate);
+  const year = instant.getUTCFullYear();
+  const pathPts = [];
+  for (let i = 0; i <= 366; i += 2) {
+    const eq = equatorOfDate(Astronomy, "Sun", new Date(Date.UTC(year, 0, 1 + i, 1, 0, 0)));
+    pathPts.push(projectEquatorial(eq.ra * 15, eq.dec));
+  }
+  const moonPct = Math.round(Astronomy.Illumination("Moon", instant).phase_fraction * 100);
+  const bodies = SOLAR_SPEC.map((spec) => {
+    const eq = equatorOfDate(Astronomy, spec.body, instant);
+    const p = projectEquatorial(eq.ra * 15, eq.dec);
+    const ids = spec.ids || solarImageIds(spec.kind);
+    const names = ids.map((id) => BY_ID[id] ? BY_ID[id].name : id);
+    const text = spec.body === "Sun" ? "Sun (daytime)" : spec.body === "Moon" ? "Moon " + moonPct + "% lit" : spec.body;
+    return { body: spec.body, color: spec.color, labelColor: spec.labelColor, ids, names, x: p.x, y: p.y, text };
+  });
+  return { when, bodies, paths: splitProjected(pathPts) };
+}
 function App() {
   const [stack, setStack] = useState(() => dsoInitialStack());
   const [filter, setFilter] = useState("all");
@@ -1784,6 +1861,9 @@ function App() {
   }, []);
   const [mapTip, setMapTip] = useState(null);
   const [mapPick, setMapPick] = useState(null);
+  const [solarOn, setSolarOn] = useState(false);
+  const [solarLayer, setSolarLayer] = useState(null);
+  const solarOnce = useRef(null);
   const hideTimer = useRef(null);
   const touchTimer = useRef(null);
   const lastPointer = useRef("mouse");
@@ -1897,6 +1977,32 @@ function App() {
     }
     setMapPick(marks);
     openMapTip(m);
+  }
+  function toggleSolar() {
+    setSolarOn((prev) => {
+      const next = !prev;
+      if (next && !solarOnce.current) {
+        solarOnce.current = import("./astronomy-engine.js").then((Astronomy) => {
+          setSolarLayer(buildSolarLayer(Astronomy, new Date()));
+        }).catch((err) => {
+          console.warn("solar positions unavailable", err);
+          solarOnce.current = null;
+          setSolarOn(false);
+        });
+      }
+      return next;
+    });
+  }
+  function openSolar(b) {
+    if (!b.ids.length) return;
+    if (b.ids.length === 1) {
+      setMapPick(null);
+      closeMapTip();
+      go({ v: "image", id: b.ids[0] });
+      return;
+    }
+    closeMapTip();
+    setMapPick([{ ids: b.ids, names: b.names, x: b.x, y: b.y }]);
   }
   function originLabel(f) {
     if (f.v === "skymap") return "Sky map";
@@ -2079,7 +2185,48 @@ function App() {
         },
         mapTip.names.join(", ")
       )
-    ) : null
+    ) : null,
+    solarOn && solarLayer ? /* @__PURE__ */ React.createElement(
+      "svg",
+      {
+        className: "dso-solar-ecliptic",
+        viewBox: "0 0 100 100",
+        preserveAspectRatio: "none",
+        "aria-hidden": "true"
+      },
+      solarLayer.paths.map((seg, i) => /* @__PURE__ */ React.createElement("polyline", {
+        key: i,
+        points: seg.map((p) => p.x.toFixed(2) + "," + p.y.toFixed(2)).join(" "),
+        fill: "none",
+        stroke: "#d9b44a",
+        strokeOpacity: 0.55,
+        strokeWidth: 1.6,
+        strokeDasharray: "4 3",
+        strokeLinecap: "round",
+        vectorEffect: "non-scaling-stroke"
+      }))
+    ) : null,
+    solarOn && solarLayer ? solarLayer.bodies.map((b) => /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        key: b.body,
+        type: "button",
+        className: "dso-solar-body is-" + b.body.toLowerCase(),
+        "data-solar": b.body,
+        "data-x": b.x.toFixed(2),
+        "data-y": b.y.toFixed(2),
+        "aria-label": b.text,
+        title: b.text,
+        onClick: () => openSolar(b),
+        style: {
+          left: b.x + "%",
+          top: b.y + "%",
+          background: b.color,
+          boxShadow: "0 0 10px " + b.color + ", 0 0 3px " + b.color
+        }
+      },
+      /* @__PURE__ */ React.createElement("span", { className: "dso-solar-label is-" + b.body.toLowerCase(), style: { color: b.labelColor } }, b.text)
+    )) : null
   ));
   const mapChoices = mapPick ? choicesOf(mapPick) : [];
   const mapCaption = mapChoices.length > 1 ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Several images sit on this part of the sky. Choose one:"), /* @__PURE__ */ React.createElement("div", { className: "dso-map-choices" }, mapChoices.map((m) => /* @__PURE__ */ React.createElement(
@@ -2097,7 +2244,17 @@ function App() {
   if (cur.v === "home") {
     body = showFly ? /* @__PURE__ */ React.createElement(FlyIntro, { onOpenSky: () => jump({ v: "skymap" }) }) : null;
   } else if (cur.v === "skymap") {
-    body = /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-stage" }, skyChart, mapChoices.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-overlay" }, mapCaption) : /* @__PURE__ */ React.createElement("p", { className: "dso-skymap-hint" }, "Tap a gold marker to open that image."));
+    body = /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-stage" }, skyChart, /* @__PURE__ */ React.createElement("div", { className: "dso-solar-hud" }, /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        className: "dso-solar-switch" + (solarOn ? " is-on" : ""),
+        "aria-pressed": solarOn ? "true" : "false",
+        onClick: toggleSolar
+      },
+      /* @__PURE__ */ React.createElement("span", null, "Solar System"),
+      /* @__PURE__ */ React.createElement("span", { className: "dso-solar-track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "dso-solar-knob" }))
+    ), solarOn && solarLayer ? /* @__PURE__ */ React.createElement("div", { className: "dso-solar-legend" }, "Positions for tonight, ", solarLayer.when, " \u00b7 dashed line = the Sun and planets' path \u00b7 gold ring = you have photos") : null), mapChoices.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-overlay" }, mapCaption) : /* @__PURE__ */ React.createElement("p", { className: "dso-skymap-hint" }, "Tap a gold marker to open that image."));
   } else if (cur.v === "gallery") {
     body = /* @__PURE__ */ React.createElement("div", { className: "dso-gal", style: { backgroundColor: "#07080d", color: "#e8e4dc" } }, /* @__PURE__ */ React.createElement(SoulWash, null), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-content" }, /* @__PURE__ */ React.createElement("h1", { className: "dso-gal-heading" }, "Gallery"), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-filters" }, /* @__PURE__ */ React.createElement(
       Segmented,
