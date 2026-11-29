@@ -1173,6 +1173,8 @@ function FlyIntro({ onOpenSky }) {
     let stopped = false;
     let ready = false;
     let atlas = null;
+    let nebulaCache = null;
+    let placed = false;
     let phaseSet = reduced;
     const stars = starsRef.current;
     const titleOn = { v: reduced };
@@ -1274,13 +1276,33 @@ function FlyIntro({ onOpenSky }) {
       streaks.push(bakeStreak(48, 16, FLY_COLS[c]));
     }
     function resize() {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);
-      const w = Math.max(1, wrap.clientWidth);
-      const h = Math.max(1, wrap.clientHeight);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      const cssW = Math.max(1, wrap.clientWidth);
+      const cssH = Math.max(1, wrap.clientHeight);
+      let dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (Math.max(cssW, cssH) > 800) {
+        const maxPixels = 1100000;
+        if (cssW * cssH * dpr * dpr > maxPixels) dpr = Math.sqrt(maxPixels / (cssW * cssH));
+      }
+      const bw = Math.round(cssW * dpr);
+      const bh = Math.round(cssH * dpr);
+      if (canvas.width === bw && canvas.height === bh) return false;
+      const prevW = canvas.width;
+      const prevH = canvas.height;
+      canvas.width = bw;
+      canvas.height = bh;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
+      ctx.imageSmoothingQuality = "low";
+      if (placed && prevW > 0 && prevH > 0) {
+        const sx = bw / prevW;
+        const sy = bh / prevH;
+        for (let i = 0; i < stars.length; i++) {
+          stars[i].x *= sx;
+          stars[i].y *= sy;
+        }
+      }
+      nebulaCache = null;
+      return true;
     }
     function spawnFar(st, extent) {
       st.x = (rnd() * 2 - 1) * extent;
@@ -1288,7 +1310,8 @@ function FlyIntro({ onOpenSky }) {
       st.z = 0.9 + rnd() * 0.1;
     }
     function fillField(w, h, focal) {
-      if (fieldW === w && fieldH === h) return;
+      if (placed) return;
+      placed = true;
       fieldW = w;
       fieldH = h;
       const extent = 1.2 * (Math.max(w, h) * 0.5) / focal;
@@ -1324,21 +1347,38 @@ function FlyIntro({ onOpenSky }) {
         acc += dt;
       }
     }
-    function drawNebula(cx, cy, w, h, t) {
+    function paintNebulaCache(w, h) {
+      if (nebulaCache && nebulaCache.width === w && nebulaCache.height === h) return nebulaCache;
       const img = atlas;
-      if (!flyImgReady(img)) return false;
+      if (!flyImgReady(img)) return null;
       const crop = img.getAttribute("data-fly-crop") === "1";
       const sx = crop ? 0 : FLY_ATLAS.x;
       const sy = crop ? 0 : FLY_ATLAS.y;
       const iw = crop ? img.naturalWidth : FLY_ATLAS.w;
       const ih = crop ? img.naturalHeight : FLY_ATLAS.h;
-      const scale = reduced ? 1 : flyNebScale(t);
-      const cover = Math.max(w / iw, h / ih) * scale;
+      const c = document.createElement("canvas");
+      c.width = w;
+      c.height = h;
+      const g = c.getContext("2d", { alpha: false });
+      if (!g) return null;
+      const cover = Math.max(w / iw, h / ih);
       const dw = iw * cover;
       const dh = ih * cover;
+      g.imageSmoothingEnabled = true;
+      g.imageSmoothingQuality = "medium";
+      g.drawImage(img, sx, sy, iw, ih, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      nebulaCache = c;
+      return c;
+    }
+    function drawNebula(cx, cy, w, h, t) {
+      const cache = paintNebulaCache(w, h);
+      if (!cache) return false;
+      const scale = reduced ? 1 : flyNebScale(t);
+      const dw = w * scale;
+      const dh = h * scale;
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, sx, sy, iw, ih, cx - dw / 2, cy - dh / 2, dw, dh);
+      ctx.imageSmoothingQuality = "low";
+      ctx.drawImage(cache, cx - dw / 2, cy - dh / 2, dw, dh);
       return true;
     }
     function drawStars(t, w, h, cx, cy, focal, speed) {
@@ -1393,8 +1433,10 @@ function FlyIntro({ onOpenSky }) {
           ctx.globalAlpha = Math.min(0.22, fade * 0.28);
           ctx.drawImage(spikes[tint], sx - sp / 2, sy - sp / 2, sp, sp);
         }
-        ctx.globalAlpha = Math.min(0.28, fade * 0.32);
-        ctx.drawImage(cores[tint], sx - haloPx / 2, sy - haloPx / 2, haloPx, haloPx);
+        if (fade > 0.4 || st.spike) {
+          ctx.globalAlpha = Math.min(0.28, fade * 0.32);
+          ctx.drawImage(cores[tint], sx - haloPx / 2, sy - haloPx / 2, haloPx, haloPx);
+        }
         ctx.globalAlpha = Math.min(0.98, fade * 1.25);
         ctx.drawImage(cores[tint], sx - corePx / 2, sy - corePx / 2, corePx, corePx);
       }
@@ -1407,9 +1449,18 @@ function FlyIntro({ onOpenSky }) {
       const cx = w / 2;
       const cy = h / 2;
       const focal = 0.72 * Math.min(w, h);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       fillField(w, h, focal);
       const speed = reduced ? 0 : flySpeed(t);
-      if (dt > 0) stepStars(dt, speed, w, h, cx, cy, focal);
+      if (dt > 0) {
+        let remain = dt;
+        while (remain > 0.0001) {
+          const slice = Math.min(1 / 30, remain);
+          stepStars(slice, speed, w, h, cx, cy, focal);
+          remain -= slice;
+        }
+      }
+      ctx.imageSmoothingQuality = "low";
       ctx.fillStyle = "#000000";
       ctx.fillRect(0, 0, w, h);
       const ok = drawNebula(cx, cy, w, h, t);
@@ -1418,15 +1469,30 @@ function FlyIntro({ onOpenSky }) {
     }
     function tick(now) {
       if (stopped) return;
+      if (document.hidden) {
+        raf = 0;
+        return;
+      }
       if (!start) {
         start = now;
         last = now;
       }
       if (endNow.current && skipJump.current === 0) {
-        skipJump.current = Math.max(0, FLY_MS - (now - start));
+        const jump = Math.max(0, FLY_MS - (now - start));
+        skipJump.current = jump;
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const focal = 0.72 * Math.min(w, h);
+        const jumpSec = Math.min(6, jump / 1000);
+        const slices = Math.max(1, Math.round(jumpSec * 30));
+        const slice = jumpSec / slices;
+        for (let i = 0; i < slices; i++) stepStars(slice, flySpeed(1), w, h, cx, cy, focal);
+        last = now;
       }
       const t = (now - start + skipJump.current) / FLY_MS;
-      const dt = Math.min(0.05, (now - last) / 1e3);
+      const dt = Math.min(0.25, Math.max(0, (now - last) / 1e3));
       last = now;
       draw(t, dt);
       if (t > 0.82 && !titleOn.v) {
@@ -1459,6 +1525,11 @@ function FlyIntro({ onOpenSky }) {
             finish(img);
             return;
           }
+          const broken = sheetRef.current && sheetRef.current.querySelector("img");
+          if (broken && broken.complete && !broken.naturalWidth && tries > 20) {
+            resolve(null);
+            return;
+          }
           tries += 1;
           if (tries > 600) {
             resolve(null);
@@ -1473,9 +1544,28 @@ function FlyIntro({ onOpenSky }) {
     ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     canvas.style.opacity = "0";
+    let hiddenAt = 0;
+    const onVis = () => {
+      if (stopped) return;
+      if (document.hidden) {
+        hiddenAt = performance.now();
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
+      const now = performance.now();
+      if (hiddenAt) {
+        const lost = now - hiddenAt;
+        if (start) start += lost;
+        if (last) last += lost;
+        hiddenAt = 0;
+      }
+      if (ready && !raf) raf = window.requestAnimationFrame(tick);
+    };
+    document.addEventListener("visibilitychange", onVis);
     const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
-      resize();
-      if (ready) draw(reduced ? 0 : Math.max(0, start ? (performance.now() - start + skipJump.current) / FLY_MS : 0), 0);
+      const changed = resize();
+      if (ready && changed) draw(reduced ? 0 : Math.max(0, Math.min(2, start ? (performance.now() - start + skipJump.current) / FLY_MS : 0)), 0);
     }) : null;
     if (ro) ro.observe(wrap);
     waitForFullRes().then((img) => {
@@ -1503,7 +1593,10 @@ function FlyIntro({ onOpenSky }) {
     return () => {
       stopped = true;
       if (raf) window.cancelAnimationFrame(raf);
+      raf = 0;
+      document.removeEventListener("visibilitychange", onVis);
       if (ro) ro.disconnect();
+      nebulaCache = null;
     };
   }, [run, reduced]);
   function skip() {
