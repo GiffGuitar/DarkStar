@@ -122,8 +122,8 @@ const FLY_SHEET = "asset:img-t1.jpg";
 const FLY_ATLAS = { sw: 2604, sh: 7689, x: 2, y: 6225, w: 2600, h: 1462 };
 const FLY_MS = 14e3;
 const FLY_N = 2200;
-const FLY_N_PHONE = 320;
-const FLY_N_TABLET = 800;
+const FLY_N_PHONE = 900;
+const FLY_N_TABLET = 1600;
 const FLY_TUNE = {
   focal: 1.05,
   nearZ: 0.22,
@@ -1325,13 +1325,15 @@ function FlyIntro({ onOpenSky }) {
     }
     function paintNebulaCache(w, h) {
       if (nebulaCache && nebulaCache.width === w && nebulaCache.height === h) return nebulaCache;
-      const img = atlas;
-      if (!flyImgReady(img)) return null;
-      const crop = img.getAttribute("data-fly-crop") === "1";
-      const sx = crop ? 0 : FLY_ATLAS.x;
-      const sy = crop ? 0 : FLY_ATLAS.y;
-      const iw = crop ? img.naturalWidth : FLY_ATLAS.w;
-      const ih = crop ? img.naturalHeight : FLY_ATLAS.h;
+      const hero = document.getElementById("dso-hero-img");
+      const img = hero && hero.complete && hero.naturalWidth ? hero : atlas;
+      if (!img || !img.naturalWidth) return null;
+      const crop = img.getAttribute && img.getAttribute("data-fly-crop") === "1";
+      const fromAtlas = img === atlas && !crop;
+      const sx = fromAtlas ? FLY_ATLAS.x : 0;
+      const sy = fromAtlas ? FLY_ATLAS.y : 0;
+      const iw = fromAtlas ? FLY_ATLAS.w : img.naturalWidth;
+      const ih = fromAtlas ? FLY_ATLAS.h : img.naturalHeight;
       const c = document.createElement("canvas");
       c.width = w;
       c.height = h;
@@ -1341,53 +1343,19 @@ function FlyIntro({ onOpenSky }) {
       const dw = iw * cover;
       const dh = ih * cover;
       g.imageSmoothingEnabled = true;
-      g.imageSmoothingQuality = "low";
-      g.drawImage(img, sx, sy, iw, ih, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      g.imageSmoothingQuality = "high";
+      g.drawImage(img, sx, sy, iw, ih, Math.round((w - dw) / 2), Math.round((h - dh) / 2), Math.round(dw), Math.round(dh));
       nebulaCache = c;
       return c;
     }
-    function vanishPoint(w, h) {
-      if (h > w) return { x: w * 0.62, y: h * 0.33 };
-      return { x: w * 0.65, y: h * 0.6 };
-    }
-    function drawNebula(w, h, t) {
+    function drawNebula(w, h) {
       const cache = paintNebulaCache(w, h);
       if (!cache) return false;
-      const u = reduced ? 0 : t < 0 ? 0 : t > 1 ? 1 : t;
-      const key = w + "x" + h + ":" + Math.round(u * 48);
-      if (nebulaKey !== key) {
-        if (!nebulaFrame || nebulaFrame.width !== w || nebulaFrame.height !== h) {
-          nebulaFrame = document.createElement("canvas");
-          nebulaFrame.width = w;
-          nebulaFrame.height = h;
-        }
-        const g = nebulaFrame.getContext("2d", { alpha: false });
-        const driftX = -w * 0.032 * u;
-        const driftY = -h * 0.024 * u;
-        const layers = [
-          { grow: 0.08, ox: 0.35, oy: 0.35, a: 1 },
-          { grow: 0.12, ox: 1, oy: 1, a: 0.38 },
-          { grow: 0.15, ox: 1.7, oy: 1.45, a: 0.22 }
-        ];
-        g.setTransform(1, 0, 0, 1, 0, 0);
-        g.globalAlpha = 1;
-        g.fillStyle = "#05060a";
-        g.fillRect(0, 0, w, h);
-        g.imageSmoothingEnabled = true;
-        g.imageSmoothingQuality = "low";
-        for (let i = 0; i < layers.length; i++) {
-          const L = layers[i];
-          const s = 1 + L.grow * u;
-          const dw = w * s;
-          const dh = h * s;
-          g.globalAlpha = L.a;
-          g.drawImage(cache, (w - dw) / 2 + driftX * L.ox, (h - dh) / 2 + driftY * L.oy, dw, dh);
-        }
-        g.globalAlpha = 1;
-        nebulaKey = key;
-      }
+      ctx.save();
+      ctx.imageSmoothingEnabled = false;
       ctx.globalAlpha = 1;
-      ctx.drawImage(nebulaFrame, 0, 0);
+      ctx.drawImage(cache, 0, 0);
+      ctx.restore();
       return true;
     }
     function ensureDust() {
@@ -1440,6 +1408,10 @@ function FlyIntro({ onOpenSky }) {
         ctx.drawImage(layer.img, sx - size / 2, sy - size / 2, size, size * 0.72);
       }
       ctx.globalAlpha = 1;
+    }
+    function vanishPoint(w, h) {
+      if (h > w) return { x: w * 0.62, y: h * 0.33 };
+      return { x: w * 0.65, y: h * 0.6 };
     }
     function drawStars(w, h, appear) {
       const vp = vanishPoint(w, h);
@@ -1495,10 +1467,9 @@ function FlyIntro({ onOpenSky }) {
       ctx.fillRect(0, 0, w, h);
       const shown = reduced ? 0 : t;
       const appear = shown <= 0 ? 0 : Math.min(1, shown * FLY_MS / 450);
-      const ok = drawNebula(w, h, shown);
+      const ok = drawNebula(w, h);
       if (!ok) return false;
       drawStars(w, h, appear);
-      if (!reduced) drawDust(w, h);
       return true;
     }
     function tick(now) {
