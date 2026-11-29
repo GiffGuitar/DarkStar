@@ -39,7 +39,7 @@
     /* The page scrolls its top anchor to the viewport, so the inset that
        clears the wrapped nav has to live on the body that follows it. */
     .dso-page-body {
-      padding-top: calc(140px + env(safe-area-inset-top, 0px));
+      padding-top: calc(60px + env(safe-area-inset-top, 0px));
     }
     #root p,
     #root li,
@@ -54,16 +54,37 @@
     .dso-nav [data-floating="top"] {
       left: max(8px, env(safe-area-inset-left, 0px)) !important;
       right: max(8px, env(safe-area-inset-right, 0px)) !important;
+      top: 8px !important;
       transform: none !important;
       width: auto !important;
       max-width: none !important;
-      flex-wrap: wrap !important;
-      justify-content: center !important;
+      height: 44px !important;
+      max-height: 44px !important;
+      flex-wrap: nowrap !important;
+      justify-content: flex-start !important;
+      align-items: center !important;
       align-content: center !important;
-      row-gap: 6px !important;
+      row-gap: 0 !important;
+      column-gap: 4px !important;
+      padding: 0 6px !important;
       box-sizing: border-box !important;
       overflow-x: auto !important;
+      overflow-y: hidden !important;
       -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .dso-nav [data-floating="top"]::-webkit-scrollbar { display: none; }
+    .dso-sky-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pinch-zoom;
+    }
+    .dso-sky-chart {
+      width: 220% !important;
+      min-width: 680px !important;
+      max-width: none !important;
     }
     .dso-nav [data-floating="top"] button {
       flex: 0 0 auto !important;
@@ -267,10 +288,13 @@
     min-height: 0 !important;
   }
   html.dso-home-hero #root > div > h1,
-  html.dso-home-hero #root > div > p {
+  html.dso-home-hero #root > div > p,
+  html.dso-home-open #root > div > h1,
+  html.dso-home-open #root > div > p {
     display: none !important;
   }
-  html.dso-home-hero .dso-page-body {
+  html.dso-home-hero .dso-page-body,
+  html.dso-home-open .dso-page-body {
     padding-top: 0 !important;
     margin-top: 0 !important;
   }
@@ -285,11 +309,14 @@
     height: 100dvh !important;
     margin: 0 !important;
   }
+  html.dso-home-open #dso-home-sky {
+    padding-bottom: 48px;
+  }
   #dso-home-sky {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 72px;
   }
   @media (max-width: 600px) {
-    #dso-home-sky { scroll-margin-top: 156px; }
+    #dso-home-sky { scroll-margin-top: 56px; }
   }
   #dso-static-hero {
     position: fixed;

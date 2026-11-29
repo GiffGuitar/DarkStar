@@ -1862,7 +1862,19 @@ function App() {
   }
   function openMark(m) {
     const orionPair = m.ids.includes("m42") || m.ids.includes("horsehead");
-    const marks = orionPair ? MAP_MARKS.filter((mk) => mk.ids.includes("m42") || mk.ids.includes("horsehead")) : [m];
+    let marks = orionPair ? MAP_MARKS.filter((mk) => mk.ids.includes("m42") || mk.ids.includes("horsehead")) : [m];
+    if (!orionPair && typeof document !== "undefined") {
+      const chart = document.querySelector(".dso-sky-chart");
+      const box = chart ? chart.getBoundingClientRect() : null;
+      if (box && box.width > 0 && box.width < 760) {
+        const near = MAP_MARKS.filter((mk) => {
+          const dx = (mk.x - m.x) / 100 * box.width;
+          const dy = (mk.y - m.y) / 100 * box.height;
+          return dx * dx + dy * dy <= 40 * 40;
+        });
+        if (near.length > 1) marks = near;
+      }
+    }
     const opts = choicesOf(marks);
     if (opts.length <= 1) {
       setMapPick(null);
@@ -1934,13 +1946,14 @@ function App() {
   const img = cur.id && (cur.v === "image" || cur.v === "log" || cur.v === "equip") ? BY_ID[cur.id] : void 0;
   const log = cur.v === "log" && cur.id ? PRIMARY.find((l) => l.file === cur.id) || EARLIER.find((l) => l.file === cur.id) : void 0;
   const eq = cur.v === "equip" && cur.id ? EQUIP.find((e) => e.id === cur.id) : void 0;
-  const title = cur.v === "image" && img ? "" : cur.v === "skymap" ? "Sky Map" : cur.v === "log" && log ? log.file : cur.v === "equip" && eq ? eq.name : cur.v === "gallery" || cur.v === "logs" || cur.v === "about" ? "" : cur.v === "equipment" ? "Equipment" : "Dark Star Observatory";
+  const title = cur.v === "home" || cur.v === "image" && img ? "" : cur.v === "skymap" ? "Sky Map" : cur.v === "log" && log ? log.file : cur.v === "equip" && eq ? eq.name : cur.v === "gallery" || cur.v === "logs" || cur.v === "about" ? "" : cur.v === "equipment" ? "Equipment" : "Dark Star Observatory";
   const returnTo = returnHist.length ? returnHist[returnHist.length - 1] : void 0;
   const nav = /* @__PURE__ */ React.createElement("div", { className: "dso-nav" }, /* @__PURE__ */ React.createElement(Floating, { edge: "top", align: "center", bar: true }, returnTo ? /* @__PURE__ */ React.createElement(Button, { label: "\u2190 Back to " + returnTo.label, onClick: returnBack }) : stack.length > 1 ? /* @__PURE__ */ React.createElement(Button, { label: "Back", onClick: back }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Home", onClick: () => jump({ v: "home" }), variant: cur.v === "home" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Sky Map", onClick: () => jump({ v: "skymap" }), variant: cur.v === "skymap" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Gallery", onClick: () => jump({ v: "gallery" }), variant: cur.v === "gallery" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Logs", onClick: () => jump({ v: "logs" }), variant: cur.v === "logs" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Equipment", onClick: () => jump({ v: "equipment" }), variant: cur.v === "equipment" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "About", onClick: () => jump({ v: "about" }), variant: cur.v === "about" ? "primary" : void 0 })));
   const tipIm = mapTip ? mapTip.ids.indexOf("m31") >= 0 && BY_ID["m31"] ? BY_ID["m31"] : BY_ID[mapTip.ids[0]] : void 0;
-  const skyChart = /* @__PURE__ */ React.createElement(
+  const skyChart = /* @__PURE__ */ React.createElement("div", { className: "dso-sky-scroll" }, /* @__PURE__ */ React.createElement(
     "div",
     {
+      className: "dso-sky-chart",
       style: {
         position: "relative",
         width: "100%",
@@ -2052,7 +2065,7 @@ function App() {
         mapTip.names.join(", ")
       )
     ) : null
-  );
+  ));
   const mapChoices = mapPick ? choicesOf(mapPick) : [];
   const mapCaption = mapChoices.length > 1 ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Several images sit on this part of the sky. Choose one:"), mapChoices.map((m) => /* @__PURE__ */ React.createElement(
     Button,
