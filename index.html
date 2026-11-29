@@ -1,8 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dso-home-hero">
 <head>
+<script>
+(function () {
+  var h = location.hash || "";
+  if (h && h !== "#/" && h !== "#/home") {
+    document.documentElement.classList.remove("dso-home-hero");
+    document.documentElement.classList.add("dso-not-home");
+  }
+})();
+</script>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="preload" as="image" fetchpriority="high" type="image/avif" imagesizes="100vw" imagesrcset="hero/soul-828.avif 828w, hero/soul-1170.avif 1170w, hero/soul-1280.avif 1280w, hero/soul-1920.avif 1920w, hero/soul-2560.avif 2560w"/>
 <title>Dark Star Observatory</title>
 <meta name="description" content="Dark Star Observatory: astrophotography gallery, sky map, imaging logs, and equipment."/>
 <meta name="theme-color" content="#141820"/>
@@ -158,7 +168,7 @@
       max-width: 100%;
     }
     .dso-fly > div:last-child {
-      padding: 14px 12px 16px !important;
+      padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px)) !important;
     }
     .dso-fly-lockup img {
       height: 64px !important;
@@ -166,12 +176,234 @@
       max-width: 32%;
     }
   }
+  .dso-fly {
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+    aspect-ratio: auto !important;
+    margin-left: calc(50% - 50vw) !important;
+    margin-right: calc(50% - 50vw) !important;
+  }
+  .dso-hero-still {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .dso-hero-cover {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: max(100vw, calc(100vh * 2600 / 1462));
+    height: max(100vh, calc(100vw * 1462 / 2600));
+    width: max(100vw, calc(100svh * 2600 / 1462));
+    height: max(100svh, calc(100vw * 1462 / 2600));
+    width: max(100vw, calc(100dvh * 2600 / 1462));
+    height: max(100dvh, calc(100vw * 1462 / 2600));
+  }
+  .dso-hero-cover > div {
+    width: 100%;
+    height: 100%;
+  }
+  .dso-fly canvas {
+    opacity: 0 !important;
+    z-index: 0 !important;
+  }
+  .dso-fly-ui {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+  .dso-hero-panel {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 3;
+    padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html.dso-bg-site #root .dso-hero-panel button {
+    background: #d4af37 !important;
+    color: #141820 !important;
+    -webkit-text-fill-color: #141820 !important;
+    font-size: 18px !important;
+    min-height: 48px !important;
+    min-width: 44px !important;
+    padding: 12px 22px !important;
+    box-shadow: 0 8px 24px rgba(0,0,0,.45) !important;
+  }
+  html.dso-bg-site #root .dso-hero-panel button span {
+    background: transparent !important;
+    color: #141820 !important;
+    -webkit-text-fill-color: #141820 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  html.dso-home-hero,
+  html.dso-home-hero body {
+    overflow: hidden !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+    max-height: 100vh;
+    max-height: 100svh;
+    max-height: 100dvh;
+    margin: 0 !important;
+  }
+  html.dso-home-hero body {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+  }
+  .dso-hero-cover {
+    overflow: hidden;
+  }
+  html.dso-home-hero #root > div {
+    margin: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    min-height: 0 !important;
+  }
+  html.dso-home-hero #root > div > h1,
+  html.dso-home-hero #root > div > p {
+    display: none !important;
+  }
+  html.dso-home-hero .dso-page-body {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  html.dso-home-hero .dso-fly {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1;
+    width: 100vw !important;
+    max-width: none !important;
+    height: 100vh !important;
+    height: 100svh !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+  }
+  #dso-home-sky {
+    scroll-margin-top: 96px;
+  }
+  @media (max-width: 600px) {
+    #dso-home-sky { scroll-margin-top: 156px; }
+  }
+  #dso-static-hero {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #07080d center / cover no-repeat;
+    background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDGs7XzmG7GKkksCs6AHIY4xUNtLtBycGpWumZSAfmXoarSxNnfyG3lm0TYTDD2qqY2zgjBqxCwZ/3jtnrxVi9nj+z5RPmxjNNpbkpu9jOzSZwwoopFEomZDletNllaXG6iilYLn//Z");
+    color: #f3ead0;
+    font-family: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  html.dso-not-home #dso-static-hero { display: none !important; }
+  html.dso-home-open #dso-static-hero {
+    position: relative !important;
+    inset: auto !important;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    height: 100dvh;
+  }
+  html.dso-home-open,
+  html.dso-home-open body,
+  html.dso-not-home,
+  html.dso-not-home body {
+    position: static !important;
+    overflow: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    width: auto !important;
+  }
+  #dso-static-hero .dso-hero-photo,
+  #dso-static-hero .dso-hero-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #dso-static-hero .dso-hero-copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 28px 32px calc(32px + env(safe-area-inset-bottom, 0px));
+  }
+  #dso-hero-title {
+    margin: 0;
+    color: #f3ead0;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    font-size: clamp(28px, 5vw, 52px);
+    line-height: 1.15;
+    text-shadow: 0 1px 2px #000, 0 2px 18px rgba(0,0,0,0.9);
+  }
+  #dso-static-hero .dso-hero-sub {
+    margin: 0;
+    color: #F3E9D2;
+    font-size: clamp(16px, 2.1vw, 22px);
+    letter-spacing: 0.06em;
+    line-height: 1.3;
+    text-shadow: 0 1px 2px #000, 0 2px 12px rgba(0,0,0,0.85);
+  }
+  #dso-open-sky {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    background: #d4af37;
+    color: #141820;
+    font: 600 18px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    min-height: 48px;
+    min-width: 44px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  @media (max-width: 600px) {
+    #dso-hero-title {
+      font-size: clamp(22px, 6.4vw, 32px);
+      letter-spacing: 0.06em;
+    }
+    #dso-static-hero .dso-hero-copy {
+      padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+  }
 </style>
 </head>
 <body>
-<div id="dso-loading">Dark Star Observatory</div>
+<div id="dso-static-hero">
+  <picture class="dso-hero-photo">
+    <source type="image/avif" sizes="100vw" srcset="hero/soul-828.avif 828w, hero/soul-1170.avif 1170w, hero/soul-1280.avif 1280w, hero/soul-1920.avif 1920w, hero/soul-2560.avif 2560w"/>
+    <source type="image/webp" sizes="100vw" srcset="hero/soul-828.webp 828w, hero/soul-1170.webp 1170w, hero/soul-1280.webp 1280w, hero/soul-1920.webp 1920w, hero/soul-2560.webp 2560w"/>
+    <img id="dso-hero-img" alt="The Soul Nebula" width="2600" height="1738" fetchpriority="high" decoding="async" sizes="100vw" src="hero/soul-1280.jpg" srcset="hero/soul-828.jpg 828w, hero/soul-1170.jpg 1170w, hero/soul-1280.jpg 1280w, hero/soul-1920.jpg 1920w, hero/soul-2560.jpg 2560w"/>
+  </picture>
+  <div class="dso-hero-copy">
+    <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
+    <p class="dso-hero-sub">On Becky's Creek</p>
+    <button id="dso-open-sky" type="button">Open Sky Map</button>
+  </div>
+</div>
 <div id="dso-error">Sorry, this page could not load. Please reload.</div>
 <div id="root"></div>
+<script>
+document.getElementById("dso-open-sky").addEventListener("click", function () {
+  window.__dsoOpenSky = true;
+  document.documentElement.classList.add("dso-home-open");
+  document.documentElement.classList.remove("dso-home-hero");
+});
+</script>
 <script type="module">
 const META = {"eq-30f4.jpg": {"width": 1848, "height": 1175}, "eq-am5.jpg": {"width": 3024, "height": 4032}, "eq-asi2600.jpg": {"width": 2056, "height": 3163}, "eq-asiair.jpg": {"width": 2469, "height": 1612}, "eq-askar.jpg": {"width": 3024, "height": 4032}, "eq-at72.jpg": {"width": 4032, "height": 3024}, "eq-c8.jpg": {"width": 3024, "height": 4032}, "eq-eaf.jpg": {"width": 3024, "height": 4032}, "home-map-hero.jpg": {"width": 5206, "height": 6054}, "img-h3.jpg": {"width": 5206, "height": 3482}, "img-h4.jpg": {"width": 5206, "height": 5216}, "img-h5.jpg": {"width": 5206, "height": 8764}, "img-h6.jpg": {"width": 5206, "height": 7939}, "img-solar.jpg": {"width": 5206, "height": 8254}, "img-t1.jpg": {"width": 2604, "height": 7689}, "leo-triplet.jpg": {"width": 5183, "height": 8578}, "nexstar6se.jpg": {"width": 3024, "height": 4032}, "site-heroes.jpg": {"width": 5206, "height": 7808}, "site-thumbs.jpg": {"width": 2006, "height": 12800}, "sky-map-base.jpg": {"width": 3600, "height": 1800}};
 const assets = {};
