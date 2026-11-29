@@ -273,16 +273,20 @@
     z-index: 1 !important;
     transition: opacity 0.7s ease;
   }
-  html.dso-home-hero .dso-fly-ui {
+  html.dso-home-hero .dso-fly-ui,
+  html.dso-home-hero .dso-fly-ui span {
     visibility: visible !important;
     pointer-events: auto !important;
     z-index: 6;
+    color: rgba(243, 234, 208, 0.85) !important;
+    -webkit-text-fill-color: rgba(243, 234, 208, 0.85) !important;
+    text-shadow: 0 1px 2px #000, 0 1px 6px rgba(0, 0, 0, 0.9) !important;
   }
   html.dso-home-hero .dso-fly .dso-hero-panel {
     display: none !important;
   }
   @media (max-width: 600px) {
-    html.dso-home-hero .dso-fly-ui { top: 58px !important; }
+    html.dso-home-hero .dso-fly-ui { top: 64px !important; right: 12px !important; }
   }
   html.dso-bg-site #root .dso-hero-panel button {
     background: #d4af37 !important;
@@ -341,7 +345,7 @@
   html.dso-home-hero .dso-fly {
     position: fixed !important;
     inset: 0 !important;
-    z-index: 1;
+    z-index: 2 !important;
     width: 100vw !important;
     max-width: none !important;
     height: 100vh !important;
@@ -361,14 +365,15 @@
   #dso-static-hero {
     position: fixed;
     inset: 0;
-    z-index: auto;
+    z-index: 1;
     overflow: hidden;
     background: #07080d center / cover no-repeat;
     background-image: url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDABQODxIPDRQSEBIXFRQYHjIhHhwcHj0sLiQySUBMS0dARkVQWnNiUFVtVkVGZIhlbXd7gYKBTmCNl4x9lnN+gXz/2wBDARUXFx4aHjshITt8U0ZTfHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHx8fHz/wAARCAAVACADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDGs7XzmG7GKkksCs6AHIY4xUNtLtBycGpWumZSAfmXoarSxNnfyG3lm0TYTDD2qqY2zgjBqxCwZ/3jtnrxVi9nj+z5RPmxjNNpbkpu9jOzSZwwoopFEomZDletNllaXG6iilYLn//Z");
     color: #f3ead0;
     font-family: system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   }
-  html.dso-not-home #dso-static-hero { display: none !important; }
+  html.dso-not-home #dso-static-hero,
+  html.dso-not-home .dso-hero-copy { display: none !important; }
   html.dso-home-open #dso-static-hero {
     position: relative !important;
     inset: auto !important;
@@ -397,12 +402,12 @@
     display: block;
     z-index: 1;
   }
-  #dso-static-hero .dso-hero-copy {
-    position: absolute;
+  .dso-hero-copy {
+    position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 5;
+    z-index: 20;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -418,7 +423,7 @@
     line-height: 1.15;
     text-shadow: 0 1px 2px #000, 0 2px 18px rgba(0,0,0,0.9);
   }
-  #dso-static-hero .dso-hero-sub {
+  .dso-hero-copy .dso-hero-sub {
     margin: 0;
     color: #F3E9D2;
     font-size: clamp(16px, 2.1vw, 22px);
@@ -448,7 +453,7 @@
       font-size: clamp(22px, 6.4vw, 32px);
       letter-spacing: 0.06em;
     }
-    #dso-static-hero .dso-hero-copy {
+    .dso-hero-copy {
       padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
     }
   }
@@ -461,11 +466,11 @@
     <source type="image/webp" sizes="100vw" srcset="hero/soul-828.webp 828w, hero/soul-1170.webp 1170w, hero/soul-1280.webp 1280w, hero/soul-1920.webp 1920w, hero/soul-2560.webp 2560w"/>
     <img id="dso-hero-img" alt="The Soul Nebula" width="2600" height="1738" fetchpriority="high" decoding="async" sizes="100vw" src="hero/soul-1280.jpg" srcset="hero/soul-828.jpg 828w, hero/soul-1170.jpg 1170w, hero/soul-1280.jpg 1280w, hero/soul-1920.jpg 1920w, hero/soul-2560.jpg 2560w"/>
   </picture>
-  <div class="dso-hero-copy">
-    <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
-    <p class="dso-hero-sub">On Becky's Creek</p>
-    <a id="dso-open-sky" href="#/skymap">Open Sky Map</a>
-  </div>
+</div>
+<div class="dso-hero-copy">
+  <h1 id="dso-hero-title">DARK STAR OBSERVATORY</h1>
+  <p class="dso-hero-sub">On Becky's Creek</p>
+  <a id="dso-open-sky" href="#/skymap">Open Sky Map</a>
 </div>
 <div id="dso-error">Sorry, this page could not load. Please reload.</div>
 <div id="root"></div>
