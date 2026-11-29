@@ -720,9 +720,28 @@
     color: #f0d078 !important;
     -webkit-text-fill-color: #f0d078 !important;
   }
+  html.dso-bg-site #root .dso-solar-legend,
+  html.dso-bg-logs #root .dso-solar-legend {
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    background: rgba(10, 14, 26, 0.82) !important;
+    background-color: rgba(10, 14, 26, 0.82) !important;
+  }
+  html.dso-bg-site #root .dso-solar-legend *,
+  html.dso-bg-logs #root .dso-solar-legend * {
+    color: inherit !important;
+    -webkit-text-fill-color: inherit !important;
+    background-color: transparent !important;
+  }
   @media (max-width: 600px) {
     .dso-solar-hud { top: 8px; right: 8px; max-width: min(220px, calc(100% - 16px)); }
-    .dso-solar-legend { font-size: 12px; padding: 6px 8px; background: rgba(10, 14, 26, 0.92); }
+    html.dso-bg-site #root .dso-solar-legend,
+    html.dso-bg-logs #root .dso-solar-legend {
+      font-size: 12px;
+      padding: 6px 8px;
+      background: rgba(10, 14, 26, 0.92) !important;
+      background-color: rgba(10, 14, 26, 0.92) !important;
+    }
   }
 </style>
 </head>
