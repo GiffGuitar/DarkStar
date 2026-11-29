@@ -1634,7 +1634,19 @@ function App() {
     const root = document.documentElement;
     root.classList.toggle("dso-home-hero", home);
     root.classList.toggle("dso-not-home", !home);
+    root.classList.toggle("dso-view-skymap", cur.v === "skymap");
     root.classList.remove("dso-home-open");
+  }, [cur.v]);
+  useEffect(() => {
+    if (cur.v !== "skymap") return;
+    const center = () => {
+      const sc = document.querySelector(".dso-sky-scroll");
+      if (!sc) return;
+      sc.scrollLeft = Math.max(0, (sc.scrollWidth - sc.clientWidth) / 2);
+    };
+    center();
+    const t = window.setTimeout(center, 60);
+    return () => window.clearTimeout(t);
   }, [cur.v]);
   useEffect(() => {
     if (cur.v !== "home") return;
@@ -1947,7 +1959,7 @@ function App() {
   const img = cur.id && (cur.v === "image" || cur.v === "log" || cur.v === "equip") ? BY_ID[cur.id] : void 0;
   const log = cur.v === "log" && cur.id ? PRIMARY.find((l) => l.file === cur.id) || EARLIER.find((l) => l.file === cur.id) : void 0;
   const eq = cur.v === "equip" && cur.id ? EQUIP.find((e) => e.id === cur.id) : void 0;
-  const title = cur.v === "home" || cur.v === "image" && img ? "" : cur.v === "skymap" ? "Sky Map" : cur.v === "log" && log ? log.file : cur.v === "equip" && eq ? eq.name : cur.v === "gallery" || cur.v === "logs" || cur.v === "about" ? "" : cur.v === "equipment" ? "Equipment" : "Dark Star Observatory";
+  const title = cur.v === "home" || cur.v === "skymap" || cur.v === "image" && img ? "" : cur.v === "log" && log ? log.file : cur.v === "equip" && eq ? eq.name : cur.v === "gallery" || cur.v === "logs" || cur.v === "about" ? "" : cur.v === "equipment" ? "Equipment" : "Dark Star Observatory";
   const returnTo = returnHist.length ? returnHist[returnHist.length - 1] : void 0;
   const nav = /* @__PURE__ */ React.createElement("div", { className: "dso-nav" }, /* @__PURE__ */ React.createElement(Floating, { edge: "top", align: "center", bar: true }, returnTo ? /* @__PURE__ */ React.createElement(Button, { label: "\u2190 Back to " + returnTo.label, onClick: returnBack }) : stack.length > 1 ? /* @__PURE__ */ React.createElement(Button, { label: "Back", onClick: back }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Home", onClick: () => jump({ v: "home" }), variant: cur.v === "home" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Sky Map", onClick: () => jump({ v: "skymap" }), variant: cur.v === "skymap" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Gallery", onClick: () => jump({ v: "gallery" }), variant: cur.v === "gallery" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Logs", onClick: () => jump({ v: "logs" }), variant: cur.v === "logs" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "Equipment", onClick: () => jump({ v: "equipment" }), variant: cur.v === "equipment" ? "primary" : void 0 }), /* @__PURE__ */ React.createElement(Button, { label: "About", onClick: () => jump({ v: "about" }), variant: cur.v === "about" ? "primary" : void 0 })));
   const tipIm = mapTip ? mapTip.ids.indexOf("m31") >= 0 && BY_ID["m31"] ? BY_ID["m31"] : BY_ID[mapTip.ids[0]] : void 0;
@@ -2085,7 +2097,7 @@ function App() {
   if (cur.v === "home") {
     body = showFly ? /* @__PURE__ */ React.createElement(FlyIntro, { onOpenSky: () => jump({ v: "skymap" }) }) : null;
   } else if (cur.v === "skymap") {
-    body = /* @__PURE__ */ React.createElement(Section, { heading: "Sky Map" }, /* @__PURE__ */ React.createElement(Text, null, "Tap a gold marker to open that image. Where more than one image shares a marker, or two markers sit close together, choose from the list."), skyChart, mapCaption);
+    body = /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-stage" }, skyChart, mapChoices.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-overlay" }, mapCaption) : /* @__PURE__ */ React.createElement("p", { className: "dso-skymap-hint" }, "Tap a gold marker to open that image."));
   } else if (cur.v === "gallery") {
     body = /* @__PURE__ */ React.createElement("div", { className: "dso-gal", style: { backgroundColor: "#07080d", color: "#e8e4dc" } }, /* @__PURE__ */ React.createElement(SoulWash, null), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-content" }, /* @__PURE__ */ React.createElement("h1", { className: "dso-gal-heading" }, "Gallery"), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-filters" }, /* @__PURE__ */ React.createElement(
       Segmented,

@@ -74,18 +74,7 @@
       scrollbar-width: none;
     }
     .dso-nav [data-floating="top"]::-webkit-scrollbar { display: none; }
-    .dso-sky-scroll {
-      overflow-x: auto;
-      overflow-y: hidden;
-      max-width: 100%;
-      -webkit-overflow-scrolling: touch;
-      touch-action: pan-x pinch-zoom;
-    }
-    .dso-sky-chart {
-      width: 220% !important;
-      min-width: 680px !important;
-      max-width: none !important;
-    }
+    html.dso-view-skymap .dso-skymap-stage { top: 56px; }
     html.dso-bg-site .dso-map-tip {
       display: none !important;
     }
@@ -456,6 +445,97 @@
     .dso-hero-copy {
       padding: 14px 12px calc(16px + env(safe-area-inset-bottom, 0px));
     }
+  }
+  html.dso-view-skymap.dso-bg-site,
+  html.dso-view-skymap.dso-bg-site body,
+  html.dso-view-skymap.dso-bg-site #root,
+  html.dso-view-skymap.dso-bg-site #root > div,
+  html.dso-view-skymap #root .dso-skymap-stage,
+  html.dso-view-skymap #root .dso-sky-scroll,
+  html.dso-view-skymap #root .dso-sky-chart {
+    background: #050810 !important;
+    background-color: #050810 !important;
+    background-image: none !important;
+  }
+  html.dso-view-skymap,
+  html.dso-view-skymap body {
+    overflow: hidden !important;
+    height: 100dvh !important;
+  }
+  html.dso-view-skymap #root > div > h1 {
+    display: none !important;
+  }
+  html.dso-view-skymap .dso-page-body {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  html.dso-view-skymap .dso-skymap-stage {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 80px;
+    z-index: 1;
+    background: #050810;
+    overflow: hidden;
+  }
+  html.dso-view-skymap .dso-sky-scroll {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    container-type: size;
+  }
+  html.dso-view-skymap .dso-sky-chart {
+    position: relative !important;
+    width: min(100cqw, calc(100cqh * 2)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: auto !important;
+    aspect-ratio: 2 / 1 !important;
+    margin: 0 auto;
+    background: #050810 !important;
+  }
+  html.dso-view-skymap .dso-skymap-hint,
+  html.dso-view-skymap .dso-skymap-overlay {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 6;
+    margin: 0;
+    max-width: 46ch;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    text-shadow: 0 1px 4px #000;
+    font-size: 15px;
+    line-height: 1.35;
+    pointer-events: none;
+  }
+  html.dso-view-skymap .dso-skymap-overlay {
+    pointer-events: auto;
+    max-width: 36rem;
+  }
+  @media (orientation: portrait) {
+    html.dso-view-skymap .dso-sky-scroll {
+      display: block;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+      container-type: normal;
+    }
+    html.dso-view-skymap .dso-sky-chart {
+      height: 100% !important;
+      width: auto !important;
+      max-width: none !important;
+      aspect-ratio: 2 / 1 !important;
+    }
+  }
+  @media (max-width: 600px) {
+    html.dso-view-skymap .dso-skymap-stage { top: 56px; }
   }
 </style>
 </head>
