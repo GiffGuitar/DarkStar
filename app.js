@@ -194,6 +194,77 @@ const C8 = "";
 const N6 = "";
 const SPECS = "";
 const EQUIP_GROUPS = ["Telescopes", "Planetary setup", "Mount", "Cameras", "Guiding", "Control", "Focuser", "Filters"];
+// Distance from Earth. Deep-sky values are light-years. The Sun, Moon, and
+// planets are miles. Comets are omitted on purpose. Sources are noted in the report.
+const DISTANCE = {
+  m42: "~1,344 ly",
+  soul: "~6,500 ly",
+  "soul-foraxx": "~6,500 ly",
+  "soul-part": "~6,500 ly",
+  heart: "~7,500 ly",
+  "heart-mel15": "~7,500 ly",
+  pacman: "~9,500 ly",
+  "pacman-alt": "~9,500 ly",
+  "pacman-foraxx": "~9,500 ly",
+  "elephants-trunk": "~2,450 ly",
+  "elephants-alt": "~2,450 ly",
+  iris: "~1,400 ly",
+  eagle: "~7,000 ly",
+  "eagle-drizzle": "~7,000 ly",
+  m101: "~21 million ly",
+  m13: "~25,000 ly",
+  dumbbell: "~1,200 ly",
+  pleiades: "~445 ly",
+  m51: "~31 million ly",
+  "bodes-cigar": "~11.6 million ly",
+  "bodes-110926": "~11.6 million ly",
+  m31: "~2.56 million ly",
+  "m31-13h": "~2.56 million ly",
+  "m33-29h": "~2.64 million ly",
+  "moon-single": "~238,900 miles",
+  "lunar-eclipse": "~238,900 miles",
+  "moon-911": "~238,900 miles",
+  "moon-relief": "~238,900 miles",
+  tycho: "~238,900 miles",
+  "moon-0504": "~238,900 miles",
+  "moon-crescent": "~238,900 miles",
+  "moon-022826": "~238,900 miles",
+  "moon-102326": "~238,900 miles",
+  "eclipse-totality": "~93 million miles",
+  "eclipse-prominences": "~93 million miles",
+  "eclipse-partial": "~93 million miles",
+  "sun-whitelight": "~93 million miles",
+  jupiter: "on 12 Dec 2023, ~392 million miles",
+  "jupiter-111323": "on 13 Nov 2023, ~372 million miles",
+  saturn: "~749 million to 1.03 billion miles",
+  "saturn-auto": "~749 million to 1.03 billion miles",
+  "saturn-rgb": "~749 million to 1.03 billion miles"
+};
+function tipDistance(ids) {
+  const vals = [];
+  for (let i = 0; i < ids.length; i++) {
+    const d = DISTANCE[ids[i]];
+    if (d && vals.indexOf(d) < 0) vals.push(d);
+  }
+  return vals.join(" · ");
+}
+const DISTANCE_RECORD = {
+  m31: {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "~2.56 million ly",
+    recorded: "21 January 2005"
+  },
+  "m31-13h": {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "~2.56 million ly",
+    recorded: "21 January 2005"
+  },
+  "m33-29h": {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "~2.64 million ly",
+    recorded: "21 January 2005"
+  }
+};
 const FACTS = {
   soul: "The Soul Nebula (IC 1848, Sh2-199) is a large emission nebula in Cassiopeia.",
   "soul-foraxx": "The Soul Nebula (IC 1848, Sh2-199) is a large emission nebula in Cassiopeia.",
@@ -2246,7 +2317,7 @@ function App() {
           }
         },
         /* @__PURE__ */ React.createElement("img", { src: verSrc(m.id), alt: "", width: 96, height: 64 }),
-        /* @__PURE__ */ React.createElement("span", null, m.name)
+        /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-copy" }, /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-name" }, m.name), DISTANCE[m.id] ? /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-dist" }, DISTANCE[m.id]) : null)
       ))
     ));
   }
@@ -2490,7 +2561,8 @@ function App() {
             marginTop: 6
           }
         },
-        mapTip.names.join(", ")
+        mapTip.names.join(", "),
+        tipDistance(mapTip.ids) ? /* @__PURE__ */ React.createElement("div", { className: "dso-map-tip-dist" }, tipDistance(mapTip.ids)) : null
       )
     ) : null,
     solarOn && solarLayer ? /* @__PURE__ */ React.createElement(
@@ -2579,8 +2651,15 @@ function App() {
     }
     const prevI = seqAt > 0 ? LISTED[seqAt - 1] : void 0;
     const nextI = seqAt >= 0 && seqAt < LISTED.length - 1 ? LISTED[seqAt + 1] : void 0;
+    const record = DISTANCE_RECORD[img.id];
     const props = [
+      ...record ? [
+        { label: "Catalog", value: record.catalog },
+        { label: "Distance", value: record.distance },
+        { label: "Date of record", value: record.recorded }
+      ] : [],
       { label: "Catalog", value: img.catalog },
+      ...!record && DISTANCE[img.id] ? [{ label: "Distance", value: DISTANCE[img.id] }] : [],
       ...img.dor ? [{ label: "Date of record", value: img.dor }] : img.id === "saturn" ? [{ label: "Date of record", value: "not recorded" }] : [],
       ...img.integ ? [{ label: "Integration", value: img.integ }] : [],
       ...img.filter ? [{ label: "Filter", value: gearLinks(img.filter, goEquip) }] : [],
