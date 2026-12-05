@@ -250,7 +250,13 @@ const FACTS = {
   "eclipse-partial": "In the partial phase of a solar eclipse, the Moon covers only part of the Sun\u2019s disk and leaves a crescent of photosphere.",
   "sun-whitelight": "In white light, sunspots appear as darker, cooler regions in the photosphere.",
   horsehead: "The Horsehead Nebula (Barnard 33) is a dark nebula silhouetted against the emission nebula IC 434 in Orion.",
-  m42: "The Orion Nebula (M42, NGC 1976) is a bright emission nebula in Orion\u2019s sword."
+  m42: "The Orion Nebula (M42, NGC 1976) is a bright emission nebula in Orion\u2019s sword.",
+  "draco-trio": "The Draco Trio is the galaxy group NGC 5981, NGC 5982, and NGC 5985 in Draco.",
+  m101: "The Pinwheel Galaxy (M101, NGC 5457) is a face-on spiral galaxy in Ursa Major.",
+  "moon-crescent": "A crescent Moon.",
+  "heart-mel15": "Melotte 15 is the open cluster at the center of the Heart Nebula (IC 1805) in Cassiopeia.",
+  "saturn-auto": "Saturn is the sixth planet from the Sun.",
+  "saturn-rgb": "Saturn is the sixth planet from the Sun."
 };
 const RAW_I = [
   ["soul", "The Soul Nebula", "IC 1848, Sh2-199, W5", "Emission nebula", "Cassiopeia", "2026-11-18", "17 h total (per log caption)", "Optolong L-Extreme (dual narrowband)", "111826_TheSoul.odt", "2026-11-18", "alternate", 1, 0, "", "Askar 120 APO with 0.8\xD7 reducer (\u2248678 mm) \xB7 ZWO ASI2600MC Air (APS-C, 23.5 \xD7 15.7 mm) \xB7 ZWO AM5N", ""],
@@ -308,7 +314,29 @@ const RAW_I = [
   ["bodes-cigar", "Bode\u2019s Galaxy & the Cigar Galaxy", "M81, M82, NGC 3031, NGC 3034", "Spiral & starburst galaxies", "UMa", "2025-03-10", "17.25 h", "ZWO UV IR CUT 2\u2033", "031025_ASI2600 Air_Bodes.odt", "2025-03-10", "standard", 1, 47, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5", "https://app.astrobin.com/i/q7j3o8"],
   ["lion", "Sh2-132, the Lion Nebula", "Sh2-132", "Emission nebula", "Cep", "2025-10-01", "22.67 h", "Optolong L-eXtreme 2\u2033", "100125_TheLion_Multi_Night.odt", "2025-10-01", "standard", 1, 48, "Filename was corrected on WGSASTRO on 2026-11-28 (backups kept): 100125_TheLion_Multi_Night.odt, matching the 2025-10-01 date of record. Catalog acquisition dates also include 2025-10-03 and 2025-10-04.", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/n33z1t"],
   ["horsehead", "The Horsehead Nebula", "Barnard 33, IC 434", "Dark nebula", "Orion", "2025-01-15", "2 h", "Optolong L-eXtreme 2\u2033", "011525_Askar120_M45.odt", "2025-01-15", "standard", 1, 54, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI533MC Pro \xB7 ZWO AM5", "https://app.astrobin.com/i/emygbh"],
-  ["m42", "The Orion Nebula", "M42, NGC 1976", "Emission nebula", "Orion", "2025-02-25", "4 h", "ZWO UV IR CUT 2\u2033", "022425_Askar120_ASI2600 Air_First Light.odt", "2025-02-24; 2025-02-25", "standard", 1, 55, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5", "https://app.astrobin.com/i/ywu9q2"]
+  ["m42", "The Orion Nebula", "M42, NGC 1976", "Emission nebula", "Orion", "2025-02-25", "4 h", "ZWO UV IR CUT 2\u2033", "022425_Askar120_ASI2600 Air_First Light.odt", "2025-02-24; 2025-02-25", "standard", 1, 55, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5", "https://app.astrobin.com/i/ywu9q2"],
+  ["draco-trio", "The Draco Trio", "NGC 5981, NGC 5982, NGC 5985", "Galaxy group", "Draco", "", "", "", "", "", "standard", 1, 56, "", "", ""],
+  ["m101", "The Pinwheel Galaxy", "M101, NGC 5457", "Spiral galaxy", "Ursa Major", "", "about 18 h", "", "", "", "standard", 1, 57, "", "", ""],
+  ["butterfly-foraxx", "The Butterfly Nebula (Foraxx)", "IC 1318, Sh2-108", "Emission nebula", "Cyg", "", "", "", "", "", "iteration", 1, 58, "", "", ""],
+  ["moon-crescent", "Crescent Moon", "Luna", "Moon", "", "", "", "", "", "", "iteration", 0, 59, "", "", ""],
+  ["elephants-alt", "The Elephant\u2019s Trunk (alternate)", "IC 1396, vdB 142", "Emission nebula", "Cep", "", "", "", "", "", "iteration", 1, 60, "", "", ""],
+  ["fireworks-wide", "The Fireworks Galaxy & Flying Geese Cluster (alternate)", "NGC 6946, NGC 6939", "Spiral galaxy & cluster", "Cep", "", "", "", "", "", "iteration", 1, 61, "", "", ""],
+  ["pelican-foraxx", "The Pelican Nebula (Foraxx)", "IC 5070, IC 5067", "Emission nebula", "Cyg", "", "", "", "", "", "iteration", 1, 62, "", "", ""],
+  ["horsehead-foraxx", "The Horsehead Nebula (Foraxx)", "Barnard 33, IC 434", "Dark nebula", "Orion", "", "", "", "", "", "iteration", 1, 63, "", "", ""],
+  ["jupiter-111323", "Jupiter", "Jupiter", "Planet", "", "2023-11-13", "", "", "", "", "iteration", 0, 64, "", "", ""],
+  ["eagle-drizzle", "The Eagle Nebula (drizzle)", "M16, NGC 6611, IC 4703", "Emission nebula & cluster", "Ser", "", "", "", "", "", "iteration", 1, 65, "", "", ""],
+  ["bodes-110926", "Bode\u2019s Galaxy & the Cigar Galaxy", "M81, M82, NGC 3031, NGC 3034", "Spiral & starburst galaxies", "UMa", "2026-11-09", "", "", "", "", "iteration", 1, 66, "", "", ""],
+  ["heart-mel15", "Melotte 15", "Melotte 15, IC 1805", "Open cluster", "Cassiopeia", "", "", "", "", "", "iteration", 1, 67, "", "", ""],
+  ["moon-022826", "The Moon", "Luna", "Moon", "", "2026-02-28", "", "", "", "", "iteration", 0, 68, "", "", ""],
+  ["moon-102326", "The Moon", "Luna", "Moon", "", "2026-10-23", "", "", "", "", "iteration", 0, 69, "", "", ""],
+  ["ngc7822-foraxx", "NGC 7822 (Foraxx)", "NGC 7822, Sh2-171", "Emission nebula", "Cep", "", "", "", "", "", "iteration", 1, 70, "", "", ""],
+  ["pacman-alt", "The Pacman Nebula (alternate)", "NGC 281, IC 1590, Sh2-184", "Emission nebula", "Cas", "", "", "", "", "", "iteration", 1, 71, "", "", ""],
+  ["pacman-foraxx", "The Pacman Nebula (Foraxx)", "NGC 281, IC 1590, Sh2-184", "Emission nebula", "Cas", "", "", "", "", "", "iteration", 1, 72, "", "", ""],
+  ["ngc7822-question", "The Question Mark Nebula", "NGC 7822, Sh2-171", "Emission nebula", "Cep", "", "", "", "", "", "iteration", 1, 73, "", "", ""],
+  ["saturn-auto", "Saturn (Autostakker)", "Saturn", "Planet", "", "", "", "", "", "", "iteration", 0, 74, "", "", ""],
+  ["saturn-rgb", "Saturn (RGB)", "Saturn", "Planet", "", "", "", "", "", "", "iteration", 0, 75, "", "", ""],
+  ["shark-trad", "The Dark Shark (traditional)", "LDN 1235, Sh2-?", "Dark nebula", "Cep", "", "", "", "", "", "iteration", 1, 76, "", "", ""],
+  ["wizard-foraxx", "The Wizard Nebula (Foraxx)", "NGC 7380, Sh2-142", "Emission nebula & cluster", "Cep", "", "", "", "", "", "iteration", 1, 77, "", "", ""]
 ];
 const RAW_P = [
   ["111826_TheSoul.odt", "2026-11-18", "soul", "2026-11-18_TheSoul_DarkStar.pdf (original-style / Dark Star render on file)"],
@@ -497,7 +525,9 @@ const RAW_MAP = [
   ["bodes-cigar", 53, 7.2],
   ["lion", 18.16, 14.06],
   ["horsehead", 73.5, 51.68],
-  ["m42", 73.85, 53.69]
+  ["m42", 73.85, 53.69],
+  ["draco-trio", 38.08, 12.25],
+  ["m101", 41.83, 14.97]
 ];
 function unpackI(row) {
   return {
@@ -520,6 +550,7 @@ function unpackI(row) {
   };
 }
 const IMAGES = RAW_I.map(unpackI);
+const LISTED = IMAGES.filter((im) => im.role !== "iteration");
 const PRIMARY = RAW_P.map((r) => ({ file: r[0], date: r[1], targets: r[2] ? r[2].split(",") : [], render: r[3] || "" }));
 const EARLIER = RAW_E.map((r) => ({ file: r[0], date: r[1], targets: r[2] ? r[2].split(",") : [], render: "" }));
 const BY_ID = {};
@@ -528,18 +559,56 @@ const MAP_MARKS = RAW_MAP.map((r) => {
   const ids = String(r[0]).split(",");
   return { ids, names: ids.map((id) => BY_ID[id] ? BY_ID[id].name : id), x: Number(r[1]), y: Number(r[2]) };
 });
-const FAMILY = {
-  soul: ["soul-foraxx", "soul", "soul-part"],
-  "soul-foraxx": ["soul-foraxx", "soul", "soul-part"],
-  "soul-part": ["soul-foraxx", "soul", "soul-part"],
-  m31: ["m31-13h", "m31"],
-  "m31-13h": ["m31-13h", "m31"]
-};
+const FAMILY_GROUPS = [
+  ["soul-foraxx", "soul", "soul-part"],
+  ["m31-13h", "m31"],
+  ["butterfly", "butterfly-foraxx"],
+  ["moon-single", "moon-crescent", "moon-022826", "moon-102326"],
+  ["elephants-trunk", "elephants-alt"],
+  ["fireworks", "fireworks-wide"],
+  ["pelican-hubble", "pelican-foraxx"],
+  ["horsehead", "horsehead-foraxx"],
+  ["jupiter", "jupiter-111323"],
+  ["eagle", "eagle-drizzle"],
+  ["bodes-cigar", "bodes-110926"],
+  ["heart", "heart-mel15"],
+  ["ngc7822", "ngc7822-foraxx", "ngc7822-question"],
+  ["pacman", "pacman-alt", "pacman-foraxx"],
+  ["saturn", "saturn-auto", "saturn-rgb"],
+  ["dark-shark", "shark-trad"],
+  ["wizard", "wizard-foraxx"]
+];
+const FAMILY = {};
+for (const ids of FAMILY_GROUPS) {
+  for (const id of ids) FAMILY[id] = ids;
+}
 const LOGS_LIVE = false;
 const VERSION_LABELS = {
   "soul-foraxx": "Featured (2025)",
   soul: "Nov 2026",
-  "soul-part": "Part of the Soul"
+  "soul-part": "Part of the Soul",
+  "moon-single": "Single exposure",
+  "moon-crescent": "Crescent",
+  "moon-022826": "Feb 2026",
+  "moon-102326": "Oct 2026",
+  "butterfly-foraxx": "Foraxx",
+  "elephants-alt": "Alternate",
+  "fireworks-wide": "Alternate",
+  "pelican-foraxx": "Foraxx",
+  "horsehead-foraxx": "Foraxx",
+  jupiter: "Dec 2023",
+  "jupiter-111323": "Nov 2023",
+  "eagle-drizzle": "Drizzle",
+  "bodes-110926": "Nov 2026",
+  "heart-mel15": "Melotte 15",
+  "ngc7822-foraxx": "Foraxx",
+  "ngc7822-question": "Question Mark",
+  "pacman-alt": "Alternate",
+  "pacman-foraxx": "Foraxx",
+  "saturn-auto": "Autostakker",
+  "saturn-rgb": "RGB",
+  "shark-trad": "Traditional",
+  "wizard-foraxx": "Foraxx"
 };
 function versionLabel(im) {
   if (!im) return "";
@@ -584,7 +653,17 @@ function showDate(d) {
   return d;
 }
 function draftStory(im) {
-  const fact = FACTS[im.id] || "";
+  let fact = FACTS[im.id] || "";
+  if (!fact && im.role === "iteration") {
+    const fam = FAMILY[im.id] || [];
+    for (let i = 0; i < fam.length; i++) {
+      const other = BY_ID[fam[i]];
+      if (other && other.role !== "iteration" && FACTS[other.id]) {
+        fact = FACTS[other.id];
+        break;
+      }
+    }
+  }
   const bits = fact ? [fact] : [];
   if (im.dor && im.integ) bits.push("This gallery frame is dated " + im.dor + ", with " + im.integ + " of integration.");
   else if (im.dor) bits.push("This gallery frame is dated " + im.dor + ".");
@@ -617,7 +696,41 @@ function atlasWindow(src, sw, sh, x, y, w, h, alt) {
     /* @__PURE__ */ React.createElement(Image, { src, alt, fit: "cover", width: "100%", ratio: sw + "/" + sh })
   ));
 }
+const ADDED = {
+  "draco-trio": { src: "assets/added/draco-trio.jpg", thumb: "assets/added/thumbs/draco-trio.jpg", w: 3000, h: 2785 },
+  m101: { src: "assets/added/m101.jpg", thumb: "assets/added/thumbs/m101.jpg", w: 3000, h: 1739 },
+  "butterfly-foraxx": { src: "assets/added/butterfly-foraxx.jpg", w: 3000, h: 3000 },
+  "moon-crescent": { src: "assets/added/moon-crescent.jpg", w: 2392, h: 1844 },
+  "elephants-alt": { src: "assets/added/elephants-alt.jpg", w: 3000, h: 2108 },
+  "fireworks-wide": { src: "assets/added/fireworks-wide.jpg", w: 3000, h: 1962 },
+  "pelican-foraxx": { src: "assets/added/pelican-foraxx.jpg", w: 3000, h: 2000 },
+  "horsehead-foraxx": { src: "assets/added/horsehead-foraxx.jpg", w: 3000, h: 1948 },
+  "jupiter-111323": { src: "assets/added/jupiter-111323.jpg", w: 484, h: 388 },
+  "eagle-drizzle": { src: "assets/added/eagle-drizzle.jpg", w: 3000, h: 2035 },
+  "bodes-110926": { src: "assets/added/bodes-110926.jpg", w: 3000, h: 1770 },
+  "heart-mel15": { src: "assets/added/heart-mel15.jpg", w: 2315, h: 3000 },
+  "moon-022826": { src: "assets/added/moon-022826.jpg", w: 1920, h: 1088 },
+  "moon-102326": { src: "assets/added/moon-102326.jpg", w: 2820, h: 1614 },
+  "ngc7822-foraxx": { src: "assets/added/ngc7822-foraxx.jpg", w: 3000, h: 1830 },
+  "pacman-alt": { src: "assets/added/pacman-alt.jpg", w: 3000, h: 1976 },
+  "pacman-foraxx": { src: "assets/added/pacman-foraxx.jpg", w: 3000, h: 1976 },
+  "ngc7822-question": { src: "assets/added/ngc7822-question.jpg", w: 3000, h: 1923 },
+  "saturn-auto": { src: "assets/added/saturn-auto.jpg", w: 496, h: 467 },
+  "saturn-rgb": { src: "assets/added/saturn-rgb.jpg", w: 464, h: 348 },
+  "shark-trad": { src: "assets/added/shark-trad.jpg", w: 2430, h: 3000 },
+  "wizard-foraxx": { src: "assets/added/wizard-foraxx.jpg", w: 3000, h: 1832 }
+};
+function fileFrame(im, kind) {
+  const file = ADDED[im.id];
+  const alt = kind === "hero" ? im.name + ". " + im.catalog + "." : im.name;
+  const src = kind === "thumb" && file.thumb ? file.thumb : file.src;
+  if (kind === "hero") {
+    return /* @__PURE__ */ React.createElement("div", { className: "dso-file-hero", style: { width: "100%", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
+  }
+  return /* @__PURE__ */ React.createElement("div", { className: "dso-file-thumb", style: { position: "relative", width: "100%", aspectRatio: "3 / 2", overflow: "hidden", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
+}
 function frame(im, kind) {
+  if (ADDED[im.id]) return fileFrame(im, kind);
   const alt = im.name + ". " + im.catalog + ".";
   const recHero = HERO_REC[im.id];
   const rec = kind === "hero" && recHero ? recHero : THUMB_REC[im.id];
@@ -1788,7 +1901,7 @@ function splitProjected(points) {
 }
 function solarImageIds(kind) {
   if (kind === "sun") return IMAGES.filter((im) => im.id === "sun-whitelight" || im.id.indexOf("eclipse-") === 0).map((im) => im.id);
-  if (kind === "moon") return IMAGES.filter((im) => im.id.indexOf("moon-") === 0 || im.id === "lunar-eclipse").map((im) => im.id);
+  if (kind === "moon") return IMAGES.filter((im) => im.role !== "iteration" && (im.id.indexOf("moon-") === 0 || im.id === "lunar-eclipse")).map((im) => im.id);
   return [];
 }
 const SOLAR_SPEC = [
@@ -2178,8 +2291,8 @@ function App() {
     setStack([prev.frame]);
   }
   const visible = useMemo(() => {
-    if (filter === "all") return IMAGES;
-    return IMAGES.filter((im) => groupOf(im) === filter);
+    if (filter === "all") return LISTED;
+    return LISTED.filter((im) => groupOf(im) === filter);
   }, [filter]);
   const img = cur.id && (cur.v === "image" || cur.v === "log" || cur.v === "equip") ? BY_ID[cur.id] : void 0;
   const log = cur.v === "log" && cur.id ? PRIMARY.find((l) => l.file === cur.id) || EARLIER.find((l) => l.file === cur.id) : void 0;
@@ -2379,21 +2492,26 @@ function App() {
       Segmented,
       {
         options: [
-          { value: "all", label: "All", count: IMAGES.length },
-          { value: "nebulae", label: "Nebulae", count: IMAGES.filter((im) => groupOf(im) === "nebulae").length },
-          { value: "galaxies", label: "Galaxies", count: IMAGES.filter((im) => groupOf(im) === "galaxies").length },
-          { value: "clusters", label: "Clusters", count: IMAGES.filter((im) => groupOf(im) === "clusters").length },
-          { value: "solar", label: "Solar System", count: IMAGES.filter((im) => groupOf(im) === "solar").length }
+          { value: "all", label: "All", count: LISTED.length },
+          { value: "nebulae", label: "Nebulae", count: LISTED.filter((im) => groupOf(im) === "nebulae").length },
+          { value: "galaxies", label: "Galaxies", count: LISTED.filter((im) => groupOf(im) === "galaxies").length },
+          { value: "clusters", label: "Clusters", count: LISTED.filter((im) => groupOf(im) === "clusters").length },
+          { value: "solar", label: "Solar System", count: LISTED.filter((im) => groupOf(im) === "solar").length }
         ],
         value: filter,
         onChange: (value) => setFilter(value)
       }
-    )), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Fifty-six curated stills. Lunar, planetary, comet, and eclipse images are grouped in the Solar System section. Saturn, the white-light Sun, and the April 8, 2024 total solar eclipse from Carmel, Indiana, are in that section and are not marked on the sky map. The sky map uses the 33-hour Andromeda image and the one 29-hour Triangulum image (M33_Subselect). Soul still has more than one version, with a featured default marked until a final choice is made. Alternates are labeled."), filter !== "all" ? /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Showing ", visible.length, " of ", IMAGES.length, ".") : null, filter !== "solar" ? /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, visible.filter((it) => groupOf(it) !== "solar").map((it) => galleryCard(it, go))) : null, filter === "all" || filter === "solar" ? /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", { className: "dso-gal-subhead" }, "Solar System"), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Lunar, planetary, comet, and eclipse images from the gallery, grouped here. These objects are not marked on the sky map because they have no fixed sky position."), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, IMAGES.filter((it) => groupOf(it) === "solar").map((it) => galleryCard(it, go)))) : null));
+    )), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Fifty-eight curated stills. Lunar, planetary, comet, and eclipse images are grouped in the Solar System section. Saturn, the white-light Sun, and the April 8, 2024 total solar eclipse from Carmel, Indiana, are in that section and are not marked on the sky map. The sky map uses the 33-hour Andromeda image and the one 29-hour Triangulum image (M33_Subselect). Soul still has more than one version, with a featured default marked until a final choice is made. Alternates are labeled."), filter !== "all" ? /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Showing ", visible.length, " of ", LISTED.length, ".") : null, filter !== "solar" ? /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, visible.filter((it) => groupOf(it) !== "solar").map((it) => galleryCard(it, go))) : null, filter === "all" || filter === "solar" ? /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", { className: "dso-gal-subhead" }, "Solar System"), /* @__PURE__ */ React.createElement("p", { className: "dso-gal-intro" }, "Lunar, planetary, comet, and eclipse images from the gallery, grouped here. These objects are not marked on the sky map because they have no fixed sky position."), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-grid" }, LISTED.filter((it) => groupOf(it) === "solar").map((it) => galleryCard(it, go)))) : null));
   } else if (cur.v === "image" && img) {
     const logs = img.log ? img.log.split(";").map((s) => s.trim()).filter(Boolean) : [];
-    const idx = IMAGES.findIndex((x) => x.id === img.id);
-    const prevI = idx > 0 ? IMAGES[idx - 1] : void 0;
-    const nextI = idx >= 0 && idx < IMAGES.length - 1 ? IMAGES[idx + 1] : void 0;
+    let seqAt = LISTED.findIndex((x) => x.id === img.id);
+    if (seqAt < 0) {
+      const fam = FAMILY[img.id] || [];
+      const keyId = fam.find((id) => BY_ID[id] && BY_ID[id].role !== "iteration");
+      seqAt = keyId ? LISTED.findIndex((x) => x.id === keyId) : -1;
+    }
+    const prevI = seqAt > 0 ? LISTED[seqAt - 1] : void 0;
+    const nextI = seqAt >= 0 && seqAt < LISTED.length - 1 ? LISTED[seqAt + 1] : void 0;
     const props = [
       { label: "Catalog", value: img.catalog },
       ...img.dor ? [{ label: "Date of record", value: img.dor }] : img.id === "saturn" ? [{ label: "Date of record", value: "not recorded" }] : [],
@@ -2423,7 +2541,7 @@ function App() {
           }
         },
         img.name
-      )), versionRow(img, go), /* @__PURE__ */ React.createElement(Section, { heading: img.name }, img.role === "featured-default" ? /* @__PURE__ */ React.createElement(Status, { tone: "success" }, "Featured version") : null, img.role === "alternate" ? /* @__PURE__ */ React.createElement(Status, { tone: "accent" }, "Alternate version") : null, /* @__PURE__ */ React.createElement(Properties, { items: props }), /* @__PURE__ */ React.createElement(Text, null, draftStory(img)), img.logNote ? /* @__PURE__ */ React.createElement(Text, null, img.logNote) : null), logs.length ? /* @__PURE__ */ React.createElement(Section, { heading: "Imaging logs" }, LOGS_LIVE ? logs.map((fn) => /* @__PURE__ */ React.createElement(Button, { key: fn, label: fn, onClick: () => go({ v: "log", id: fn }) })) : /* @__PURE__ */ React.createElement("p", { className: "dso-logs-coming" }, "Logs coming")) : null, img.astrobin ? /* @__PURE__ */ React.createElement(Section, { heading: "AstroBin" }, /* @__PURE__ */ React.createElement(Text, null, img.astrobin)) : null, /* @__PURE__ */ React.createElement(Section, { heading: "Continue" }, prevI ? /* @__PURE__ */ React.createElement(Button, { label: "Previous: " + prevI.name, onClick: () => setStack([{ v: "image", id: prevI.id }]) }) : null, nextI ? /* @__PURE__ */ React.createElement(Button, { label: "Next: " + nextI.name, onClick: () => setStack([{ v: "image", id: nextI.id }]) }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Back to gallery", onClick: () => jump({ v: "gallery" }) })))
+      )), versionRow(img, go), /* @__PURE__ */ React.createElement(Section, { heading: img.name }, img.role === "featured-default" ? /* @__PURE__ */ React.createElement(Status, { tone: "success" }, "Featured version") : null, img.role === "alternate" || img.role === "iteration" ? /* @__PURE__ */ React.createElement(Status, { tone: "accent" }, "Alternate version") : null, /* @__PURE__ */ React.createElement(Properties, { items: props }), /* @__PURE__ */ React.createElement(Text, null, draftStory(img)), img.logNote ? /* @__PURE__ */ React.createElement(Text, null, img.logNote) : null), logs.length ? /* @__PURE__ */ React.createElement(Section, { heading: "Imaging logs" }, LOGS_LIVE ? logs.map((fn) => /* @__PURE__ */ React.createElement(Button, { key: fn, label: fn, onClick: () => go({ v: "log", id: fn }) })) : /* @__PURE__ */ React.createElement("p", { className: "dso-logs-coming" }, "Logs coming")) : null, img.astrobin ? /* @__PURE__ */ React.createElement(Section, { heading: "AstroBin" }, /* @__PURE__ */ React.createElement(Text, null, img.astrobin)) : null, /* @__PURE__ */ React.createElement(Section, { heading: "Continue" }, prevI ? /* @__PURE__ */ React.createElement(Button, { label: "Previous: " + prevI.name, onClick: () => setStack([{ v: "image", id: prevI.id }]) }) : null, nextI ? /* @__PURE__ */ React.createElement(Button, { label: "Next: " + nextI.name, onClick: () => setStack([{ v: "image", id: nextI.id }]) }) : null, /* @__PURE__ */ React.createElement(Button, { label: "Back to gallery", onClick: () => jump({ v: "gallery" }) })))
     );
   } else if (cur.v === "logs") {
     body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" }, /* @__PURE__ */ React.createElement("p", { className: "dso-logs-note" }, "Imaging logs are being converted; links will appear here as they're ready."), /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "These are the date-matched logs that go with the gallery images. Every sky-map target now has a linked log, including the Western Veil (both nights, 7 and 8 Sep 2025) and the Lion (1 Oct 2025) after the typo filenames were corrected on WGSASTRO on 28 Nov 2026. Where an original-log render exists, it is named on the log page."), logLedger(PRIMARY, go)), /* @__PURE__ */ React.createElement(Section, { heading: "Earlier sessions", collapsible: true, defaultOpen: false }, /* @__PURE__ */ React.createElement(Text, null, "Other log filenames that name a site target but are not the linked log for the current gallery image. Unparsed filename dates are not guessed."), logLedger(EARLIER, go)))));
