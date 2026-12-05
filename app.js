@@ -2141,14 +2141,22 @@ function App() {
   }
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key === "Escape") closeMapTip();
+      if (e.key === "Escape") {
+        closeMapTip();
+        setMapPick(null);
+      }
     };
     const onScroll = () => closeMapTip();
     const onPointerDown = (e) => {
       if (e.pointerType === "touch") lastPointer.current = "touch";
       else if (e.pointerType === "mouse" || e.pointerType === "pen") lastPointer.current = "mouse";
       const el = e.target;
-      if (el && el.closest && el.closest("[data-sky-mark]")) return;
+      if (el && el.closest && (el.closest("[data-sky-mark]") || el.closest(".dso-chooser"))) return;
+      if (el && el.closest && el.closest(".dso-chooser-back")) {
+        setMapPick(null);
+        closeMapTip();
+        return;
+      }
       closeMapTip();
     };
     window.addEventListener("keydown", onKey);
@@ -2193,21 +2201,75 @@ function App() {
     }
     return out;
   }
-  function openMark(m) {
-    const orionPair = m.ids.includes("m42") || m.ids.includes("horsehead");
-    let marks = orionPair ? MAP_MARKS.filter((mk) => mk.ids.includes("m42") || mk.ids.includes("horsehead")) : [m];
-    if (!orionPair && typeof document !== "undefined") {
-      const chart = document.querySelector(".dso-sky-chart");
-      const box = chart ? chart.getBoundingClientRect() : null;
-      if (box && box.width > 0 && box.width < 760) {
-        const near = MAP_MARKS.filter((mk) => {
-          const dx = (mk.x - m.x) / 100 * box.width;
-          const dy = (mk.y - m.y) / 100 * box.height;
-          return dx * dx + dy * dy <= 40 * 40;
-        });
-        if (near.length > 1) marks = near;
-      }
+  function skyChooser(pick, go, close) {
+    if (!pick || !pick.marks) return null;
+    const opts = choicesOf(pick.marks);
+    if (opts.length < 2) return null;
+    const narrow = typeof window !== "undefined" && window.innerWidth <= 700;
+    let style = { left: "50%", top: "50%", transform: "translate(-50%, -50%)" };
+    if (!narrow && pick.ax != null && pick.ay != null) {
+      const w = 400;
+      const h = Math.min(window.innerHeight * 0.72, 96 + opts.length * 80);
+      let left = pick.ax + 22;
+      let top = pick.ay - 28;
+      if (left + w > window.innerWidth - 12) left = pick.ax - w - 22;
+      if (left < 12) left = 12;
+      if (top + h > window.innerHeight - 12) top = Math.max(12, window.innerHeight - h - 12);
+      if (top < 12) top = 12;
+      style = { left: left + "px", top: top + "px", transform: "none" };
     }
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-chooser-back", onPointerDown: (e) => {
+      e.stopPropagation();
+      close();
+    } }), /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "dso-chooser" + (narrow ? " is-sheet" : ""),
+        role: "dialog",
+        "aria-modal": "true",
+        "aria-label": "Choose an image",
+        "data-grok-keep-colors": "",
+        style,
+        onPointerDown: (e) => e.stopPropagation()
+      },
+      /* @__PURE__ */ React.createElement("div", { className: "dso-chooser-head" }, /* @__PURE__ */ React.createElement("h2", null, "Several images sit on this part of the sky"), /* @__PURE__ */ React.createElement("button", { type: "button", className: "dso-chooser-x", onClick: close }, "Close")),
+      /* @__PURE__ */ React.createElement("p", { className: "dso-chooser-lead" }, "Choose one"),
+      opts.map((m) => /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          key: m.id,
+          type: "button",
+          className: "dso-chooser-choice",
+          onClick: () => {
+            close();
+            go({ v: "image", id: m.id });
+          }
+        },
+        /* @__PURE__ */ React.createElement("img", { src: verSrc(m.id), alt: "", width: 96, height: 64 }),
+        /* @__PURE__ */ React.createElement("span", null, m.name)
+      ))
+    ));
+  }
+  function clusterMarks(m) {
+    let box = null;
+    if (typeof document !== "undefined") {
+      const chart = document.querySelector(".dso-sky-chart");
+      box = chart ? chart.getBoundingClientRect() : null;
+    }
+    const near = MAP_MARKS.filter((mk) => {
+      if (box && box.width > 0 && box.height > 0) {
+        const dx = (mk.x - m.x) / 100 * box.width;
+        const dy = (mk.y - m.y) / 100 * box.height;
+        return dx * dx + dy * dy <= 32 * 32;
+      }
+      const dx = mk.x - m.x;
+      const dy = (mk.y - m.y) / 2;
+      return dx * dx + dy * dy <= 2.3 * 2.3;
+    });
+    return near.length ? near : [m];
+  }
+  function openMark(m, e) {
+    const marks = clusterMarks(m);
     const opts = choicesOf(marks);
     if (opts.length <= 1) {
       setMapPick(null);
@@ -2215,8 +2277,13 @@ function App() {
       go({ v: "image", id: opts[0] ? opts[0].id : m.ids[0] });
       return;
     }
-    setMapPick(marks);
-    openMapTip(m);
+    const host = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null;
+    setMapPick({
+      marks,
+      ax: host ? host.left + host.width / 2 : null,
+      ay: host ? host.top + host.height / 2 : null
+    });
+    openMapTip(m, e && e.pointerType === "touch");
   }
   function toggleSolar() {
     setSolarOn((prev) => {
@@ -2242,7 +2309,7 @@ function App() {
       return;
     }
     closeMapTip();
-    setMapPick([{ ids: b.ids, names: b.names, x: b.x, y: b.y }]);
+    setMapPick({ marks: [{ ids: b.ids, names: b.names, x: b.x, y: b.y }], ax: null, ay: null });
   }
   function originLabel(f) {
     if (f.v === "skymap") return "Sky map";
@@ -2293,7 +2360,7 @@ function App() {
       const mark = MAP_MARKS.find((m) => m.ids.join(",") === prev.mapIds);
       if (mark) {
         setMapTip(mark);
-        setMapPick(mark.ids.length > 1 ? [mark] : null);
+        setMapPick(mark.ids.length > 1 ? { marks: clusterMarks(mark), ax: null, ay: null } : null);
       }
     }
     setStack([prev.frame]);
@@ -2364,7 +2431,7 @@ function App() {
         onPointerDown: (e) => {
           lastPointer.current = e.pointerType === "touch" ? "touch" : "mouse";
         },
-        onClick: (e) => openMark(resolveNearestHit(e, m)),
+        onClick: (e) => openMark(resolveNearestHit(e, m), e),
         onMouseEnter: (e) => openMapTip(resolveNearestHit(e, m)),
         onMouseMove: (e) => {
           const r = resolveNearestHit(e, m);
@@ -2391,7 +2458,7 @@ function App() {
         }
       }
     )),
-    mapTip ? /* @__PURE__ */ React.createElement(
+    mapTip && !mapPick ? /* @__PURE__ */ React.createElement(
       "div",
       {
         className: "dso-map-tip",
@@ -2468,18 +2535,10 @@ function App() {
       /* @__PURE__ */ React.createElement("span", { className: "dso-solar-label is-" + b.body.toLowerCase(), style: { color: b.labelColor } }, b.text)
     )) : null
   ));
-  const mapChoices = mapPick ? choicesOf(mapPick) : [];
-  const mapCaption = mapChoices.length > 1 ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Several images sit on this part of the sky. Choose one:"), /* @__PURE__ */ React.createElement("div", { className: "dso-map-choices" }, mapChoices.map((m) => /* @__PURE__ */ React.createElement(
-    Button,
-    {
-      key: m.id,
-      label: m.name,
-      onClick: () => {
-        setMapPick(null);
-        go({ v: "image", id: m.id });
-      }
-    }
-  )))) : /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, mapTip ? mapTip.names.join(", ") + ". Tap the marker to open its page." : "Tap a gold marker to open that image. The name and equipment appear here on hover or focus."), tipIm && (tipIm.gear || tipIm.filter) ? /* @__PURE__ */ React.createElement(Text, null, "Equipment: ", tipIm.gear ? gearLinks(tipIm.gear, goEquip) : "not recorded", tipIm.filter ? /* @__PURE__ */ React.createElement(React.Fragment, null, " \xB7 Filter: ", gearLinks(tipIm.filter, goEquip)) : null) : null);
+  const closePick = () => {
+    setMapPick(null);
+    closeMapTip();
+  };
   let body = null;
   if (cur.v === "home") {
     body = showFly ? /* @__PURE__ */ React.createElement(FlyIntro, { onOpenSky: () => jump({ v: "skymap" }) }) : null;
@@ -2494,7 +2553,7 @@ function App() {
       },
       /* @__PURE__ */ React.createElement("span", null, "Solar System"),
       /* @__PURE__ */ React.createElement("span", { className: "dso-solar-track", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { className: "dso-solar-knob" }))
-    ), solarOn && solarLayer ? /* @__PURE__ */ React.createElement("div", { className: "dso-solar-legend" }, "Positions for tonight, ", solarLayer.when, " \u00b7 dashed line = the Sun and planets' path \u00b7 gold ring = you have photos") : null), mapChoices.length > 1 ? /* @__PURE__ */ React.createElement("div", { className: "dso-skymap-overlay" }, mapCaption) : /* @__PURE__ */ React.createElement("p", { className: "dso-skymap-hint" }, "Tap a gold marker to open that image."));
+    ), solarOn && solarLayer ? /* @__PURE__ */ React.createElement("div", { className: "dso-solar-legend" }, "Positions for tonight, ", solarLayer.when, " \u00b7 dashed line = the Sun and planets' path \u00b7 gold ring = you have photos") : null), /* @__PURE__ */ React.createElement("p", { className: "dso-skymap-hint" }, "Tap a gold marker to open that image."), skyChooser(mapPick, go, closePick));
   } else if (cur.v === "gallery") {
     body = /* @__PURE__ */ React.createElement("div", { className: "dso-gal", style: { backgroundColor: "#07080d", color: "#e8e4dc" } }, /* @__PURE__ */ React.createElement(SoulWash, null), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-content" }, /* @__PURE__ */ React.createElement("h1", { className: "dso-gal-heading" }, "Gallery"), /* @__PURE__ */ React.createElement("div", { className: "dso-gal-filters" }, /* @__PURE__ */ React.createElement(
       Segmented,
