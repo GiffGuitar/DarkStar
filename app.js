@@ -194,6 +194,111 @@ const C8 = "";
 const N6 = "";
 const SPECS = "";
 const EQUIP_GROUPS = ["Telescopes", "Planetary setup", "Mount", "Cameras", "Guiding", "Control", "Focuser", "Filters"];
+// Distance from Earth. Deep-sky values are light-years. The Sun, Moon, and
+// planets are miles. Comets are omitted on purpose. Sources are noted in the report.
+const DISTANCE = {
+  m42: "1,344 light-years",
+  horsehead: "1,375 light-years",
+  "horsehead-foraxx": "1,375 light-years",
+  soul: "6,500 light-years",
+  "soul-foraxx": "6,500 light-years",
+  "soul-part": "6,500 light-years",
+  heart: "7,500 light-years",
+  "heart-mel15": "7,500 light-years",
+  pacman: "9,500 light-years",
+  "pacman-alt": "9,500 light-years",
+  "pacman-foraxx": "9,500 light-years",
+  "elephants-trunk": "2,450 light-years",
+  "elephants-alt": "2,450 light-years",
+  iris: "1,400 light-years",
+  eagle: "7,000 light-years",
+  "eagle-drizzle": "7,000 light-years",
+  m101: "21 million light-years",
+  m13: "25,000 light-years",
+  dumbbell: "1,200 light-years",
+  pleiades: "445 light-years",
+  m51: "31 million light-years",
+  "bodes-cigar": "11.6 million light-years",
+  "bodes-110926": "11.6 million light-years",
+  m31: "2.56 million light-years",
+  "m31-13h": "2.56 million light-years",
+  "m33-29h": "2.64 million light-years",
+  "silver-needle": "14 million light-years",
+  "whale-crowbar": "25\u201330 million light-years",
+  m94: "16 million light-years",
+  fireworks: "25 million light-years (NGC 6946); 3,860 light-years (NGC 6939)",
+  "fireworks-wide": "25 million light-years (NGC 6946); 3,860 light-years (NGC 6939)",
+  "stephans-quintet": "40 million (NGC 7331, NGC 7320) to 290 million light-years (the Quintet)",
+  markarian: "55 million light-years",
+  "draco-trio": "100\u2013140 million light-years",
+  ngc4565: "40 million light-years",
+  "leo-triplet": "35 million light-years",
+  lion: "10,000\u201312,000 light-years",
+  "western-veil": "2,400 light-years",
+  jellyfish: "5,000 light-years",
+  rosette: "5,200 light-years",
+  crescent: "5,650 light-years (NGC 6888); 5,400 light-years (Soap Bubble)",
+  "cygnus-wall": "2,590 light-years",
+  "pelican-hubble": "2,590 light-years",
+  "pelican-foraxx": "2,590 light-years",
+  cone: "2,350 light-years",
+  tadpoles: "12,400 light-years",
+  wizard: "8,700 light-years",
+  "wizard-foraxx": "8,700 light-years",
+  "double-cluster": "8,100 light-years",
+  m97: "2,600 light-years (M97); 46 million light-years (M108)",
+  ghost: "550 light-years",
+  "dark-shark": "1,080\u20131,230 light-years",
+  "shark-trad": "1,080\u20131,230 light-years",
+  butterfly: "4,900 light-years",
+  "butterfly-foraxx": "4,900 light-years",
+  ngc7822: "3,000 light-years",
+  "ngc7822-foraxx": "3,000 light-years",
+  "ngc7822-question": "3,000 light-years",
+  "moon-single": "238,900 miles",
+  "lunar-eclipse": "238,900 miles",
+  "moon-911": "238,900 miles",
+  "moon-relief": "238,900 miles",
+  tycho: "238,900 miles",
+  "moon-0504": "238,900 miles",
+  "moon-crescent": "238,900 miles",
+  "moon-022826": "238,900 miles",
+  "moon-102326": "238,900 miles",
+  "eclipse-totality": "93 million miles",
+  "eclipse-prominences": "93 million miles",
+  "eclipse-partial": "93 million miles",
+  "sun-whitelight": "93 million miles",
+  jupiter: "on 12 Dec 2023, 392 million miles",
+  "jupiter-111323": "on 13 Nov 2023, 372 million miles",
+  saturn: "749 million\u20131.03 billion miles",
+  "saturn-auto": "749 million\u20131.03 billion miles",
+  "saturn-rgb": "749 million\u20131.03 billion miles"
+};
+function tipDistance(ids) {
+  const vals = [];
+  for (let i = 0; i < ids.length; i++) {
+    const d = DISTANCE[ids[i]];
+    if (d && vals.indexOf(d) < 0) vals.push(d);
+  }
+  return vals.join(" · ");
+}
+const DISTANCE_RECORD = {
+  m31: {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "2.56 million light-years",
+    recorded: "21 January 2005"
+  },
+  "m31-13h": {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "2.56 million light-years",
+    recorded: "21 January 2005"
+  },
+  "m33-29h": {
+    catalog: "McConnachie et al. 2005, MNRAS 356, 979",
+    distance: "2.64 million light-years",
+    recorded: "21 January 2005"
+  }
+};
 const FACTS = {
   soul: "The Soul Nebula (IC 1848, Sh2-199) is a large emission nebula in Cassiopeia.",
   "soul-foraxx": "The Soul Nebula (IC 1848, Sh2-199) is a large emission nebula in Cassiopeia.",
@@ -2246,7 +2351,7 @@ function App() {
           }
         },
         /* @__PURE__ */ React.createElement("img", { src: verSrc(m.id), alt: "", width: 96, height: 64 }),
-        /* @__PURE__ */ React.createElement("span", null, m.name)
+        /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-copy" }, /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-name" }, m.name), DISTANCE[m.id] ? /* @__PURE__ */ React.createElement("span", { className: "dso-chooser-dist" }, DISTANCE[m.id]) : null)
       ))
     ));
   }
@@ -2490,7 +2595,8 @@ function App() {
             marginTop: 6
           }
         },
-        mapTip.names.join(", ")
+        mapTip.names.join(", "),
+        tipDistance(mapTip.ids) ? /* @__PURE__ */ React.createElement("div", { className: "dso-map-tip-dist" }, tipDistance(mapTip.ids)) : null
       )
     ) : null,
     solarOn && solarLayer ? /* @__PURE__ */ React.createElement(
@@ -2579,8 +2685,15 @@ function App() {
     }
     const prevI = seqAt > 0 ? LISTED[seqAt - 1] : void 0;
     const nextI = seqAt >= 0 && seqAt < LISTED.length - 1 ? LISTED[seqAt + 1] : void 0;
+    const record = DISTANCE_RECORD[img.id];
     const props = [
+      ...record ? [
+        { label: "Catalog", value: record.catalog },
+        { label: "Distance", value: record.distance },
+        { label: "Date of record", value: record.recorded }
+      ] : [],
       { label: "Catalog", value: img.catalog },
+      ...!record && DISTANCE[img.id] ? [{ label: "Distance", value: DISTANCE[img.id] }] : [],
       ...img.dor ? [{ label: "Date of record", value: img.dor }] : img.id === "saturn" ? [{ label: "Date of record", value: "not recorded" }] : [],
       ...img.integ ? [{ label: "Integration", value: img.integ }] : [],
       ...img.filter ? [{ label: "Filter", value: gearLinks(img.filter, goEquip) }] : [],
@@ -2656,7 +2769,7 @@ function App() {
       /* @__PURE__ */ React.createElement(Section, { heading: eq.name }, equipPhoto(eq), eq.specs ? /* @__PURE__ */ React.createElement(Properties, { items: eq.specs }) : null, eq.note ? /* @__PURE__ */ React.createElement(Text, null, eq.note) : null, /* @__PURE__ */ React.createElement(Text, null, eq.use), eq.link ? /* @__PURE__ */ React.createElement(LinkCards, { links: [{ title: eq.hrefLabel || eq.name, href: eq.link }] }) : null, used.length ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Text, null, "Site images recorded with this gear:"), used.map((it) => /* @__PURE__ */ React.createElement(Button, { key: it.id, label: it.name, onClick: () => go({ v: "image", id: it.id }) }))) : null, /* @__PURE__ */ React.createElement(Button, { label: "All equipment", onClick: () => jump({ v: "equipment" }) }))
     );
   } else if (cur.v === "about") {
-    body = /* @__PURE__ */ React.createElement(Section, { heading: "About" }, /* @__PURE__ */ React.createElement(Text, null, "Astrophotography by William G. Swayne, Smith Mountain Lake area of Virginia."));
+    body = /* @__PURE__ */ React.createElement(Section, { heading: "About" }, /* @__PURE__ */ React.createElement(Text, null, "Astrophotography by William “Giff” Swayne, Smith Mountain Lake area of Virginia."), /* @__PURE__ */ React.createElement("div", { className: "dso-about-photo", style: { display: "flex", justifyContent: "center", margin: "18px 0 8px" } }, /* @__PURE__ */ React.createElement("img", { src: "assets/about/giff-cutout.png", alt: "William G. Swayne in a stars-and-stripes jacket", width: 744, height: 1600, decoding: "async", style: { height: "auto", width: "auto", maxWidth: "min(100%, 240px)", maxHeight: "50vh", filter: "drop-shadow(0 8px 22px rgba(0,0,0,0.5))" } })));
   }
   return /* @__PURE__ */ React.createElement(Page, { title, summary: "", width: "wide" }, /* @__PURE__ */ React.createElement("div", { ref: topRef, style: { height: 0, width: 0, overflow: "hidden" } }), /* @__PURE__ */ React.createElement("div", { className: "dso-page-body" }, body), nav, /* @__PURE__ */ React.createElement("div", { className: "dso-nav" }, /* @__PURE__ */ React.createElement(Floating, { edge: "bottom", align: "end" }, /* @__PURE__ */ React.createElement(BackToTop, null))));
 }
