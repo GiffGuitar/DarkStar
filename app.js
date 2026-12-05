@@ -617,6 +617,9 @@ function versionLabel(im) {
   const year = im.dor && String(im.dor).slice(0, 4);
   return year && /^\d{4}$/.test(year) ? year : im.name;
 }
+function verSrc(id) {
+  return "assets/ver/" + id + ".jpg";
+}
 function versionRow(img, go) {
   const family = FAMILY[img.id] || [];
   if (family.length < 2) return null;
@@ -624,10 +627,15 @@ function versionRow(img, go) {
     const it = BY_ID[id];
     if (!it) return null;
     const label = versionLabel(it);
-    if (id === img.id) {
-      return /* @__PURE__ */ React.createElement("span", { key: id, className: "dso-ver-pill is-current", "aria-current": "true" }, label);
+    const current = id === img.id;
+    const kids = [
+      /* @__PURE__ */ React.createElement("img", { src: verSrc(id), alt: "", loading: "lazy", decoding: "async" }),
+      /* @__PURE__ */ React.createElement("span", { className: "dso-ver-cap" }, label)
+    ];
+    if (current) {
+      return /* @__PURE__ */ React.createElement("span", { key: id, className: "dso-ver-thumb is-current", "aria-current": "true", title: it.name }, kids);
     }
-    return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", className: "dso-ver-pill", onClick: () => go({ v: "image", id }) }, label);
+    return /* @__PURE__ */ React.createElement("button", { key: id, type: "button", className: "dso-ver-thumb", title: it.name, onClick: () => go({ v: "image", id }) }, kids);
   }));
 }
 function versionNote(it) {

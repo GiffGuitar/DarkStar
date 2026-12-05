@@ -772,33 +772,69 @@
     gap: 8px;
     margin: 12px 0 4px;
   }
-  html.dso-bg-site #root .dso-ver-pill,
-  html.dso-bg-logs #root .dso-ver-pill,
-  html.dso-bg-gallery #root .dso-ver-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  html.dso-bg-site #root .dso-ver-thumb,
+  html.dso-bg-logs #root .dso-ver-thumb,
+  html.dso-bg-gallery #root .dso-ver-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 104px;
+    min-width: 88px;
     min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(212, 175, 55, 0.75) !important;
-    background: rgba(10, 14, 26, 0.82) !important;
-    background-color: rgba(10, 14, 26, 0.82) !important;
+    margin: 0;
+    padding: 4px;
+    border-radius: 10px;
+    border: 2px solid rgba(212, 175, 55, 0.45) !important;
+    background: rgba(10, 14, 26, 0.92) !important;
+    background-color: rgba(10, 14, 26, 0.92) !important;
     color: #f3ead0 !important;
     -webkit-text-fill-color: #f3ead0 !important;
-    font: 600 15px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font: 600 12px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     cursor: pointer;
     box-shadow: none !important;
+    text-align: center;
   }
-  html.dso-bg-site #root .dso-ver-pill.is-current,
-  html.dso-bg-logs #root .dso-ver-pill.is-current,
-  html.dso-bg-gallery #root .dso-ver-pill.is-current {
-    background: #d4af37 !important;
-    background-color: #d4af37 !important;
-    color: #141820 !important;
-    -webkit-text-fill-color: #141820 !important;
+  html.dso-bg-site #root .dso-ver-thumb img,
+  html.dso-bg-logs #root .dso-ver-thumb img,
+  html.dso-bg-gallery #root .dso-ver-thumb img {
+    width: 100% !important;
+    height: 64px !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    background: #0a0c10;
+  }
+  html.dso-bg-site #root .dso-ver-cap,
+  html.dso-bg-logs #root .dso-ver-cap,
+  html.dso-bg-gallery #root .dso-ver-cap {
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    background: transparent !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html.dso-bg-site #root .dso-ver-thumb.is-current,
+  html.dso-bg-logs #root .dso-ver-thumb.is-current,
+  html.dso-bg-gallery #root .dso-ver-thumb.is-current {
     border-color: #d4af37 !important;
+    box-shadow: 0 0 0 2px #d4af37 !important;
     cursor: default;
+  }
+  @media (max-width: 700px) {
+    .dso-ver-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+    }
+    html.dso-bg-site #root .dso-ver-thumb,
+    html.dso-bg-logs #root .dso-ver-thumb,
+    html.dso-bg-gallery #root .dso-ver-thumb {
+      flex: 0 0 104px;
+    }
   }
   html.dso-bg-gallery #root .dso-gal-tag,
   html.dso-bg-site #root .dso-gal-tag,
