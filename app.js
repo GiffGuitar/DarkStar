@@ -725,9 +725,9 @@ function fileFrame(im, kind) {
   const alt = kind === "hero" ? im.name + ". " + im.catalog + "." : im.name;
   const src = kind === "thumb" && file.thumb ? file.thumb : file.src;
   if (kind === "hero") {
-    return /* @__PURE__ */ React.createElement("div", { className: "dso-file-hero", style: { width: "100%", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
+    return /* @__PURE__ */ React.createElement("div", { className: "dso-file-hero", "data-grok-keep-colors": "", style: { width: "100%", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
   }
-  return /* @__PURE__ */ React.createElement("div", { className: "dso-file-thumb", style: { position: "relative", width: "100%", aspectRatio: "3 / 2", overflow: "hidden", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
+  return /* @__PURE__ */ React.createElement("div", { className: "dso-file-thumb", "data-grok-keep-colors": "", style: { position: "relative", width: "100%", aspectRatio: "3 / 2", overflow: "hidden", backgroundColor: "#0a0c10" } }, /* @__PURE__ */ React.createElement("img", { src, alt, width: file.w, height: file.h, loading: "lazy", decoding: "async" }));
 }
 function frame(im, kind) {
   if (ADDED[im.id]) return fileFrame(im, kind);
