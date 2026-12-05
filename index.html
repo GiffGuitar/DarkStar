@@ -772,33 +772,171 @@
     gap: 8px;
     margin: 12px 0 4px;
   }
-  html.dso-bg-site #root .dso-ver-pill,
-  html.dso-bg-logs #root .dso-ver-pill,
-  html.dso-bg-gallery #root .dso-ver-pill {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  html.dso-bg-site #root .dso-ver-thumb,
+  html.dso-bg-logs #root .dso-ver-thumb,
+  html.dso-bg-gallery #root .dso-ver-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 104px;
+    min-width: 88px;
     min-height: 44px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    border: 1px solid rgba(212, 175, 55, 0.75) !important;
-    background: rgba(10, 14, 26, 0.82) !important;
-    background-color: rgba(10, 14, 26, 0.82) !important;
+    margin: 0;
+    padding: 4px;
+    border-radius: 10px;
+    border: 2px solid rgba(212, 175, 55, 0.45) !important;
+    background: rgba(10, 14, 26, 0.92) !important;
+    background-color: rgba(10, 14, 26, 0.92) !important;
     color: #f3ead0 !important;
     -webkit-text-fill-color: #f3ead0 !important;
-    font: 600 15px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font: 600 12px/1.2 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
     cursor: pointer;
     box-shadow: none !important;
+    text-align: center;
   }
-  html.dso-bg-site #root .dso-ver-pill.is-current,
-  html.dso-bg-logs #root .dso-ver-pill.is-current,
-  html.dso-bg-gallery #root .dso-ver-pill.is-current {
-    background: #d4af37 !important;
-    background-color: #d4af37 !important;
-    color: #141820 !important;
-    -webkit-text-fill-color: #141820 !important;
+  html.dso-bg-site #root .dso-ver-thumb img,
+  html.dso-bg-logs #root .dso-ver-thumb img,
+  html.dso-bg-gallery #root .dso-ver-thumb img {
+    width: 100% !important;
+    height: 64px !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+    background: #0a0c10;
+  }
+  html.dso-bg-site #root .dso-ver-cap,
+  html.dso-bg-logs #root .dso-ver-cap,
+  html.dso-bg-gallery #root .dso-ver-cap {
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    background: transparent !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  html.dso-bg-site #root .dso-ver-thumb.is-current,
+  html.dso-bg-logs #root .dso-ver-thumb.is-current,
+  html.dso-bg-gallery #root .dso-ver-thumb.is-current {
     border-color: #d4af37 !important;
+    box-shadow: 0 0 0 2px #d4af37 !important;
     cursor: default;
+  }
+  .dso-chooser-back {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .dso-chooser {
+    position: fixed;
+    z-index: 41;
+    width: min(420px, calc(100vw - 24px));
+    max-height: min(72dvh, 560px);
+    overflow: auto;
+    box-sizing: border-box;
+    padding: 14px 14px 16px;
+    border-radius: 16px;
+    border: 1px solid #d4af37 !important;
+    background: rgba(10, 14, 26, 0.96) !important;
+    background-color: rgba(10, 14, 26, 0.96) !important;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72);
+  }
+  .dso-chooser.is-sheet {
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    transform: none !important;
+    max-height: 68dvh;
+  }
+  .dso-chooser-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  html.dso-view-skymap #root .dso-chooser h2,
+  html.dso-bg-site #root .dso-chooser h2 {
+    margin: 0;
+    font: 700 18px/1.3 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+  }
+  html.dso-view-skymap #root .dso-chooser-lead,
+  html.dso-bg-site #root .dso-chooser-lead,
+  html.dso-view-skymap #root .dso-chooser-choice,
+  html.dso-bg-site #root .dso-chooser-choice,
+  html.dso-view-skymap #root .dso-chooser-choice span,
+  html.dso-bg-site #root .dso-chooser-choice span,
+  html.dso-view-skymap #root .dso-chooser-x,
+  html.dso-bg-site #root .dso-chooser-x {
+    color: #f3ead0 !important;
+    -webkit-text-fill-color: #f3ead0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+  }
+  html.dso-view-skymap #root .dso-chooser-x,
+  html.dso-bg-site #root .dso-chooser-x {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 175, 55, 0.75) !important;
+    background: rgba(10, 14, 26, 0.92) !important;
+    background-color: rgba(10, 14, 26, 0.92) !important;
+    font: 600 14px/1 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+  }
+  .dso-chooser-lead {
+    margin: 8px 0 4px;
+    font: 600 14px/1.3 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+  html.dso-view-skymap #root .dso-chooser-choice,
+  html.dso-bg-site #root .dso-chooser-choice {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 72px;
+    margin: 8px 0 0;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(212, 175, 55, 0.7) !important;
+    background: rgba(8, 10, 16, 0.95) !important;
+    background-color: rgba(8, 10, 16, 0.95) !important;
+    text-align: left;
+    font: 600 16px/1.3 system-ui, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    cursor: pointer;
+  }
+  html.dso-view-skymap #root .dso-chooser-choice img,
+  html.dso-bg-site #root .dso-chooser-choice img {
+    width: 96px !important;
+    height: 64px !important;
+    max-width: none !important;
+    object-fit: cover;
+    border-radius: 8px;
+    flex: 0 0 auto;
+    display: block;
+    background: #0a0c10;
+  }
+  @media (max-width: 700px) {
+    .dso-ver-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+    }
+    html.dso-bg-site #root .dso-ver-thumb,
+    html.dso-bg-logs #root .dso-ver-thumb,
+    html.dso-bg-gallery #root .dso-ver-thumb {
+      flex: 0 0 104px;
+    }
   }
   html.dso-bg-gallery #root .dso-gal-tag,
   html.dso-bg-site #root .dso-gal-tag,
