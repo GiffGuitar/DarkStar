@@ -1364,7 +1364,7 @@
   {
    "log_id": "2026-11-18_TheSoul_DarkStar",
    "source_odt": "2026-11-18_TheSoul_DarkStar.odt",
-   "source_odt_sha256": "2f2d82ae22b716cd1fd7d60d0c5c4bf2649af7e330992b44d3f7a30e32e31563",
+   "source_odt_sha256": "2e52ccd286bbded203ce7562d82f2654731d9447be51a204109381407e339cc7",
    "pdf": "assets/logs/pdf/2026-11-18_TheSoul_DarkStar.pdf",
    "header": {
     "target": "The Soul Nebula",
@@ -1463,7 +1463,7 @@
     }
    ],
    "integration_check": "CHECK: log says \"9.5 h planned (no keepers yet)\" and the result caption says 17 hrs; site says \"17 h total (per log caption)\"",
-   "pdf_bytes": 826372,
+   "pdf_bytes": 757875,
    "pdf_pages": 3
   }
  ]
