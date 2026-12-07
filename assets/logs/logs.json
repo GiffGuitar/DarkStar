@@ -1,0 +1,1470 @@
+{
+ "schema": "darkstar-imaging-logs/1",
+ "generated": "2026-12-07",
+ "source": "Dark Star logs converted from Giff's imaging logs; conversion/provenance notes omitted. Public conditions credit is in conditions_source.",
+ "logs": [
+  {
+   "log_id": "2026-01-07_TheSevenSisters_DarkStar",
+   "source_odt": "2026-01-07_TheSevenSisters_DarkStar.odt",
+   "source_odt_sha256": "c7c775e4239ffc69b635b97b9a60dd07652613536d752f96976d30af3fc379a1",
+   "pdf": "assets/logs/pdf/2026-01-07_TheSevenSisters_DarkStar.pdf",
+   "header": {
+    "target": "The Seven Sisters",
+    "date": "01/07/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-01-07"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M45",
+    "object_type": "Open star cluster",
+    "distance": "445 ly",
+    "size": "17 ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–28%",
+    "wind": "Light",
+    "temperature": "60s dropping to the 50s",
+    "dew_frost": "Not a concern (dew risk 34°F/90%)",
+    "seeing": "Fair",
+    "transparency": "Very good (journal)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not an issue until late",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "01/07/2026",
+     "filter": "L-Pro",
+     "exposure": "120 s",
+     "subs": "Not recorded",
+     "notes": "Sky flats: 2 sets. Planned 4 or 5 hours tonight after 90 minutes of earlier data. Sub count not stated. Filter = the single highlighted entry."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "Not recorded (see notes)",
+   "total_integration_hours": null,
+   "eaf_focus": "31034",
+   "result_caption": "The Seven Sisters – M45",
+   "journal": [
+    "Well it is the first clear night of 2026. The Seeing is poor but the transparency is very good. I have decided to add more time to M45. The results for only 90 minutes were good. I am hoping to add 4 or 5 hours then, if I stay up late enough I will slew to M42 and start. We'll see.",
+    "I am set up with 2 sets of Sky Flats shot and am now waiting for dark.",
+    "Aligned and on target and shoot 120 second exposures. Quite a jump up from 30 seconds but the big stars are not blown out and I want to soak up as much of that faint dust as possible."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 01/07/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "pleiades",
+     "index": 26,
+     "title": "The Pleiades (the Sisters)",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 010726_TheSeven_Sisters.odt",
+     "site_integration": "6.08 h",
+     "site_date_of_record": "2025-12-16",
+     "site_log_field": "121625_TheSeven_Sisters.odt; 010726_TheSeven_Sisters.odt"
+    }
+   ],
+   "integration_check": "cannot compare: log total is \"Not recorded\"; site says 6.08 h (entry also covers 121625_TheSeven_Sisters.odt)",
+   "pdf_bytes": 356030,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-01-20_TheTadpoles_DarkStar",
+   "source_odt": "2026-01-20_TheTadpoles_DarkStar.odt",
+   "source_odt_sha256": "d4b0bc742d1744959875550e0b94e14353a3f6393a2a66985680d91c93b8cf3f",
+   "pdf": "assets/logs/pdf/2026-01-20_TheTadpoles_DarkStar.pdf",
+   "header": {
+    "target": "The Tadpoles",
+    "date": "01/20/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-01-20"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "IC 410; NGC 1893",
+    "object_type": "Emission nebula; open cluster",
+    "distance": "12000 ly",
+    "size": "100 ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0%",
+    "wind": "2 mph, gusts 9",
+    "temperature": "Teens (Night 2 journal)",
+    "dew_frost": "Dry (Night 2 journal)",
+    "seeing": "Poor (forecast, Night 2 journal)",
+    "transparency": "Good (Night 2 journal)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not an issue",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "01/12/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "82",
+     "notes": "From G:/Astro/2026/The Tadpoles/Night1/Lights. Journal planned 100 × 5 min; later results paragraph: 82 × 300 s, just under 7 hours. Two sets of sky flats. Filter = highlighted L-Extreme."
+    },
+    {
+     "date": "01/20/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "77",
+     "notes": "From .../Night 2/Lights. Journal: setup is the same; hoped for 8 hours from 6:45; sky flats with and without T-shirt. Combined caption/journal is 13.6 hours; raw total is 13.25 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "13.25 h (159 × 300 s, raw Lights)",
+   "total_integration_hours": 13.25,
+   "eaf_focus": "31034",
+   "result_caption": "The Tadpoles – IC 410 13.25 Hours",
+   "journal": [
+    "Got a reasonable night and an opportunity for the Tadpoles. I have wanted to shoot them for a while but tonight everything has finally lined up. I am aligned and on target shooting 100 five minute subs. If I end up over 7 hours I will be happy. I shot the usual two sets of sky flats.",
+    "The target sets around 3:30 so the rig will park and wait for a long time before I get up. That worries me.",
+    "The night was a success and I ended up using 82 300 second exposure for just under 7 hours. I processed the stacked master in two ways. One was normal and one was 2X drizzled. Here is the drizzled image.",
+    "Date:01/20/26",
+    "After almost two weeks I have a chance to add more data to this project. I am going to take it rather than start something new. The results from night 1 were encouraging enough that I think doubling at least the integration will add a lot of detail and depth.",
+    "The set up is the same, It is going to be really cold. In the teens but dry. The seeing is forecast to be poor but the transparency is good. The Moon is not an issue so I hope to get going by 6:45 and get 8 hours of data before I loose it behind the tree.",
+    "I am experimenting with the Sky Flats tonight. According to Grok the Tee Shirt is not necessary. Grok is quite adamant about that. I am going to shoot a set of each starting with Tee Shirt on. Then a set pretty much right away with Tee Shirt off.",
+    "Well I guess Grok was right because everything seemed to calibrate fine. Here is the result after the second night. This is 13.6 hours of exposure and this image uses the 2X drizzled file which was then cropped in heavily."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 01/12/2026 & 01/20/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "tadpoles",
+     "index": 24,
+     "title": "The Tadpoles",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 011226_TheTadpoles.odt; 012026_TheTadpoles_Night2.odt",
+     "site_integration": "13.25 h",
+     "site_date_of_record": "2026-01-12",
+     "site_log_field": "011226_TheTadpoles.odt; 012026_TheTadpoles_Night2.odt"
+    }
+   ],
+   "integration_check": "match: 13.25 h = 13.25 h",
+   "pdf_bytes": 739184,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-02-13_TheHorsehead_DarkStar",
+   "source_odt": "2026-02-13_TheHorsehead_DarkStar.odt",
+   "source_odt_sha256": "186398a2f0f8b479239d9f8935dc72dcacbac920c01965f1889a2f7d14662332",
+   "pdf": "assets/logs/pdf/2026-02-13_TheHorsehead_DarkStar.pdf",
+   "header": {
+    "target": "The Horsehead Nebula",
+    "date": "02/13/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-02-13"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "IC 434",
+    "object_type": "Emission nebula",
+    "distance": "1400 ly",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0%",
+    "wind": "Light",
+    "temperature": "40s dropping to the 20s",
+    "dew_frost": "Not a concern (DP 19°F, RH 69%)",
+    "seeing": "Good? (as written)",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not an issue",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "02/13/2026",
+     "filter": "L-Extreme",
+     "exposure": "60 s",
+     "subs": "219",
+     "notes": "From G:/Astro/2026/The Horsehead/Night 1/Lights (219 × 60 s). Caption says 3 h 36 min. Two sets of work from drizzle files: wide field plus Flame and Horsehead crops. Filter = highlighted L-Extreme."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "3 h 39 min (219 × 60 s, raw Lights)",
+   "total_integration_hours": 3.65,
+   "eaf_focus": "31034",
+   "result_caption": "The Horsehead & Flame Nebula · 3 Hours, 36 Minutes",
+   "journal": [
+    "After a solid month of bitter cold, snow, ice and general bullshit weather I finally have a clear, but cold, night. Just one. Orion is well positioned right now and I have not shot the Horsehead Nebula with the ASI2600 yet so here goes.",
+    "Well I ended up getting a little over 3 ½ hours of good data before I broke everything down around 12:30. Orion was beginning to get low and Guiding was getting wonkie. The data is much nosier than it should be in my opinion. Not sure why but given that the weather has turn back to crap after one night I don't know if I'll get to shoot this more. I hope so. I played around with the native image but I also worked on a couple of hard crops of the Flame and the Horsehead from the drizzle files."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 02/13/2026",
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "horsehead",
+     "index": 54,
+     "title": "The Horsehead Nebula",
+     "match": "target only",
+     "matched_via": "no filename match; entry horsehead is dated 2025-01-15 and cites 011525_Askar120_M45.odt",
+     "site_integration": "2 h",
+     "site_date_of_record": "2025-01-15",
+     "site_log_field": "011525_Askar120_M45.odt",
+     "also_related": [
+      "horsehead-foraxx (index 63, iteration)"
+     ]
+    }
+   ],
+   "integration_check": "MISMATCH: log 3.65 h (3 h 39 min, Night 1) vs site \"2 h\"",
+   "pdf_bytes": 914342,
+   "pdf_pages": 5
+  },
+  {
+   "log_id": "2026-02-16_TheHorsehead_Night2_DarkStar",
+   "source_odt": "2026-02-16_TheHorsehead_Night2_DarkStar.odt",
+   "source_odt_sha256": "f23e2b3f7937f19c600e90c32512d6b527761db84f4b0a4a2787010ce1a5694f",
+   "pdf": "assets/logs/pdf/2026-02-16_TheHorsehead_Night2_DarkStar.pdf",
+   "header": {
+    "target": "The Horsehead Nebula",
+    "date": "02/16/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-02-16"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "IC 434",
+    "object_type": "Emission nebula",
+    "distance": "1400 ly",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0%",
+    "wind": "4 mph, gusts 9",
+    "temperature": "49–41°F",
+    "dew_frost": "DP 37°F, RH 86%",
+    "seeing": "Not recorded",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "New, 0%",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "02/13/2026",
+     "filter": "L-Extreme",
+     "exposure": "60 s",
+     "subs": "219",
+     "notes": "Night 1, from G:/Astro/2026/The Horsehead/Night 1/Lights (219 × 60 s). Caption in the earlier log is 3 h 36 min."
+    },
+    {
+     "date": "02/16/2026",
+     "filter": "L-Extreme",
+     "exposure": "120 s",
+     "subs": "100",
+     "notes": "Night 2, from .../Night 2/Lights (100 × 120 s = 3 h 20 min). Journal hoped for 3–4 hours. Filter not re-highlighted; journal does not restate it. Setup is the continued Horsehead/Flame project."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "6 h 59 min (both nights, raw Lights)",
+   "total_integration_hours": 6.98,
+   "eaf_focus": "31046",
+   "result_caption": null,
+   "journal": [
+    "After a solid month of bitter cold, snow, ice and general bullshit weather I finally have a clear, but cold, night. Just one. Orion is well positioned right now and I have not shot the Horsehead Nebula with the ASI2600 yet so here goes.",
+    "Well I ended up getting a little over 3 ½ hours of good data before I broke everything down around 12:30. Orion was beginning to get low and Guiding was getting wonkie. The data is much nosier than it should be in my opinion. Not sure why but given that the weather has turn back to crap after one night I don't know if I'll get to shoot this more. I hope so. I played around with the native image but I also worked on a couple of hard crops of the Flame and the Horsehead from the drizzle files.",
+    "NIGHT 2 – 02/16/26",
+    "I have one more opportunity to add data to the Horsehead and Flame this year and tonight is it. So I am going for another 3 hours at least hopefully 4. The forecast is good but Orion is fairly low in the sky so there's a lot of “sky” to see through. No matter more time is better."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 02/16/2026",
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "horsehead",
+     "index": 54,
+     "title": "The Horsehead Nebula",
+     "match": "target only",
+     "matched_via": "no filename match; see Night 1 log",
+     "site_integration": "2 h",
+     "site_date_of_record": "2025-01-15",
+     "site_log_field": "011525_Askar120_M45.odt",
+     "also_related": [
+      "horsehead-foraxx (index 63, iteration)"
+     ]
+    }
+   ],
+   "integration_check": "MISMATCH: log 6.98 h (6 h 59 min, both nights) vs site \"2 h\"",
+   "pdf_bytes": 595281,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-03-19_TheCrocsEye_DarkStar",
+   "source_odt": "2026-03-19_TheCrocsEye_DarkStar.odt",
+   "source_odt_sha256": "550353ddbb4044b08a752f8bbc5bef25f00bc9e5bbdc45f9ee5e9cfee049daba",
+   "pdf": "assets/logs/pdf/2026-03-19_TheCrocsEye_DarkStar.pdf",
+   "header": {
+    "target": "The Croc's Eye Galaxy",
+    "date": "03/19/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-03-19"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M94",
+    "object_type": "Spiral galaxy",
+    "distance": "16 Mly",
+    "size": "50,000 ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–23%",
+    "wind": "Not a concern (4 mph, gusts 8)",
+    "temperature": "40s dropping to the 30s",
+    "dew_frost": "Not a concern (DP 34°F, RH 84%)",
+    "seeing": "Good",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "03/19/2026",
+     "filter": "L-Extreme",
+     "exposure": "120 s",
+     "subs": "186",
+     "notes": "From G:/Astro/2026/The Croc's Eye/Lights (186 × 120 s). Not stated in the original log. 60 sky flats. Filter = highlighted L-Extreme."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "6.2 h (186 × 120 s, raw Lights)",
+   "total_integration_hours": 6.2,
+   "eaf_focus": "31024",
+   "result_caption": null,
+   "journal": [
+    "Another really long stretch of crap weather. I did have one night where I made progress with the C8 on the AM5N using the 50mm guidescope and ASI220MM Mini camera as tool to polar align. It worked beautifully. I will be doing more of that once I sort a few thing out.",
+    "Tonight I am going after the Croc's Eye Galaxy with the ASI2600 sensor. It's going to be small but I am planning on using a 2X drizzle. Shot 60 Sky Flats and waited for dark. Got Polar Aligned easily then fooled around on Jupiter but didn't capture anything, this Focal length is just too small. I am shooting some test exposures and it seems as though 120 seconds might be the sweet spot.",
+    "I have decided on 120 seconds but guiding is spotty. I think because it ( The Croc's Eye) is still pretty low and there still a bit of a tree limb in the frame. Hopefully it will clear up as the the target rises and the tree falls away."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 03/19/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m94",
+     "index": 33,
+     "title": "The Croc’s Eye (M94)",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 031926_TheCrocsEye.odt",
+     "site_integration": "6.17 h",
+     "site_date_of_record": "2026-03-19",
+     "site_log_field": "031926_TheCrocsEye.odt"
+    }
+   ],
+   "integration_check": "match (rounding): log 6.2 h (186 × 120 s) vs site 6.17 h",
+   "pdf_bytes": 245297,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-05-17_M101Pinwheel_DarkStar",
+   "source_odt": "2026-05-17_M101Pinwheel_DarkStar.odt",
+   "source_odt_sha256": "7688c98f3dc7b58c8099ef088fbe539ec8262ae2e61a55b72d74daec8c0921cf",
+   "pdf": "assets/logs/pdf/2026-05-17_M101Pinwheel_DarkStar.pdf",
+   "header": {
+    "target": "The Pinwheel Galaxy",
+    "date": "05/17/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-05-17"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M101",
+    "object_type": "Spiral galaxy",
+    "distance": "21 Mly",
+    "size": "250,000 ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–71%",
+    "wind": "Not a concern (4 mph, gusts 12)",
+    "temperature": "80s dropping to the 70s",
+    "dew_frost": "Not a concern (DP 60°F, RH 81%)",
+    "seeing": "Marginal (journal)",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "05/17/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "70",
+     "notes": "From G:/Astro/2026/M101/Lights_051726 (70 × 300 s = 5 h 50 min). Two sets of sky flats. Journal hoped for 5–6 hours. The 18-hour result includes last year’s data after culling. Filter = highlighted L-Extreme."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "18 h cumulative (this night 5 h 50 min)",
+   "total_integration_hours": null,
+   "eaf_focus": "31024",
+   "result_caption": "M101 – The Pinwheel Galaxy",
+   "journal": [
+    "More that 2 months since I have shot a DSO. I did manage a few sessions with the C8 on the AM5N and I learned a ton. Worth it's own journal entry.",
+    "Tonight the seeing looks marginal at best but I have to try. I am going to add to M101 with the 2600. I did an aggressive SubFrame Selector routine on my previous subs and culled about 20%. That left me with about 13 hours and I hope to add another solid five tonight. Everything is slow an almost foreign to me since it has been so long. I am double checking everything, including the irrigation, and trying to be sure I don't miss anything.",
+    "I shot 2 sets of Sky Flats as I would normally and I had to copy a few M101 subs from the session of a year ago onto a thumb drive that I put into the ASI2600 so I can use one of those frame as a Go To image. I just need to be sure that when I set up my AutoRun for tonight I am on the the internal drive and not the USB.",
+    "Okay I am on target and shooting test exposure at 300 seconds. I hope to get 6 hours of time in but realistically I will be happy over 5 hours. Successful night. Below is the total of 18 hours i(ncluding last year's data) after culling ."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 05/17/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m101",
+     "index": 57,
+     "title": "The Pinwheel Galaxy",
+     "match": "target only",
+     "matched_via": "no filename match: entry m101 has no log or date; original 051726_M101Pinwheel.odt is not in app.js",
+     "site_integration": "about 18 h",
+     "site_date_of_record": null,
+     "site_log_field": null
+    }
+   ],
+   "integration_check": "consistent: log \"18 h cumulative (this night 5 h 50 min)\" vs site \"about 18 h\"",
+   "pdf_bytes": 263028,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-05-18_TheWhale_DarkStar",
+   "source_odt": "2026-05-18_TheWhale_DarkStar.odt",
+   "source_odt_sha256": "ce8c6e3036ffcd69b08fcb60b4d802522b22cc968f5f1565fae0cb9bd33d9a27",
+   "pdf": "assets/logs/pdf/2026-05-18_TheWhale_DarkStar.pdf",
+   "header": {
+    "target": "The Whale & The Crowbar Galaxies",
+    "date": "05/18/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-05-18"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "NGC 4631; NGC 4627",
+    "object_type": "Barred spiral; dwarf elliptical",
+    "distance": "30 Mly",
+    "size": "140,000 ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "1–54%",
+    "wind": "Not a concern (8 mph, gusts 15)",
+    "temperature": "80s dropping to the 70s",
+    "dew_frost": "Not a concern (DP 60°F, RH 80%)",
+    "seeing": "Good (table)",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "05/18/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "31",
+     "notes": "43 subs were captured (raw files); 31 were used for integration. Filter = highlighted L-Extreme."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "2.58 h (31 × 300 s)",
+   "total_integration_hours": 2.58,
+   "eaf_focus": "31152",
+   "result_caption": "The Whale & The Crowbar",
+   "journal": [
+    "I am starting a new project tonight on The Whale Galaxy and It's companion, The Crowbar Galaxy. They are really far away and thus very small and very dim. I didn't expect to get another night so a pleasant surprise.",
+    "Shot my flats and waited for dark. I am getting on target now and expect to shoot around 80 300 second subs. 300 seconds is it and I am off to the races for 80 exposures. The test sub looks promising but Drizzle will be needed.",
+    "Well it turns out that of the 80 subs only 31 were useable because of high clouds and tree trouble that I don't understand yet. I need to review the path in Stellarium."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 05/18/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "whale-crowbar",
+     "index": 32,
+     "title": "The Whale & the Crowbar",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 051826_TheWhale.odt",
+     "site_integration": "2.58 h",
+     "site_date_of_record": "2026-05-18",
+     "site_log_field": "051826_TheWhale.odt"
+    }
+   ],
+   "integration_check": "match: 2.58 h = 2.58 h",
+   "pdf_bytes": 237795,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-10-13_ThePacMan_DarkStar",
+   "source_odt": "2026-10-13_ThePacMan_DarkStar.odt",
+   "source_odt_sha256": "8f2309fb19bb05445b0a9cff1b94e909b4db710f6e272c706cf70c4a2a3c2145",
+   "pdf": "assets/logs/pdf/2026-10-13_ThePacMan_DarkStar.pdf",
+   "header": {
+    "target": "The Pacman nebula",
+    "date": "10/07/2026 & 10/13/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-07",
+     "2026-10-13"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "NGC 281",
+    "object_type": "Emission nebula",
+    "distance": "9200 ly",
+    "size": "100 ly"
+   },
+   "conditions": {
+    "scope": "Night 1, 10/07/2026",
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0%",
+    "wind": "Calm",
+    "temperature": "70s dropping to the 40s",
+    "dew_frost": "Not a concern (dew risk 54°F/99%)",
+    "seeing": "Good to excellent",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not a problem",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/07/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "99",
+     "notes": "From G:/Astro/2026/The PacMan/Night 1/Lights. Journal: 100 planned, one rejected, “8.15 hours – 99 300 sec subs.” 99 × 300 s is 8.25 h. Filter = highlighted L-Extreme."
+    },
+    {
+     "date": "10/13/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "88",
+     "notes": "From .../Night 2/Lights. Journal: hoped to at least double Night 1; started a run of 110; lost more than an hour to trailing/guiding. Night 2 sub count is not stated in the log. Conditions (10/13, Open-Meteo): clear 0%, 6 mph gusts 12, 71–61°F, DP 59°F, RH 96% (dew risk)."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "15.6 h (187 × 300 s, raw Lights)",
+   "total_integration_hours": 15.6,
+   "eaf_focus": "31119 / Night 2 31177",
+   "result_caption": "The PacMan – 15.5 hours -Drizzle Crop Foraxx",
+   "journal": [
+    "Third night in a row! It has been a long time since I had a stretch like this. I have moved to a new target because The Shark was so low I was losing an hour or more each night. I should be able to stay on the Pacman all night. Set up was normal and I am on target shooting test exposures to see if I go 300 or 180. Decided on 300 seconds and going for 100. Seems stable and it is only going to get higher in the sky unlike The Shark.",
+    "An hour in an guiding is steady and the subs look great. I love getting new data!",
+    "Night 1 – 8.15 hours – 99 300 sec subs",
+    "Night 2",
+    "Going to try and at least double the exposure > Night one was amazing because out of 100 subs all successfully shot, only one was rejected for poor stars. That is unheard of! I can only hope that the seeing is as stable tonight! I am on target and shooting one test exposure although it is more out of habit than necessity.",
+    "Everything is good and I am 5 exposures into a run of 110.",
+    "Had an unfortunate loss of more than an hour due to trailing starts/guiding issues. None the less the additional data helps. Here is the total integration."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 10/07/2026 & 10/13/2026",
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "pacman",
+     "index": 37,
+     "title": "The Pacman Nebula",
+     "match": "filename (earlier-logs list only)",
+     "matched_via": "RAW_E lists 100726_PacMan.odt and 100726_PacMan_twonights.odt for target pacman; the entry itself cites the 2024 log 100824_Askar120_PacMan_night2.odt",
+     "site_integration": "16 h",
+     "site_date_of_record": "2024-10-08",
+     "site_log_field": "100824_Askar120_PacMan_night2.odt",
+     "also_related": [
+      "pacman-alt (71, iteration)",
+      "pacman-foraxx (72, iteration)"
+     ]
+    }
+   ],
+   "integration_check": "CHECK: log 15.6 h (187 × 300 s; caption 15.5 h) vs site \"16 h\" with date of record 2024-10-08, so the site entry may be the 2024 image",
+   "pdf_bytes": 842165,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-10-29_TheHeart_DarkStar",
+   "source_odt": "2026-10-29_TheHeart_DarkStar.odt",
+   "source_odt_sha256": "174f30fc547d2ca4c20852f1f63d0053257977960e4c77ce8246d4cdb7d20714",
+   "pdf": "assets/logs/pdf/2026-10-29_TheHeart_DarkStar.pdf",
+   "header": {
+    "target": "The Heart Nebula",
+    "date": "10/29/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-29"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "IC 1805",
+    "object_type": "Emission nebula",
+    "distance": "7500 ly",
+    "size": "300 ly across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "0%",
+    "wind": "Calm",
+    "temperature": "60s dropping to the 40s",
+    "dew_frost": "Dew is a worry",
+    "seeing": "Good to excellent",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Near full; “a real bother”",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/29/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "95 (105 planned)",
+     "notes": "Log: “Almost 8 hours, 7.9 to be exact, and the data is good.” Sky flats done; guiding 0.4–0.7 as typed. Filter = the single highlighted entry in the original."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "7.9 h (95 × 300 s)",
+   "total_integration_hours": 7.9,
+   "eaf_focus": "31099 (with 0.8× reducer)",
+   "result_caption": "The Heart Nebula – 95 @300 secs",
+   "journal": [
+    "This looks like the last good night for a while. I toyed with the idea of shooting M33 the Triangulum but the Moon is still an issue and I need the narrow band filter. I am going to shoot The Heart Nebula. I shot it with the AT72EDII and the ASI533 MC Pro but I realized I have never shot it with the Askar and the ASI2600. I am hoping to get around 8 hours.",
+    "Shot the Sky Flats as usual and got aligned and the slewed to C20 to start guiding and have a better calibration. That seems to have worked before and as I type guiding is running around 0.4 to 0.7. Testing exposures I think once again 300 seconds will be the choice. If things don't blow out you need as much time as possible. I am going for 105 exposures of 300 seconds each.",
+    "Well a successful night. Almost 8 hours, 7.9 to be exact, and the data is good."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 10/29/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "heart",
+     "index": 1,
+     "title": "The Heart Nebula",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 102926_TheHeart.odt",
+     "site_integration": "7.9 h (95 × 300 s)",
+     "site_date_of_record": "2026-10-29",
+     "site_log_field": "102926_TheHeart.odt"
+    }
+   ],
+   "integration_check": "match: 7.9 h (95 × 300 s)",
+   "pdf_bytes": 1047917,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-11-08_Andromeda_Bodes_DarkStar",
+   "source_odt": "2026-11-08_Andromeda_Bodes_DarkStar.odt",
+   "source_odt_sha256": "a1869c428505261f24d454a0427e0ceca7754da723338a142ff8f041b2977280",
+   "pdf": "assets/logs/pdf/2026-11-08_Andromeda_Bodes_DarkStar.pdf",
+   "header": {
+    "target": "Andromeda; Bode’s & Cigar Galaxies",
+    "date": "11/08/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-11-08"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M31; M81 & M82",
+    "object_type": "Spiral galaxy; grand-design spiral",
+    "distance": "2.5 MLY; 11.5 MLY",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "0%",
+    "wind": "A little breezy",
+    "temperature": "70s dropping to the 40s",
+    "dew_frost": "Dew is a worry",
+    "seeing": "Good to excellent",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "11/08/2026",
+     "filter": "L-Pro",
+     "exposure": "120 s",
+     "subs": "200 (21 lost)",
+     "notes": "M31. Planned 200 × 120 s; got all 200, lost 21 to “that same Dec issue.” Plan rebuilt after first sub was off-center."
+    },
+    {
+     "date": "11/08/2026",
+     "filter": "L-Pro",
+     "exposure": "Not recorded",
+     "subs": "40 (none lost)",
+     "notes": "M81 / M82 (Bode’s & Cigar). “All 40 with no loss.” Exposure length not stated. Filter not stated separately; L-Pro is the only highlighted filter."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "See session rows",
+   "total_integration_hours": null,
+   "eaf_focus": "31099 (with 0.8× reducer)",
+   "result_caption": "Bode's Galaxy – M81 & The Cigar Galaxy – 22 Hours over two years",
+   "journal": [
+    "It was clear last night but too windy, I am hoping tonight will be better. I want to add to M31, I only have 13.3 hours on it with the ASI2600. I have made a pan to shoot six more hours on it until about 2:30 when it gets low and near the trees then slew to M81 Bodes and start adding time to that target.",
+    "Set up and shot the Sky Flats as usual. Now it's wait for dark. I will need to rotate the camera to match as close as possible my previous images.",
+    "Well that could've gone better. I tried to force the coordinate match in the plan set up and after I aligned I opens an image of M31 from the Autorun folder and plate solved to that and then I sgot guiding going and started the Plan. The fist sub came in and it was definitely off. M31 was not centered so I stopped the run and ended up deleting the plan and rebuilding it. I am glad I did. I hope to get 200 exposures of 120 seconds each then switch to M81 until dawn. If this goes well and the forcast holds I could see adding 18 hours over the next 3 nights on M31.",
+    "All in all the night worked out okay. I got all 200 on M31 and lost 21 to that same Dec issue, I also got all 40 with no loss on Bodes. I tried to stack all the ASKAR120 Bodes data and here it is below and just over 22 hours."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 11/08/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m31",
+     "index": 2,
+     "title": "The Andromeda Galaxy",
+     "match": "filename",
+     "matched_via": "RAW_P lists 110826_Anromeda_Bodes.odt for target m31; RAW_I.log of m31 lists it too",
+     "site_integration": "33 h total (per log caption)",
+     "site_date_of_record": "2026-11-09",
+     "site_log_field": "110826_Anromeda_Bodes.odt; 110926_Anromeda_Owl.odt",
+     "also_related": [
+      "bodes-110926 (66, iteration, 2026-11-09)"
+     ]
+    }
+   ],
+   "integration_check": "not comparable: log total is \"See session rows\" (M31 200 × 120 s; M81/M82 40 subs, exposure not stated). The log also holds M81/M82 data, but app.js maps the file only to m31.",
+   "pdf_bytes": 261830,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-11-09_Andromeda_Owl_DarkStar",
+   "source_odt": "2026-11-09_Andromeda_Owl_DarkStar.odt",
+   "source_odt_sha256": "5274cb84e8cfd9c2df1531e655c9774fbdb5661e72f4f310fd65e93c09a187d6",
+   "pdf": "assets/logs/pdf/2026-11-09_Andromeda_Owl_DarkStar.pdf",
+   "header": {
+    "target": "Andromeda, Owl Nebula, Surfboard",
+    "date": "11/09/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-11-09"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M31; M97; M108",
+    "object_type": "Galaxy; planetary nebula; galaxy",
+    "distance": "2.5 MLY; 2030 LY; 46 MLY",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "0%",
+    "wind": "A little breezy",
+    "temperature": "70s dropping to the 30s",
+    "dew_frost": "Dew is a worry",
+    "seeing": "Good to excellent",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "11/09/2026",
+     "filter": "L-Pro",
+     "exposure": "Not recorded",
+     "subs": "210 (3 lost)",
+     "notes": "M31, Night 1. Plan ran 210; “only lost 3.” Exposure not stated for this night (120 s is given for M31 on 11/08 and for Night 2)."
+    },
+    {
+     "date": "11/09/2026",
+     "filter": "L-Pro",
+     "exposure": "300 s",
+     "subs": "31 (4–5 unshot)",
+     "notes": "M97 & M108. All 31 clean. Part 2 of the Plan stopped at astronomical dawn. Log: “31 @300 sec = 2.5 hours.”"
+    },
+    {
+     "date": "Night 2 (date not recorded)",
+     "filter": "Not recorded",
+     "exposure": "120 s",
+     "subs": "205 planned",
+     "notes": "M31. Planned only; log was written 55 subs in and the outcome is not recorded."
+    },
+    {
+     "date": "Night 2 (date not recorded)",
+     "filter": "Not recorded",
+     "exposure": "300 s",
+     "subs": "42 planned",
+     "notes": "M97. Planned only; outcome not recorded. Plan set to end after the 42 subs (about 5:45)."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "Not totaled in log (see notes)",
+   "total_integration_hours": null,
+   "eaf_focus": "31068 (with 0.8× reducer)",
+   "result_caption": "M31 The Andromeda Galaxy – 33 Hours",
+   "journal": [
+    "The Plan for Andromeda and Bodes went well and I want more time on Andromeda but Bodes will not benefit from another 3 hours on top of the 22 it already has so I am switching part 2 of the Plan to M97, the Owl Nebula and if I am correct I will also get M108, The Surfboard Galaxy. If that part goes well I should be able to add data on them for a while if the clouds cooperate.",
+    "I got set up and ran the Flats as usual and the at dark I polar aligned and then just started the Plan and let it do everything, slew, start guiding, auto-focus and start exposures. As I write this I am 28 subs ito a run of 210 before it should move to M97.",
+    "Another successful night in Plan mode. I did get a notice that part 2 of the Plan failed but was only because I had it set to stop at astronomical dawn which it did, leaving 4 or 5 exposures unshot. The 31 I did get were all clean and the results (shown below) are promising. It is worth noting that the 210 exposures on M31 all ran well and I only lost 3. It seems that moving the scope back a bit in the mount was helpful.",
+    "I should get one more night tonight so I plan to run it again. If I get another 200 M31 subs I will have around 600 over the last 3 nights. I add that to the 13.3 hours I already have and it should be really good. Fingers crossed.",
+    "Night 2",
+    "Rinse and repeat with a few small adjustments. I am shooting 205 exposures on M31 of 120 sec and then shooting 42 exposures on M97 of 5 minutes each. Instead of having the Plan end at Astonomical Dawn it will now end when the Plan ends, so after 42 exposures on M97. It should wrap up around 5:45 which is still dark enough I hope. Set up and Flats as usual and as I write I am 55 or exposures in on M31. Guiding is good and it is a clear dark night.",
+    "According to the forecast this is the end of the run. I should have over 30 hours on M31 and maybe 5 on M97. All in all a good stretch and hopefully that guiding issue is resolved."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 11/09/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m31",
+     "index": 2,
+     "title": "The Andromeda Galaxy",
+     "match": "filename",
+     "matched_via": "RAW_P lists 110926_Anromeda_Owl.odt for m31,m97",
+     "site_integration": "33 h total (per log caption)",
+     "site_date_of_record": "2026-11-09",
+     "site_log_field": "110826_Anromeda_Bodes.odt; 110926_Anromeda_Owl.odt"
+    },
+    {
+     "id": "m97",
+     "index": 3,
+     "title": "The Owl Nebula & the Surfboard Galaxy",
+     "match": "filename",
+     "matched_via": "RAW_P lists 110926_Anromeda_Owl.odt for m31,m97",
+     "site_integration": "≈2.6 h (31 × 300 s) so far",
+     "site_date_of_record": "2026-11-09",
+     "site_log_field": "110926_Anromeda_Owl.odt"
+    }
+   ],
+   "integration_check": "m97 match: 31 × 300 s = 2.6 h vs site \"≈2.6 h (31 × 300 s) so far\". m31 not comparable (log not totaled; caption says 33 Hours = site \"33 h total (per log caption)\")",
+   "pdf_bytes": 569573,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-11-16_Saturn_DarkStar",
+   "source_odt": "2026-11-16_Saturn_DarkStar.odt",
+   "source_odt_sha256": "0a128ec377c190d2bfe288cf2d45380816882ac14875eb5f5894b7f95c8f200e",
+   "pdf": "assets/logs/pdf/2026-11-16_Saturn_DarkStar.pdf",
+   "header": {
+    "target": "Saturn",
+    "date": "11/16/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-11-16"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Celestron C8"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N",
+     "ASIAIR Plus"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI678MC"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "Not applicable (planet)",
+    "object_type": "Planet",
+    "distance": "886 million miles (as written)",
+    "size": "9× bigger than Earth (as written)"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "0%",
+    "wind": "Calm",
+    "temperature": "60s dropping to the 30s",
+    "dew_frost": "Dew is a worry",
+    "seeing": "Good to excellent",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "Not recorded",
+    "moon_phase_illumination": "50%",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "11/16/2026",
+     "filter": "None",
+     "exposure": "Not recorded",
+     "subs": "Videos; count not recorded",
+     "notes": "SharpCap Pro video captures, 1–2 min each, more than 90 GB in total. Best clips picked the next day (“most of it was junk”). No guiding."
+    }
+   ],
+   "capture_settings": {
+    "text": "No dithering (interval 0 distance 0)",
+    "gain": null,
+    "offset": null,
+    "dither": "No dithering (interval 0 distance 0)"
+   },
+   "total_integration": "N/A (planetary video)",
+   "total_integration_hours": null,
+   "eaf_focus": "Not recorded",
+   "result_caption": null,
+   "journal": [
+    "Another shot at Saturn. I am writing this after the fact. I set up the C8 on the AM5N and using the ASIAIR Plus and the guide scope/camera combination I got the rig polar aligned then slew to Saturn by using a Go To with the guide camera. It works pretty well even though it is not an elegant solution.",
+    "I used SharpCap Pro to capture more than 90 gigabytes of videos in the one to two minute range. Then the next day I sort through what I captured and as usual most of it was junk but I was rewarded with a few pretty good clips to work from. Here's the best so far and it is indeed the best image of Saturn I have ever gotten."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 11/16/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "saturn",
+     "index": 49,
+     "title": "Saturn",
+     "match": "target only",
+     "matched_via": "no filename match; entry saturn has no log or date",
+     "site_integration": null,
+     "site_date_of_record": null,
+     "site_log_field": null,
+     "also_related": [
+      "saturn-auto (74, iteration)",
+      "saturn-rgb (75, iteration)"
+     ]
+    }
+   ],
+   "integration_check": "n/a (planetary video). Site hard-codes \"Date of record: not recorded\" and \"Equipment/Camera: not recorded\" for saturn (app.js lines ~792, 2697, 2700); the log now supplies the date 2026-11-16 and gear.",
+   "pdf_bytes": 213476,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-11-18_TheSoul_DarkStar",
+   "source_odt": "2026-11-18_TheSoul_DarkStar.odt",
+   "source_odt_sha256": "2f2d82ae22b716cd1fd7d60d0c5c4bf2649af7e330992b44d3f7a30e32e31563",
+   "pdf": "assets/logs/pdf/2026-11-18_TheSoul_DarkStar.pdf",
+   "header": {
+    "target": "The Soul Nebula",
+    "date": "11/18/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-11-18"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "IC 1848",
+    "object_type": "Emission nebula",
+    "distance": "7500 ly",
+    "size": "200 LY across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Astrospheric (from journal)",
+    "sky_clarity": "Crystal clear (observed)",
+    "cloud_cover": "Not recorded (sky was crystal clear)",
+    "wind": "Calm (observed)",
+    "temperature": "60s dropping to the 30s (observed)",
+    "dew_frost": "Dew and frost a concern",
+    "seeing": "Good to excellent / Above Avg",
+    "transparency": "Excellent (forecast, Astrospheric)",
+    "astronomical_twilight": "Dusk 6:38 PM · Dawn 5:29 AM",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Half Moon; 65% gibbous",
+    "moon_altitude": "46° dusk / 15° midnight",
+    "moonrise": "1:37 PM",
+    "moonset": "1:30 AM log / 1:22 AM calc"
+   },
+   "session_rows": [
+    {
+     "date": "11/18/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "115 planned",
+     "notes": "5 min each; 9.5 h if all keepers (hoping for 8–8.5 h). Sky flats done; on target by 6:15 PM. Keepers not yet recorded."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "9.5 h planned (no keepers yet)",
+   "total_integration_hours": null,
+   "eaf_focus": "31068 (with 0.8× reducer)",
+   "result_caption": "The Soul Nebula (IC 1848), 17 hrs",
+   "journal": [
+    "I was going to skip tonight until I saw the forecast on Astrospherics. I knew I had to shoot on a night when the transparency is forecast to be Excellent and the Seeing Above Average. Because of the Moon I need to shoot broadband and as luck would have it IC 1848 or The Soul Nebula is available all night. I shot it last year in the Fall and with just 6 hours produced a good result so the plan is to pile on the integration time. Nine plus hours tonight and then hopefully another 9 tomorrow night.",
+    "I set up late but got my Sky Flats done and was on target by 6:15. I am shoot 115 exposures of 5 minutes each which should give me 9.5 hours if they are all keepers but getting 8 or 8.5 would be great. I really am worried a bit about frost and fog in the morning."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "soul",
+     "index": 0,
+     "title": "The Soul Nebula",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 111826_TheSoul.odt; RAW_P render field already names 2026-11-18_TheSoul_DarkStar.pdf",
+     "site_integration": "17 h total (per log caption)",
+     "site_date_of_record": "2026-11-18",
+     "site_log_field": "111826_TheSoul.odt"
+    }
+   ],
+   "integration_check": "CHECK: log says \"9.5 h planned (no keepers yet)\" and the result caption says 17 hrs; site says \"17 h total (per log caption)\"",
+   "pdf_bytes": 826372,
+   "pdf_pages": 3
+  }
+ ]
+}
