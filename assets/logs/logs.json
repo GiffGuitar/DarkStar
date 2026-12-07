@@ -112,7 +112,7 @@
   {
    "log_id": "2026-01-20_TheTadpoles_DarkStar",
    "source_odt": "2026-01-20_TheTadpoles_DarkStar.odt",
-   "source_odt_sha256": "d4b0bc742d1744959875550e0b94e14353a3f6393a2a66985680d91c93b8cf3f",
+   "source_odt_sha256": "755ab062f22a96025392f7ce27c2ca40b1e3249c2305996fdececeeef79d64de",
    "pdf": "assets/logs/pdf/2026-01-20_TheTadpoles_DarkStar.pdf",
    "header": {
     "target": "The Tadpoles",
@@ -224,8 +224,8 @@
     }
    ],
    "integration_check": "match: 13.25 h = 13.25 h",
-   "pdf_bytes": 739184,
-   "pdf_pages": 4
+   "pdf_bytes": 1162948,
+   "pdf_pages": 5
   },
   {
    "log_id": "2026-02-13_TheHorsehead_DarkStar",
