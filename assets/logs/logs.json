@@ -772,6 +772,121 @@
    "pdf_pages": 3
   },
   {
+   "log_id": "2026-09-16_StephansQuintet_DarkStar",
+   "source_odt": "2026-09-16_StephansQuintet_DarkStar.odt",
+   "source_odt_sha256": "439da09b01af720d1c89ceddd55c99d96786102a0eef4e2482b769e58dafb24f",
+   "pdf": "assets/logs/pdf/2026-09-16_StephansQuintet_DarkStar.pdf",
+   "header": {
+    "target": "Stephan's Quintet",
+    "date": "09/16/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-09-16"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "NGC 7320, 7319, 7318",
+    "object_type": "Galaxies",
+    "distance": "33 MLY to 300 MLY",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "N1 0%; N2 1–7%",
+    "wind": "Calm",
+    "temperature": "80s dropping to the 60s",
+    "dew_frost": "Not a concern (N2 dew risk)",
+    "seeing": "Good",
+    "transparency": "Not recorded",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Sets Early",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "09/15/2026",
+     "filter": "L-Pro",
+     "exposure": "300 s",
+     "subs": "94",
+     "notes": "From G:/Astro/2026/Stephans_Quintet/Night 1/Lights: 94 × 300 s. DATE-OBS (UTC) 00:47–09:10 16 Sep = 20:47 ET 15 Sep to 05:10 ET 16 Sep. 7.83 h. Filter = highlighted L-Pro."
+    },
+    {
+     "date": "09/16/2026",
+     "filter": "L-Pro",
+     "exposure": "300 s",
+     "subs": "95",
+     "notes": "From .../Night 2/Lights: 95 × 300 s. DATE-OBS (UTC) 00:33–09:07 17 Sep = 20:33 ET 16 Sep to 05:07 ET 17 Sep. 7.92 h. Numbering 0002–0096."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 5 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 5 distance 5"
+   },
+   "total_integration": "15.75 h (189 × 300 s)",
+   "total_integration_hours": 15.75,
+   "eaf_focus": "31149 (with 0.8× reducer)",
+   "result_caption": "Hours Heavy Crop",
+   "journal": [
+    "Tonight I am going for Stephan's Quintet the galaxy group made famous in It's A Wonderful Life. It is a very challenging target because it is very very far away and faint. I am hoping that with a couple of nights and some aggressive Drizzle work I can get something reasonable.",
+    "Set up was normal and I shot 60 sky flats and hope to get on target by 8:30 and get 8 solid hour. We'll see.",
+    "Okay on target and it is small!!! But I think the overall image could be worth the effort. Time will tell.",
+    "NIGHT 2 - 9/16/26",
+    "Last night, as seen above, turned out better then I expected. So good in fact I am hoping to double my integration time tonight. The weather looks good except for a small patch of clouds forecast for around 10 or 11. We'll see. If I can get 8 hours I will be very happy. I shot another set of flats just because."
+   ],
+   "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 09/15/2026 & 09/16/2026",
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "stephans-quintet",
+     "index": 35,
+     "title": "Stephan’s Quintet & the Deer Lick Group",
+     "match": "target",
+     "matched_via": "RAW_I id stephans-quintet (index 35); RAW_I.log and RAW_P list 091526_Stephan's Quintet.odt, the Night 1 source of this combined log",
+     "site_integration": "15.75 h",
+     "site_date_of_record": "2026-09-15",
+     "site_log_field": "091526_Stephan's Quintet.odt"
+    }
+   ],
+   "integration_check": "match: 15.75 h (189 × 300 s) = 15.75 h",
+   "pdf_bytes": 668873,
+   "pdf_pages": 3
+  },
+  {
    "log_id": "2026-10-13_ThePacMan_DarkStar",
    "source_odt": "2026-10-13_ThePacMan_DarkStar.odt",
    "source_odt_sha256": "8f2309fb19bb05445b0a9cff1b94e909b4db710f6e272c706cf70c4a2a3c2145",
@@ -1119,7 +1234,7 @@
   {
    "log_id": "2026-11-09_Andromeda_Owl_DarkStar",
    "source_odt": "2026-11-09_Andromeda_Owl_DarkStar.odt",
-   "source_odt_sha256": "407bfd5d3961f16e7e3f3680f05cd334f6b236e18eef3d4824d8b10ccad1145c",
+   "source_odt_sha256": "e14b0694d655aa9dd7106dc556158b6be65f9ac82217949767f012a424bdb7c1",
    "pdf": "assets/logs/pdf/2026-11-09_Andromeda_Owl_DarkStar.pdf",
    "header": {
     "target": "Andromeda, Owl Nebula, Surfboard",
@@ -1254,8 +1369,8 @@
     }
    ],
    "integration_check": "m97 match: 31 × 300 s = 2.6 h vs site \"≈2.6 h (31 × 300 s) so far\". m31 not comparable (log not totaled; caption says 33 Hours = site \"33 h total (per log caption)\")",
-   "pdf_bytes": 824174,
-   "pdf_pages": 5
+   "pdf_bytes": 823367,
+   "pdf_pages": 4
   },
   {
    "log_id": "2026-11-16_Saturn_DarkStar",
