@@ -1036,6 +1036,41 @@
       grid-template-columns: minmax(0, 1fr) !important;
     }
   }
+  .dso-dslog,
+  .dso-dslog-pages,
+  .dso-dslog-page {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .dso-dslog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .dso-dslog-pages {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  html.dso-bg-site #root a.dso-dslog-page {
+    display: block;
+    max-width: 100%;
+  }
+  html.dso-bg-site #root a.dso-dslog-page img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #0c0e14;
+  }
+  html.dso-bg-site #root p.dso-log-load-error,
+  html.dso-bg-logs #root p.dso-log-load-error {
+    margin: 0 0 12px;
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    color: #f0d078 !important;
+    -webkit-text-fill-color: #f0d078 !important;
+  }
 </style>
 </head>
 <body>

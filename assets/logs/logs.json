@@ -455,7 +455,7 @@
   {
    "log_id": "2026-03-19_TheCrocsEye_DarkStar",
    "source_odt": "2026-03-19_TheCrocsEye_DarkStar.odt",
-   "source_odt_sha256": "550353ddbb4044b08a752f8bbc5bef25f00bc9e5bbdc45f9ee5e9cfee049daba",
+   "source_odt_sha256": "4969956238ff42d8e94d69408fccc1e846cfc3cd825ac3bff636c1a5b102a9e5",
    "pdf": "assets/logs/pdf/2026-03-19_TheCrocsEye_DarkStar.pdf",
    "header": {
     "target": "The Croc's Eye Galaxy",
@@ -555,13 +555,13 @@
     }
    ],
    "integration_check": "match (rounding): log 6.2 h (186 × 120 s) vs site 6.17 h",
-   "pdf_bytes": 245297,
+   "pdf_bytes": 469037,
    "pdf_pages": 3
   },
   {
    "log_id": "2026-05-17_M101Pinwheel_DarkStar",
    "source_odt": "2026-05-17_M101Pinwheel_DarkStar.odt",
-   "source_odt_sha256": "7688c98f3dc7b58c8099ef088fbe539ec8262ae2e61a55b72d74daec8c0921cf",
+   "source_odt_sha256": "69fa75802eea1b8206b1135ff25f7e03539a8c0c4166f9a3c84e01ce4373657d",
    "pdf": "assets/logs/pdf/2026-05-17_M101Pinwheel_DarkStar.pdf",
    "header": {
     "target": "The Pinwheel Galaxy",
@@ -662,7 +662,7 @@
     }
    ],
    "integration_check": "consistent: log \"18 h cumulative (this night 5 h 50 min)\" vs site \"about 18 h\"",
-   "pdf_bytes": 263028,
+   "pdf_bytes": 459647,
    "pdf_pages": 3
   },
   {
@@ -896,7 +896,7 @@
   {
    "log_id": "2026-10-29_TheHeart_DarkStar",
    "source_odt": "2026-10-29_TheHeart_DarkStar.odt",
-   "source_odt_sha256": "174f30fc547d2ca4c20852f1f63d0053257977960e4c77ce8246d4cdb7d20714",
+   "source_odt_sha256": "1678e84ea07f5fb7b0dffa578dfc43fc3e5585779bb24234e4dd6b63ca861875",
    "pdf": "assets/logs/pdf/2026-10-29_TheHeart_DarkStar.pdf",
    "header": {
     "target": "The Heart Nebula",
@@ -996,13 +996,13 @@
     }
    ],
    "integration_check": "match: 7.9 h (95 × 300 s)",
-   "pdf_bytes": 1047917,
+   "pdf_bytes": 1357183,
    "pdf_pages": 4
   },
   {
    "log_id": "2026-11-08_Andromeda_Bodes_DarkStar",
    "source_odt": "2026-11-08_Andromeda_Bodes_DarkStar.odt",
-   "source_odt_sha256": "a1869c428505261f24d454a0427e0ceca7754da723338a142ff8f041b2977280",
+   "source_odt_sha256": "b46673c35df30a6b9ebcf2e48ce70f41a5ed286aba3bcddf2e8474f86b596909",
    "pdf": "assets/logs/pdf/2026-11-08_Andromeda_Bodes_DarkStar.pdf",
    "header": {
     "target": "Andromeda; Bode’s & Cigar Galaxies",
@@ -1113,13 +1113,13 @@
     }
    ],
    "integration_check": "not comparable: log total is \"See session rows\" (M31 200 × 120 s; M81/M82 40 subs, exposure not stated). The log also holds M81/M82 data, but app.js maps the file only to m31.",
-   "pdf_bytes": 261830,
+   "pdf_bytes": 461554,
    "pdf_pages": 3
   },
   {
    "log_id": "2026-11-09_Andromeda_Owl_DarkStar",
    "source_odt": "2026-11-09_Andromeda_Owl_DarkStar.odt",
-   "source_odt_sha256": "5274cb84e8cfd9c2df1531e655c9774fbdb5661e72f4f310fd65e93c09a187d6",
+   "source_odt_sha256": "407bfd5d3961f16e7e3f3680f05cd334f6b236e18eef3d4824d8b10ccad1145c",
    "pdf": "assets/logs/pdf/2026-11-09_Andromeda_Owl_DarkStar.pdf",
    "header": {
     "target": "Andromeda, Owl Nebula, Surfboard",
@@ -1254,8 +1254,8 @@
     }
    ],
    "integration_check": "m97 match: 31 × 300 s = 2.6 h vs site \"≈2.6 h (31 × 300 s) so far\". m31 not comparable (log not totaled; caption says 33 Hours = site \"33 h total (per log caption)\")",
-   "pdf_bytes": 569573,
-   "pdf_pages": 4
+   "pdf_bytes": 824174,
+   "pdf_pages": 5
   },
   {
    "log_id": "2026-11-16_Saturn_DarkStar",
