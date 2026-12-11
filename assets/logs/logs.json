@@ -772,6 +772,269 @@
    "pdf_pages": 3
   },
   {
+   "log_id": "2026-06-04_M13_DarkStar",
+   "source_odt": "2026-06-04_M13_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-06-04_M13_DarkStar.pdf",
+   "header": {
+    "target": "The Hercules Cluster",
+    "date": "06/04/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-06-03",
+     "2026-06-04"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [],
+    "Mount / Control": [],
+    "Focus": [],
+    "Cameras": [],
+    "Guiding": [],
+    "Filters": [],
+    "Accessories": [],
+    "Other": []
+   },
+   "target_info": {
+    "catalog": null,
+    "object_type": null,
+    "distance": null,
+    "size": null
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": null,
+    "sky_clarity": null,
+    "cloud_cover": null,
+    "wind": null,
+    "temperature": null,
+    "dew_frost": null,
+    "seeing": null,
+    "transparency": null,
+    "astronomical_twilight": null,
+    "camera_cooling": null,
+    "moon_phase_illumination": null,
+    "moon_altitude": null,
+    "moonrise": null,
+    "moonset": null
+   },
+   "session_rows": [
+    {
+     "date": "06/03/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    },
+    {
+     "date": "06/04/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    }
+   ],
+   "capture_settings": {
+    "text": null,
+    "gain": null,
+    "offset": null,
+    "dither": null
+   },
+   "total_integration": null,
+   "total_integration_hours": null,
+   "eaf_focus": null,
+   "result_caption": null,
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m13",
+     "index": 28,
+     "title": "The Hercules Cluster",
+     "match": "target",
+     "matched_via": "RAW_I id m13 (index 28); RAW_P lists 060326_M13.odt",
+     "site_integration": "9.45 h",
+     "site_date_of_record": "2026-06-03",
+     "site_log_field": "060326_M13.odt"
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 495169,
+   "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-07-02_NGC6914_DarkStar",
+   "source_odt": "2026-07-02_NGC6914_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-07-02_NGC6914_DarkStar.pdf",
+   "header": {
+    "target": "NGC 6914",
+    "date": "07/02/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-07-02"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [],
+    "Mount / Control": [],
+    "Focus": [],
+    "Cameras": [],
+    "Guiding": [],
+    "Filters": [],
+    "Accessories": [],
+    "Other": []
+   },
+   "target_info": {
+    "catalog": null,
+    "object_type": null,
+    "distance": null,
+    "size": null
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": null,
+    "sky_clarity": null,
+    "cloud_cover": null,
+    "wind": null,
+    "temperature": null,
+    "dew_frost": null,
+    "seeing": null,
+    "transparency": null,
+    "astronomical_twilight": null,
+    "camera_cooling": null,
+    "moon_phase_illumination": null,
+    "moon_altitude": null,
+    "moonrise": null,
+    "moonset": null
+   },
+   "session_rows": [
+    {
+     "date": "07/02/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    }
+   ],
+   "capture_settings": {
+    "text": null,
+    "gain": null,
+    "offset": null,
+    "dither": null
+   },
+   "total_integration": null,
+   "total_integration_hours": null,
+   "eaf_focus": null,
+   "result_caption": null,
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [],
+   "integration_check": null,
+   "pdf_bytes": 1573507,
+   "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-07-30_TheCrescent_DarkStar",
+   "source_odt": "2026-07-30_TheCrescent_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-07-30_TheCrescent_DarkStar.pdf",
+   "header": {
+    "target": "The Crescent & the Soap Bubble",
+    "date": "07/30/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-07-14",
+     "2026-07-30"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [],
+    "Mount / Control": [],
+    "Focus": [],
+    "Cameras": [],
+    "Guiding": [],
+    "Filters": [],
+    "Accessories": [],
+    "Other": []
+   },
+   "target_info": {
+    "catalog": null,
+    "object_type": null,
+    "distance": null,
+    "size": null
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": null,
+    "sky_clarity": null,
+    "cloud_cover": null,
+    "wind": null,
+    "temperature": null,
+    "dew_frost": null,
+    "seeing": null,
+    "transparency": null,
+    "astronomical_twilight": null,
+    "camera_cooling": null,
+    "moon_phase_illumination": null,
+    "moon_altitude": null,
+    "moonrise": null,
+    "moonset": null
+   },
+   "session_rows": [
+    {
+     "date": "07/14/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    },
+    {
+     "date": "07/30/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    }
+   ],
+   "capture_settings": {
+    "text": null,
+    "gain": null,
+    "offset": null,
+    "dither": null
+   },
+   "total_integration": null,
+   "total_integration_hours": null,
+   "eaf_focus": null,
+   "result_caption": null,
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "crescent",
+     "index": 16,
+     "title": "The Crescent & the Soap Bubble",
+     "match": "target",
+     "matched_via": "RAW_I id crescent (index 16); RAW_P lists 071426_The Cresent.odt; 073026_The Cresent_night2.odt",
+     "site_integration": "12.08 h",
+     "site_date_of_record": "2026-07-14",
+     "site_log_field": "071426_The Cresent.odt; 073026_The Cresent_night2.odt"
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 1219467,
+   "pdf_pages": 4
+  },
+  {
    "log_id": "2026-09-16_StephansQuintet_DarkStar",
    "source_odt": "2026-09-16_StephansQuintet_DarkStar.odt",
    "source_odt_sha256": "439da09b01af720d1c89ceddd55c99d96786102a0eef4e2482b769e58dafb24f",
