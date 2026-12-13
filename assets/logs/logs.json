@@ -935,7 +935,18 @@
    "conditions_source": null,
    "site_session_differs": false,
    "public_notes": false,
-   "site_entries": [],
+   "site_entries": [
+    {
+     "id": "NGC 6914",
+     "index": null,
+     "title": "NGC 6914",
+     "match": "none",
+     "matched_via": "No gallery entry. Listed on the logs index only.",
+     "site_integration": null,
+     "site_date_of_record": "2026-07-02",
+     "site_log_field": null
+    }
+   ],
    "integration_check": null,
    "pdf_bytes": 1573507,
    "pdf_pages": 4

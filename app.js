@@ -444,25 +444,28 @@ const RAW_I = [
   ["wizard-foraxx", "The Wizard Nebula (Foraxx)", "NGC 7380, Sh2-142", "Emission nebula & cluster", "Cep", "", "", "", "", "", "iteration", 1, 77, "", "", ""]
 ];
 const RAW_P = [
+  ["2026-12-01_M33Triangulum_DarkStar", "2026-12-01", "m33-29h", ""],
   ["111826_TheSoul.odt", "2026-11-18", "soul", "2026-11-18_TheSoul_DarkStar.pdf (original-style / Dark Star render on file)"],
+  ["2026-11-16_Saturn_DarkStar", "2026-11-16", "saturn", ""],
   ["110926_Anromeda_Owl.odt", "2026-11-09", "m31,m97", "orig_render/110926_Anromeda_Owl.pdf"],
   ["110826_Anromeda_Bodes.odt", "2026-11-08", "m31", "orig_render/110826_Anromeda_Bodes.pdf"],
   ["102926_TheHeart.odt", "2026-10-29", "heart", "orig_render/102926_TheHeart.pdf"],
+  ["2026-10-26_TheQuestionMark_DarkStar", "2026-10-26", "ngc7822-question", ""],
   ["091526_Stephan's Quintet.odt", "2026-09-15", "stephans-quintet", ""],
   ["090826_TheWizard.odt", "2026-09-08", "wizard", ""],
   ["082326_The Eagle.odt", "2026-08-23", "eagle", ""],
   ["073026_The Cresent_night2.odt", "2026-07-30", "crescent", ""],
   ["071426_The Cresent.odt", "2026-07-14", "crescent", ""],
+  ["2026-07-02_NGC6914_DarkStar", "2026-07-02", "NGC 6914", ""],
   ["060326_M13.odt", "2026-06-03", "m13", ""],
   ["051826_TheWhale.odt", "2026-05-18", "whale-crowbar", ""],
+  ["2026-05-17_M101Pinwheel_DarkStar", "2026-05-17", "m101", ""],
   ["031926_TheCrocsEye.odt", "2026-03-19", "m94", ""],
+  ["2026-02-16_TheHorsehead_Night2_DarkStar", "2026-02-16", "horsehead", ""],
+  ["2026-02-13_TheHorsehead_DarkStar", "2026-02-13", "horsehead", ""],
   ["012026_TheTadpoles_Night2.odt", "2026-01-20", "tadpoles", ""],
   ["011226_TheTadpoles.odt", "2026-01-12", "tadpoles", ""],
   ["010726_TheSeven_Sisters.odt", "2026-01-07", "pleiades", ""],
-  ["102124_Askar120_CometA3_night5_M33.odt", "2024-10-21", "m33-29h", ""],
-  ["100824_Askar120_PacMan_night2.odt", "2024-10-08", "pacman", ""],
-  ["090924_Askar120_darkshark_volume1.odt", "2024-09-09", "dark-shark", ""],
-  ["090523_dumbell_Heart.odt", "2023-09-05", "dumbbell", ""],
 ];
 const RAW_E = [
   ["102026_Dumbell_California.odt", "2026-10-20", "dumbbell"],
@@ -470,7 +473,6 @@ const RAW_E = [
   ["100726_PacMan.odt", "2026-10-07", "pacman"],
   ["100726_PacMan_twonights.odt", "2026-10-07", "pacman"],
   ["100526_TheDarkShark.odt", "2026-10-05", "dark-shark"],
-  ["011525_Askar120_M45.odt", "2025-01-15", "pleiades,horsehead"],
 ];
 const RAW_MAP = [
   ["soul-foraxx,soul,soul-part", 72.42, 11.66],
@@ -2795,7 +2797,7 @@ function App() {
       body = pageGrid(darkStarLogPage(found, go, cur.from));
     }
   } else if (cur.v === "logs") {
-    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" },  imagingLogs.status === "error" ? /* @__PURE__ */ React.createElement("p", { className: "dso-log-load-error" }, "The imaging log list could not be loaded. Reload the page to try again.") : null, /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "Imaging logs for 2026 to current day appear below."), logLedger(PRIMARY, go, imagingLogs)), /* @__PURE__ */ React.createElement(Section, { heading: "Earlier sessions", collapsible: true, defaultOpen: false }, /* @__PURE__ */ React.createElement(Text, null, "Other log filenames that name a site target but are not the linked log for the current gallery image. Unparsed filename dates are not guessed."), logLedger(EARLIER, go, imagingLogs)))));
+    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" },  imagingLogs.status === "error" ? /* @__PURE__ */ React.createElement("p", { className: "dso-log-load-error" }, "The imaging log list could not be loaded. Reload the page to try again.") : null, /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "The imaging logs below document every Dark Star session from 2026 to the present day."), logLedger(PRIMARY, go, imagingLogs)), /* @__PURE__ */ React.createElement(Section, { heading: "Earlier sessions", collapsible: true, defaultOpen: false }, /* @__PURE__ */ React.createElement(Text, null, "Other log filenames that name a site target but are not the linked log for the current gallery image. Unparsed filename dates are not guessed."), logLedger(EARLIER, go, imagingLogs)))));
   } else if (cur.v === "log" && log) {
     body = pageGrid(
       /* @__PURE__ */ React.createElement(Section, { heading: log.file }, /* @__PURE__ */ React.createElement(
