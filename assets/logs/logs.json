@@ -1843,6 +1843,112 @@
    "integration_check": "CHECK: log says \"9.5 h planned (no keepers yet)\" and the result caption says 17 hrs; site says \"17 h total (per log caption)\"",
    "pdf_bytes": 757875,
    "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-12-01_M33Triangulum_DarkStar",
+   "source_odt": "M33_TheTriangulum.odt",
+   "source_odt_sha256": "5926e4974034ef5b7ee817285c9b27a27e95a4d01e8c88cc030b005a06d08772",
+   "pdf": "assets/logs/pdf/2026-12-01_M33Triangulum_DarkStar.pdf",
+   "header": {
+    "target": "The Triangulum Galaxy & Saturn",
+    "date": "12/01/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-12-01"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO",
+     "Celestron NexStar 6SE"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air",
+     "ASI678MC"
+    ],
+    "Guiding": [],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [
+     "Dew heaters"
+    ],
+    "Other": []
+   },
+   "target_info": {
+    "catalog": "M 33",
+    "object_type": null,
+    "distance": null,
+    "size": null
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": null,
+    "sky_clarity": "Clear",
+    "cloud_cover": "Few stray clouds",
+    "wind": "calm",
+    "temperature": "50s dropping to 30 frost is a worry",
+    "dew_frost": "Frost in the AM",
+    "seeing": "excellent",
+    "transparency": "Above average",
+    "astronomical_twilight": null,
+    "camera_cooling": null,
+    "moon_phase_illumination": null,
+    "moon_altitude": null,
+    "moonrise": null,
+    "moonset": null
+   },
+   "session_rows": [
+    {
+     "date": "12/01/2026",
+     "filter": null,
+     "exposure": null,
+     "subs": null,
+     "notes": null
+    }
+   ],
+   "capture_settings": {
+    "text": null,
+    "gain": null,
+    "offset": null,
+    "dither": null
+   },
+   "total_integration": null,
+   "total_integration_hours": null,
+   "eaf_focus": null,
+   "result_caption": "28% of 9000 frames",
+   "journal": [
+    "I almost didn't set up. It was cloudy at 3 but at 4:45 it was clear so I got set up and shot my Sky Flats and I also set out the NestStar 6SE to shoot Saturn. I managed to get on M33 but it was slower than usual because my neighbor, Chuck, was over to watch the process. He's a photographer and knows about cameras and such but DSO stuff is foreign. I am planning to shoot 175 exposures of 180 seconds each and add them to last year's data.",
+    "Saturn was very good at least I hope so the seeing seemed good and although only the 6SE I did manage to shoot some really high frame rate stuff. We'll see tomorrow."
+   ],
+   "conditions_source": null,
+    "site_session_differs": true,
+    "public_notes": false,
+    "site_entries": [
+     {
+      "id": "m33-29h",
+      "index": 30,
+      "title": "The Triangulum Galaxy (29 h)",
+      "match": "target",
+      "matched_via": "Gallery entry m33-29h is the site's Triangulum image (date of record 2024-10-21, 29 h). This log is the 1 Dec 2026 session; the journal says the new subs are to be added to last year's data.",
+      "site_integration": "29.08 h",
+      "site_date_of_record": "2024-10-21",
+      "site_log_field": "102124_Askar120_CometA3_night5_M33.odt"
+     }
+    ],
+   "integration_check": null,
+   "pdf_bytes": 2706006,
+   "pdf_pages": 5
   }
  ]
 }
