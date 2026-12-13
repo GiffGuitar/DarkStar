@@ -1922,7 +1922,7 @@ function logLedger(rows, go, imagingLogs) {
     let action = null;
     if (status === "ready" && byId) {
       const found = logsForLedgerRow(l, byId);
-      action = found.length ? /* @__PURE__ */ React.createElement("dl", { className: "dso-fields" }, /* @__PURE__ */ React.createElement("dt", null, "Log"), /* @__PURE__ */ React.createElement("dd", null, found.map((log) => /* @__PURE__ */ React.createElement(Button, { key: log.log_id, label: found.length > 1 ? logLinkLabel(log) : "Open log", onClick: () => go({ v: "darkstar-log", id: log.log_id, from: l.targets && l.targets[0] }) })))) : /* @__PURE__ */ React.createElement("p", { className: "dso-logs-coming" }, "Log coming");
+      action = found.length ? /* @__PURE__ */ React.createElement("dl", { className: "dso-fields" }, /* @__PURE__ */ React.createElement("dt", null, "Log"), /* @__PURE__ */ React.createElement("dd", null, found.map((log) => /* @__PURE__ */ React.createElement(Button, { key: log.log_id, label: found.length > 1 ? logLinkLabel(log) : "Open log", onClick: () => go({ v: "darkstar-log", id: log.log_id, from: l.targets && l.targets[0] }) })))) : null;
     }
     return /* @__PURE__ */ React.createElement("article", { className: "dso-log-row", key: l.file }, /* @__PURE__ */ React.createElement("div", { className: "dso-log-date" }, showDate(l.date)), /* @__PURE__ */ React.createElement("div", { className: "dso-log-names" }, l.targets.map((id) => BY_ID[id] ? BY_ID[id].name : id).join("; ")), action);
   }));

@@ -1035,6 +1035,226 @@
    "pdf_pages": 4
   },
   {
+   "log_id": "2026-08-25_TheEagle_DarkStar",
+   "source_odt": "2026-08-25_TheEagle_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-08-25_TheEagle_DarkStar.pdf",
+   "header": {
+    "target": "The Eagle Nebula",
+    "date": "08/25/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-08-23",
+     "2026-08-25"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M16",
+    "object_type": "Emission Nebula",
+    "distance": "7000 LY",
+    "size": "25 LY Wide"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "N1 mostly clear; N2 not recorded",
+    "cloud_cover": "N1 0–25%; N2 0–56% (ERA5)",
+    "wind": "N1 calm; N2 1–4 mph (ERA5)",
+    "temperature": "N1 80s dropping to the 60s",
+    "dew_frost": "Not a concern",
+    "seeing": "N1 good; N2 not recorded",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "N1 Big 75% Moon close by",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "08/23/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "21",
+     "notes": "M16. Night 1, 21 × 300 s. 1.75 h."
+    },
+    {
+     "date": "08/25/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "21",
+     "notes": "M16. Night 2, 21 × 300 s. 1.75 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "3.5 h (42 × 300 s)",
+   "total_integration_hours": 3.5,
+   "eaf_focus": "311816 (as written)",
+   "result_caption": "The Eagle Nebula – 3.5 Hours",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "eagle",
+     "index": 19,
+     "title": "The Eagle Nebula (cropped)",
+     "match": "filename",
+     "matched_via": "RAW_I id eagle (index 19); RAW_P lists 082326_The Eagle.odt dated 2026-08-23",
+     "site_integration": "3.67 h",
+     "site_date_of_record": "2026-08-23",
+     "site_log_field": "082326_The Eagle.odt",
+     "also_related": [
+      "eagle-drizzle (index 65, iteration)"
+     ]
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 1640740,
+   "pdf_pages": 7
+  },
+  {
+   "log_id": "2026-09-08_TheWizard_DarkStar",
+   "source_odt": "2026-09-08_TheWizard_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-09-08_TheWizard_DarkStar.pdf",
+   "header": {
+    "target": "The Wizard Nebula",
+    "date": "09/08/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-09-08"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "NGC 7380",
+    "object_type": "Emission Nebula",
+    "distance": "7200 LY",
+    "size": "+/- 20 LY across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Cloudier than forecast",
+    "cloud_cover": "0–82% (ERA5)",
+    "wind": "Calm",
+    "temperature": "80s dropping to the 60s",
+    "dew_frost": "Not a concern",
+    "seeing": "Good",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon Issues",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "09/08/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "91",
+     "notes": "91 × 300 s. 7.58 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "7.58 h (91 × 300 s)",
+   "total_integration_hours": 7.58,
+   "eaf_focus": "31169 (with 0.8× reducer)",
+   "result_caption": "The Wizard – NGC 7380 · 7.5 Hours",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "wizard",
+     "index": 25,
+     "title": "The Wizard Nebula",
+     "match": "filename",
+     "matched_via": "RAW_I id wizard (index 25); RAW_P lists 090826_TheWizard.odt",
+     "site_integration": "7.58 h",
+     "site_date_of_record": "2026-09-08",
+     "site_log_field": "090826_TheWizard.odt",
+     "also_related": [
+      "wizard-foraxx (index 77, iteration)"
+     ]
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 750532,
+   "pdf_pages": 4
+  },
+  {
    "log_id": "2026-09-16_StephansQuintet_DarkStar",
    "source_odt": "2026-09-16_StephansQuintet_DarkStar.odt",
    "source_odt_sha256": "439da09b01af720d1c89ceddd55c99d96786102a0eef4e2482b769e58dafb24f",
@@ -1148,6 +1368,120 @@
    "integration_check": "match: 15.75 h (189 × 300 s) = 15.75 h",
    "pdf_bytes": 668873,
    "pdf_pages": 3
+  },
+  {
+   "log_id": "2026-10-06_TheDarkShark_DarkStar",
+   "source_odt": "2026-10-06_TheDarkShark_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-10-06_TheDarkShark_DarkStar.pdf",
+   "header": {
+    "target": "The Dark Shark",
+    "date": "10/06/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-05",
+     "2026-10-06"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "LDN 1235",
+    "object_type": "Dark nebula",
+    "distance": "650 LY",
+    "size": "15 LY across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0% (ERA5)",
+    "wind": "Calm",
+    "temperature": "70s dropping to the 40s",
+    "dew_frost": "Not a concern",
+    "seeing": "Good to excellent",
+    "transparency": "Outstanding (N2 journal)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not a problem",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/05/2026",
+     "filter": "L-Pro",
+     "exposure": "300 s",
+     "subs": "63",
+     "notes": "63 × 300 s. 5.25 h."
+    },
+    {
+     "date": "10/06/2026",
+     "filter": "L-Pro",
+     "exposure": "300 s",
+     "subs": "72",
+     "notes": "72 × 300 s. 6.0 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "11.25 h (135 × 300 s)",
+   "total_integration_hours": 11.25,
+   "eaf_focus": "N1 31149; N2 31068",
+   "result_caption": "The Dark Shark – 134 - 300 Second Exposures – 11.25 hours",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "dark-shark",
+     "index": 39,
+     "title": "The Dark Shark",
+     "match": "target",
+     "matched_via": "Gallery image dark-shark is the 2024 frame. This log is 5–6 Oct 2026. RAW_E lists 100526_TheDarkShark.odt.",
+     "site_integration": "16.33 h",
+     "site_date_of_record": "2024-09-09",
+     "site_log_field": "090924_Askar120_darkshark_volume1.odt; 091024_Askar120_darkshark_volume2.odt",
+     "also_related": [
+      "shark-trad (index 76, iteration)"
+     ]
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 1448974,
+   "pdf_pages": 5
   },
   {
    "log_id": "2026-10-13_ThePacMan_DarkStar",
@@ -1270,6 +1604,377 @@
    "integration_check": "CHECK: log 15.6 h (187 × 300 s; caption 15.5 h) vs site \"16 h\" with date of record 2024-10-08, so the site entry may be the 2024 image",
    "pdf_bytes": 842165,
    "pdf_pages": 4
+  },
+  {
+   "log_id": "2026-10-19_Dumbbell_Trifid_DarkStar",
+   "source_odt": "2026-10-19_Dumbbell_Trifid_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-10-19_Dumbbell_Trifid_DarkStar.pdf",
+   "header": {
+    "target": "The Dumbbell & The Northern Trifid",
+    "date": "10/19/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-18",
+     "2026-10-19"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M27; NGC 1579",
+    "object_type": "Planetary; Emission/reflection",
+    "distance": "1300 LY; 2400 LY",
+    "size": "1.44 LY; 8 LY across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0% (ERA5)",
+    "wind": "Calm",
+    "temperature": "60s dropping to the 30s",
+    "dew_frost": "Not a concern",
+    "seeing": "Good to excellent",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "65% sets early",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/18/2026",
+     "filter": "L-Extreme",
+     "exposure": "189 s",
+     "subs": "64",
+     "notes": "M27. 3.36 h."
+    },
+    {
+     "date": "10/18/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "54",
+     "notes": "NGC 1579. 4.5 h."
+    },
+    {
+     "date": "10/19/2026",
+     "filter": "L-Extreme",
+     "exposure": "180 s",
+     "subs": "32",
+     "notes": "M27. 1.6 h."
+    },
+    {
+     "date": "10/19/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "51",
+     "notes": "NGC 1579. 4.25 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "M27 4.96 h; NGC 1579 8.75 h",
+   "total_integration_hours": null,
+   "eaf_focus": "31119; 310787 (as written)",
+   "result_caption": "M27 – Dumbell – 64 @ 189 secs = 3.3 hours",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "dumbbell",
+     "index": 45,
+     "title": "The Dumbbell Nebula",
+     "match": "target",
+     "matched_via": "Gallery entry dumbbell (M27). No gallery entry for the Northern Trifid (NGC 1579). RAW_E lists 101826_Dumbell_Trifid.odt dated 2026-10-18.",
+     "site_integration": "3.22 h",
+     "site_date_of_record": "2023-09-05",
+     "site_log_field": "090523_dumbell_Heart.odt"
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 993207,
+   "pdf_pages": 6
+  },
+  {
+   "log_id": "2026-10-21_Dumbbell_California_DarkStar",
+   "source_odt": "2026-10-21_Dumbbell_California_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-10-21_Dumbbell_California_DarkStar.pdf",
+   "header": {
+    "target": "The Dumbbell & The California Nebula",
+    "date": "10/21/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-20",
+     "2026-10-21"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO",
+     "Celestron NexStar 6SE"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air",
+     "ASI678MC"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar",
+     "2x Barlow"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M27; NGC 1499",
+    "object_type": "Planetary; Emission",
+    "distance": "1300 LY; 1500 LY",
+    "size": "1.44 LY; 100 LY long"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "0% (ERA5)",
+    "wind": "Calm",
+    "temperature": "60s dropping to the 30s",
+    "dew_frost": "Not a concern",
+    "seeing": "Good to excellent",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "70% and a real bother",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/20/2026",
+     "filter": "L-Extreme",
+     "exposure": "180 s",
+     "subs": "50",
+     "notes": "M27. 2.5 h."
+    },
+    {
+     "date": "10/20/2026",
+     "filter": "None",
+     "exposure": "Not recorded",
+     "subs": "Not recorded",
+     "notes": "Moon & Saturn, NexStar 6SE + ASI678MC + Barlow. Not evaluated."
+    },
+    {
+     "date": "10/20/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "49",
+     "notes": "NGC 1499. 4.08 h."
+    },
+    {
+     "date": "10/21/2026",
+     "filter": "L-Extreme",
+     "exposure": "180 s",
+     "subs": "54",
+     "notes": "M27. 2.7 h."
+    },
+    {
+     "date": "10/21/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "57",
+     "notes": "NGC 1499. 4.75 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "M27 5.2 h; NGC 1499 8.83 h",
+   "total_integration_hours": null,
+   "eaf_focus": "30984 (with 0.8× reducer)",
+   "result_caption": "M27 – about 7 hours (no caption in original)",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "dumbbell",
+     "index": 45,
+     "title": "The Dumbbell Nebula",
+     "match": "target",
+     "matched_via": "Gallery entry dumbbell (M27). No gallery entry for the California Nebula (NGC 1499). RAW_E lists 102026_Dumbell_California.odt dated 2026-10-20.",
+     "site_integration": "3.22 h",
+     "site_date_of_record": "2023-09-05",
+     "site_log_field": "090523_dumbell_Heart.odt"
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 1664211,
+   "pdf_pages": 8
+  },
+  {
+   "log_id": "2026-10-26_TheQuestionMark_DarkStar",
+   "source_odt": "2026-10-26_TheQuestionMark_DarkStar.odt",
+   "source_odt_sha256": null,
+   "pdf": "assets/logs/pdf/2026-10-26_TheQuestionMark_DarkStar.pdf",
+   "header": {
+    "target": "The Question Mark Nebula",
+    "date": "10/26/2026",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2026-10-25",
+     "2026-10-26"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Extreme"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Dew": [],
+    "Other": [
+     "Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "NGC 7822",
+    "object_type": "Emission Nebula",
+    "distance": "2900 LY",
+    "size": null
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Crystal clear",
+    "cloud_cover": "N1 0–1%; N2 0–91% (ERA5)",
+    "wind": "Calm",
+    "temperature": "60s dropping to the 30s",
+    "dew_frost": "Not a concern",
+    "seeing": "Good to excellent",
+    "transparency": "Above average (forecast)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "FULL and a real bother",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/25/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "103",
+     "notes": "103 × 300 s. 8.58 h."
+    },
+    {
+     "date": "10/26/2026",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "98",
+     "notes": "98 × 300 s. 8.17 h."
+    }
+   ],
+   "capture_settings": {
+    "text": "Dither interval 2 distance 5",
+    "gain": null,
+    "offset": null,
+    "dither": "Dither interval 2 distance 5"
+   },
+   "total_integration": "16.75 h (201 × 300 s)",
+   "total_integration_hours": 16.75,
+   "eaf_focus": "30984 (with 0.8× reducer)",
+   "result_caption": "The Question Mark Nebula – 204 @300 Sec. Foraxx Dizzle Crop",
+   "journal": [],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "ngc7822-question",
+     "index": 73,
+     "title": "The Question Mark Nebula",
+     "match": "target",
+     "matched_via": "Gallery iteration ngc7822-question. No separate date on that entry.",
+     "site_integration": null,
+     "site_date_of_record": null,
+     "site_log_field": null
+    }
+   ],
+   "integration_check": null,
+   "pdf_bytes": 1110968,
+   "pdf_pages": 5
   },
   {
    "log_id": "2026-10-29_TheHeart_DarkStar",
