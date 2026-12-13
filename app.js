@@ -1972,9 +1972,13 @@ function indexImagingLogs(logs) {
     const seen = {};
     const entries = log && log.site_entries || [];
     for (const entry of entries) {
-      const ids = [entry && entry.id].concat(entry && entry.also_related || []);
-      for (const raw of ids) {
-        const id = relatedEntryId(raw);
+      const ids = [];
+      if (entry && entry.id) ids.push(String(entry.id));
+      for (const raw of entry && entry.also_related || []) {
+        const parsed = relatedEntryId(raw);
+        if (parsed) ids.push(parsed);
+      }
+      for (const id of ids) {
         if (!id || seen[id]) continue;
         seen[id] = true;
         if (!byId[id]) byId[id] = [];
