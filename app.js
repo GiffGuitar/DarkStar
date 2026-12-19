@@ -398,7 +398,7 @@ const RAW_I = [
   ["pleiades", "The Pleiades (the Sisters)", "M45, Melotte 22", "Open cluster", "Tau", "2025-12-16", "6.08 h", "Optolong L-Pro 2\u2033; ZWO UV IR CUT 2\u2033", "121625_TheSeven_Sisters.odt; 010726_TheSeven_Sisters.odt", "2025-12-16; 2026-01-07", "standard", 1, 26, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/qpx9sy"],
   ["double-cluster", "The Double Cluster", "NGC 869, NGC 884, C 14", "Open clusters", "Per", "2025-10-16", "8.1 h", "Optolong L-eXtreme 2\u2033; Optolong L-Pro 2\u2033", "101725_The Double Cluster.odt", "2025-10-17", "standard", 1, 27, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/zxb0hb"],
   ["m13", "The Hercules Cluster", "M13, NGC 6205", "Globular cluster", "Her", "2026-06-03", "9.45 h", "Optolong L-Pro 2\u2033", "060326_M13.odt", "2026-06-03", "standard", 1, 28, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/p559cv"],
-  ["m31-13h", "The Andromeda Galaxy (13 h)", "M31, NGC 224, M32, M110", "Spiral galaxy", "And", "2025-09-18", "13.37 h", "ZWO UV IR CUT 2\u2033", "091825_Andromeda.odt", "2025-09-18", "alternate", 1, 29, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/rzqo27"],
+  ["m31-13h", "The Andromeda Galaxy (13 h)", "M31, NGC 224, M32, M110", "Spiral galaxy", "And", "2025-09-18", "13.37 h", "ZWO UV IR CUT 2\u2033", "091825_Andromeda.odt", "2025-09-18", "iteration", 1, 29, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/rzqo27"],
   ["m33-29h", "The Triangulum Galaxy (29 h)", "M33, NGC 598", "Spiral galaxy", "Tri", "2024-10-21", "29.08 h", "ZWO UV IR CUT 2\u2033", "102124_Askar120_CometA3_night5_M33.odt; 102224_Askar120_CometA3_night6_M33_night2.odt; 102324_Askar120_CometA3_night6_M33_night3.odt; 102324_Askar120_CometA3_night7_M33_night3.odt; 102424_Askar120_CometA3_night8_M33_night4.odt", "2024-10-21; 2024-10-22; 2024-10-23; 2024-10-23; 2024-10-24", "standard", 1, 30, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI533MC Pro \xB7 ZWO AM5", "https://app.astrobin.com/i/ix81bk"],
   ["silver-needle", "The Silver Needle Galaxy", "NGC 4244, C 26", "Edge-on galaxy", "CVn", "2025-05-04", "3.75 h", "Optolong L-Pro 2\u2033", "050425_2Rigs_NGC4565_NGC4244.odt", "2025-05-04", "standard", 1, 31, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/7cbuzx"],
   ["whale-crowbar", "The Whale & the Crowbar", "NGC 4631, NGC 4656, NGC 4627", "Edge-on galaxies", "CVn", "2026-05-18", "2.58 h", "Optolong L-Pro 2\u2033", "051826_TheWhale.odt", "2026-05-18", "standard", 1, 32, "", "Askar 120 APO with 0.8\xD7 reducer \xB7 ZWO ASI2600MC AIR \xB7 ZWO AM5N", "https://app.astrobin.com/i/9byisn"],
@@ -471,6 +471,11 @@ const RAW_P = [
   ["012026_TheTadpoles_Night2.odt", "2026-01-20", "tadpoles", ""],
   ["011226_TheTadpoles.odt", "2026-01-12", "tadpoles", ""],
   ["010726_TheSeven_Sisters.odt", "2026-01-07", "pleiades", ""],
+  ["121625_TheSeven_Sisters.odt", "2025-12-16", "pleiades", ""],
+  ["2025-12-03_TheSoul_DarkStar", "2025-12-03", "soul", ""],
+  ["2025-11-17_M33Triangulum_DarkStar", "2025-11-17", "m33-29h", ""],
+  ["2025-10-24_CometLemmon_DarkStar", "2025-10-24", "comet-lemmon", ""],
+  ["2025-10-16_TheDoubleCluster_DarkStar", "2025-10-16", "double-cluster", ""],
 ];
 const RAW_MAP = [
   ["soul-foraxx,soul,soul-part", 72.42, 11.66],
@@ -1935,7 +1940,7 @@ function buildSolarLayer(Astronomy, now) {
   });
   return { when, bodies, paths: splitProjected(pathPts) };
 }
-const IMAGING_LOGS_VERSION = "8ff9fb167450";
+const IMAGING_LOGS_VERSION = "b4868509481e";
 let imagingLogsPromise = null;
 function fetchImagingLogsOnce() {
   const url = new URL("assets/logs/logs.json", import.meta.url);
@@ -1988,13 +1993,13 @@ function indexImagingLogs(logs) {
 function pdfUrl(log) {
   if (!log || !log.pdf) return "";
   try {
-    return new URL(log.pdf, import.meta.url).href;
+    const u = new URL(log.pdf, import.meta.url); u.searchParams.set("v", IMAGING_LOGS_VERSION); return u.href;
   } catch (e) {
     return String(log.pdf);
   }
 }
 function logPageSrc(log, n) {
-  return new URL("assets/logs/pages/" + log.log_id + "/page-" + n + ".webp", import.meta.url).href;
+  const u = new URL("assets/logs/pages/" + log.log_id + "/page-" + n + ".webp", import.meta.url); u.searchParams.set("v", IMAGING_LOGS_VERSION); return u.href;
 }
 function logSessionDate(log) {
   const header = log && log.header || {};
@@ -2798,7 +2803,7 @@ function App() {
       body = pageGrid(darkStarLogPage(found, go, cur.from));
     }
   } else if (cur.v === "logs") {
-    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" },  imagingLogs.status === "error" ? /* @__PURE__ */ React.createElement("p", { className: "dso-log-load-error" }, "The imaging log list could not be loaded. Reload the page to try again.") : null, /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "The imaging logs below document Dark Star sessions from 2026 to the present day, and updates will appear here."), logLedger(PRIMARY, go, imagingLogs)))));
+    body = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "dso-logs" }, /* @__PURE__ */ React.createElement("div", { className: "dso-logs-grid", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "18%" } }, "+60\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "36%" } }, "+30\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "54%" } }, "0\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "72%" } }, "\u221230\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: 12, top: "90%" } }, "\u221260\xB0"), /* @__PURE__ */ React.createElement("span", { style: { left: "8%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "28%", bottom: 10 } }, "8h"), /* @__PURE__ */ React.createElement("span", { style: { left: "48%", bottom: 10 } }, "16h"), /* @__PURE__ */ React.createElement("span", { style: { left: "68%", bottom: 10 } }, "0h"), /* @__PURE__ */ React.createElement("span", { style: { left: "88%", bottom: 10 } }, "8h")), /* @__PURE__ */ React.createElement("div", { className: "dso-logs-content" },  imagingLogs.status === "error" ? /* @__PURE__ */ React.createElement("p", { className: "dso-log-load-error" }, "The imaging log list could not be loaded. Reload the page to try again.") : null, /* @__PURE__ */ React.createElement(Section, { heading: "Logs for site images" }, /* @__PURE__ */ React.createElement(Text, null, "The imaging logs below document Dark Star sessions from 2025 to the present day, and updates will appear here."), logLedger(PRIMARY, go, imagingLogs)))));
   } else if (cur.v === "log" && log) {
     body = pageGrid(
       /* @__PURE__ */ React.createElement(Section, { heading: log.file }, /* @__PURE__ */ React.createElement(

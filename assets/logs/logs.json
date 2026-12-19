@@ -1,12 +1,481 @@
 {
  "schema": "darkstar-imaging-logs/1",
- "generated": "2026-12-07",
+ "generated": "2026-12-18",
  "source": "Dark Star logs converted from Giff's imaging logs; conversion/provenance notes omitted. Public conditions credit is in conditions_source.",
  "logs": [
   {
+   "log_id": "2025-10-16_TheDoubleCluster_DarkStar",
+   "source_odt": "2025-10-16_TheDoubleCluster_DarkStar.odt",
+   "source_odt_sha256": "a10c0b7a73fbe87be68fbf66c629a421a9888ad65fed78d54c7c3f94023496b6",
+   "pdf": "assets/logs/pdf/2025-10-16_TheDoubleCluster_DarkStar.pdf",
+   "header": {
+    "target": "The Double Cluster",
+    "date": "10/16/2025",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2025-10-16"
+    ]
+   },
+   "equipment": {},
+   "target_info": {
+    "catalog": "C14, NGC 869 & NGC 884",
+    "object_type": "Globular",
+    "distance": "7500 LY",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0% (ERA5)",
+    "wind": "Light",
+    "temperature": "70s dropping to the 40s. Dew is an issue!",
+    "dew_frost": "Dew is an issue",
+    "seeing": "Good",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/16/2025",
+     "filter": "L-Extreme",
+     "exposure": "120 s",
+     "subs": "60",
+     "notes": "Lights/120sec: 60 × 120 s, 20:19–22:32 ET 16 Oct (DATE-OBS UTC). 2.0 h."
+    },
+    {
+     "date": "10/16/2025",
+     "filter": "L-Pro",
+     "exposure": "60 s",
+     "subs": "366",
+     "notes": "Lights/60sec: 366 × 60 s, 22:47 ET 16 Oct to 06:23 ET 17 Oct. 6.1 h."
+    }
+   ],
+   "capture_settings": {
+    "EAF FOCUS": "31099 (with 0.8× reducer)"
+   },
+   "total_integration": "8.1 h (60 × 120 s + 366 × 60 s)",
+   "total_integration_hours": 8.1,
+   "eaf_focus": null,
+   "result_caption": "C14 The Double Cluster - 8 Hours Total",
+   "journal": [
+    "First night out in a while. Just back from a great visit in Seattle with Spencer, Liz and those amazing granddaughters! Decided to shoot C14 , The Double Cluster , because it will allow for an all night session of 8 hours or so. I also decided to shoot a few hours of Narrowband data to combine with the Broadband. That means 2 sets of flats. I shot the 1st set using the L-Pro and took 30 exposures, The 2nd set was with the L-Extreme and then I switched back to the L-pro for the 3rd set. SO I have 30 Flats for the narrowband data and 60 for the broadband stuff. I need to be sure to keep them gathered properly in WBPP of the calibration will be a mess!",
+    "I shot 2 hours of L-Extreme using 120 second exposures then I switched to the L-Pro and shot the rest of the night at 60 second exposures. I almost made a HUGE mistake. At around 2:30 AM I sat bolt upright in bed with one word on my mind...IRRIGATION!!!! I blew out of bed and ran to garage and turned the system off a few minutes before it would have started. I guess I was still tired from the trip and the time change but if I hadn't woken up many many thousands of dollars of equipment would have been ruined. A stupid, avoidable mistake. I am putting the word, IRRIGATION, on some painter's tape and sticking it to my tripod leg. It will never happen again."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": [],
+   "pdf_bytes": 1103963,
+   "pdf_pages": 3,
+   "site_entries": [
+    {
+     "id": "double-cluster",
+     "index": 27,
+     "title": "The Double Cluster",
+     "match": "target",
+     "matched_via": "Gallery entry double-cluster (date of record 2025-10-16)",
+     "site_integration": "8.1 h",
+     "site_date_of_record": "2025-10-16",
+     "site_log_field": "101725_The Double Cluster.odt"
+    }
+   ],
+   "integration_check": "2025-10-16 Dark Star session log for The Double Cluster"
+  },
+  {
+   "log_id": "2025-10-24_CometLemmon_DarkStar",
+   "source_odt": "2025-10-24_CometLemmon_DarkStar.odt",
+   "source_odt_sha256": "dcd94aa6d19cde4905491a121b5dffb35399475d3c0cb017603eb835ef5b5377",
+   "pdf": "assets/logs/pdf/2025-10-24_CometLemmon_DarkStar.pdf",
+   "header": {
+    "target": "Comet C/2025 R6 (Lemmon)",
+    "date": "10/24/2025",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2025-10-24"
+    ]
+   },
+   "equipment": {},
+   "target_info": {
+    "catalog": "C/2025 R6",
+    "object_type": "Comet",
+    "distance": "Not recorded",
+    "size": "Not recorded"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–15% N1; 0–84% N2 (ERA5)",
+    "wind": "Breezy",
+    "temperature": "70s dropping to the 40s",
+    "dew_frost": "Not a concern",
+    "seeing": "Fair to good",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/23/2025",
+     "filter": "L-Pro",
+     "exposure": "30 s",
+     "subs": "14",
+     "notes": "Night 1/Lights: 14 × 30 s, 19:38–19:49 ET 23 Oct (DATE-OBS UTC). 0.12 h. Dithering turned off."
+    },
+    {
+     "date": "10/24/2025",
+     "filter": "L-Pro",
+     "exposure": "30 s",
+     "subs": "100",
+     "notes": "Night 2/Lights: 100 × 30 s, 19:34–20:35 ET 24 Oct. 0.83 h. Sidereal tracking, no guiding."
+    }
+   ],
+   "capture_settings": {
+    "EAF FOCUS": "Not recorded"
+   },
+   "total_integration": "0.95 h (114 × 30 s)",
+   "total_integration_hours": 0.95,
+   "eaf_focus": null,
+   "result_caption": "Comet C/2025 R6 (Lemmon) – Night 1",
+   "journal": [
+    "Taking a shot at a Comet tonight. C/2025 R6 (LEMMON) is in the western sky right at dark and is available for about 1 hour. The problem is I had move the entire rig way down the yard to avoid a tree. I scouted it last night to be sure it is worth it and the answer was yes. I am all set up and have 2 sets of Sky Flats taken. I will need to get aligned ASAP and on target as I don't have a great deal of time.",
+    "Ended up with around 20 to 25 30 second exposures. The subs looked good on screen BUT tomorrow if it is still good weather I am going to rotate the camera so the comet is traveling across the entire frame.",
+    "The big Oak tree comes down tomorrow so I can set up further down the yard without fear of a dead branch falling into my rig.",
+    "Well Night 1 was sort of successful. I ended up with only 14 30 second exposures when I should have had 30 or more. Part of the problem was dithering. I needed to turn off dithering because the comet is moving against the stars unlike a DSO. That and the settling time when guiding low on the horizon is enough to crash the run. Anyway lesson learned...Comets are different. Also I need to rotate the camera so the comet is traversing the frame not going vertically. Here is night 1.",
+    "NIGHT TWO 10/23/25",
+    "Didn't make the same mistakes, I moved down the yard and didn't even bother with guiding just the Mount's Sidereal tracking. I am at 70 + 30 second exposures and last night I only got 14 usable subs. I also rotated the camera and shot new flats. It is now 8:30 PM and I am going to breakdown very soon. I am excited about this data!",
+    "Made to 100 however the lower to the horizon the more aircraft crossed my line of sight. I am certain to loose a fair number of subs. Still having 35 or 40 minutes of data to work with is better than 7 right? We'll see it was a lot of work to move everything down the yard and then babysit it (it is cold for the 1st time this year) then haul it all back in. I really am excited about the results but tomorrow I have wood to split."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": [],
+   "pdf_bytes": 564939,
+   "pdf_pages": 4,
+   "site_entries": [
+    {
+     "id": "comet-lemmon",
+     "index": 11,
+     "title": "Comet C/2025 R6 (Lemmon)",
+     "match": "target",
+     "matched_via": "Gallery entry comet-lemmon (date of record 2025-10-24)",
+     "site_integration": "0.83 h",
+     "site_date_of_record": "2025-10-24",
+     "site_log_field": null
+    }
+   ],
+   "integration_check": "2025-10-24 Dark Star session log for Comet C/2025 R6 (Lemmon)"
+  },
+  {
+   "log_id": "2025-11-17_M33Triangulum_DarkStar",
+   "source_odt": "2025-11-17_M33Triangulum_DarkStar.odt",
+   "source_odt_sha256": "70423809836e06e99417252775f487394e26fba8c106a52ef72abb162536429a",
+   "pdf": "assets/logs/pdf/2025-11-17_M33Triangulum_DarkStar.pdf",
+   "header": {
+    "target": "The Triangulum Galaxy",
+    "date": "11/17/2025",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2025-11-17"
+    ]
+   },
+   "equipment": {
+    "Telescopes": [
+     "Askar 120 APO"
+    ],
+    "Mount / Control": [
+     "ZWO AM5N"
+    ],
+    "Focus": [
+     "ZWO EAF"
+    ],
+    "Cameras": [
+     "ASI2600MC Air"
+    ],
+    "Guiding": [
+     "ASI220MM Mini"
+    ],
+    "Filters": [
+     "Optolong L-Pro"
+    ],
+    "Accessories": [
+     "0.8x reducer - Askar"
+    ],
+    "Other": [
+     "Other: Celestron AVX tripod"
+    ]
+   },
+   "target_info": {
+    "catalog": "M33",
+    "object_type": "Spiral Galaxy",
+    "distance": "2.7 Million Light Years",
+    "size": "35,000 LY Across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–82% (ERA5)",
+    "wind": "Breezy",
+    "temperature": "60s dropping to the 30s",
+    "dew_frost": "Not a concern",
+    "seeing": "Fair to good",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "No Moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "11/17/2025",
+     "filter": "L-Pro",
+     "exposure": "180 s",
+     "subs": "144",
+     "notes": "G:/Astro/2025/Astro25_2/M33_Triangulum/Lights: 144 × 180 s, 18:48 ET 17 Nov to 02:48 ET 18 Nov (DATE-OBS UTC). 7.2 h."
+    }
+   ],
+   "capture_settings": {
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "31049 (with 0.8× reducer)"
+   },
+   "total_integration": "7.2 h (144 × 180 s)",
+   "total_integration_hours": 7.2,
+   "eaf_focus": null,
+   "result_caption": "The Triangulum Galaxy M33 · 144 Exposures of 180 Seconds",
+   "journal": [
+    "Been a while and last time out was just short Comet Lemmon sessions. Tonight feels great to be back imaging. I am shooting M33, The Triangulum Galaxy. I haven't shot it yet with the ASI2600 so it should be interesting to compare with the 29 hours integration I have with the ASI533MC Pro.",
+    "Set up and Flats were normal and I am on target and shooting what I hope will be 8 hours of 180 second exposures (160 for those keeping score). I tried several test exposures and found that 300 seconds was too much.",
+    "It is now a little after 11:00 and the Meridian Flip has come and gone with no issues. The rig has taken 73 of the 160 so another 4.5 hours to go. I am going to check my gear and the conditions one last time and then hit the rack. I am looking forward to having data to work with tomorrow."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": [],
+   "pdf_bytes": 691697,
+   "pdf_pages": 3,
+   "site_entries": [
+    {
+     "id": "m33-29h",
+     "index": 30,
+     "title": "The Triangulum Galaxy (29 h)",
+     "match": "target",
+     "matched_via": "Gallery entry m33-29h (The Triangulum Galaxy)",
+     "site_integration": "29.08 h",
+     "site_date_of_record": "2024-10-21",
+     "site_log_field": "102124_Askar120_CometA3_night5_M33.odt"
+    }
+   ],
+   "integration_check": "2025-11-17 Dark Star session log for M33 Triangulum"
+  },
+  {
+   "log_id": "2025-12-03_TheSoul_DarkStar",
+   "source_odt": "2025-12-03_TheSoul_DarkStar.odt",
+   "source_odt_sha256": "96d7664f040628f21c34e22ec5732e8870189a18bee1a057c07a63bd009e4294",
+   "pdf": "assets/logs/pdf/2025-12-03_TheSoul_DarkStar.pdf",
+   "header": {
+    "target": "The Soul Nebula & the Full Moon",
+    "date": "12/03/2025",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2025-12-03"
+    ]
+   },
+   "equipment": {},
+   "target_info": {
+    "catalog": "IC 1848",
+    "object_type": "Emission Nebula",
+    "distance": "7000 LY",
+    "size": "100 LY Across"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "0–98% (ERA5, 12/03)",
+    "wind": "Light",
+    "temperature": "40s dropping to the 20s. Frost is a concern.",
+    "dew_frost": "Frost is a concern",
+    "seeing": "Fair",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Full moon",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "10/20/2025",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "80",
+     "notes": "The Soul/Lights: 80 × 300 s (numbered to 0096), 20:42 ET 20 Oct to 05:40 ET 21 Oct (DATE-OBS UTC). 6.67 h."
+    },
+    {
+     "date": "10/22/2025",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "90",
+     "notes": "Night 2/Lights: 90 × 300 s (numbered to 0100), 19:59 ET 22 Oct to 05:15 ET 23 Oct. 7.5 h. Conditions not recorded (2 days after Night 1); journal: clear but a bit windy."
+    },
+    {
+     "date": "12/03/2025",
+     "filter": "L-Extreme",
+     "exposure": "300 s",
+     "subs": "30",
+     "notes": "From 120325_The Soul 2 journal (“30 five minute exposures”); no 12/03 Soul lights on G:. 2.5 h. Full moon, clouds."
+    }
+   ],
+   "capture_settings": {
+    "EAF FOCUS": "N1 31109; N2 31105; 12/03 30894"
+   },
+   "total_integration": "16.67 h (200 × 300 s)",
+   "total_integration_hours": 16.67,
+   "eaf_focus": null,
+   "result_caption": "The Soul Nebula (IC 1848) – Soul1",
+   "journal": [
+    "After the near disaster of the other night I am back and running. I am shooting The Soul Nebula for the first time with the ASI2600 . I had hoped to shoot the Comet C2025 R6 9Lemmon) but the big Beech Tree is in the way and moving the who;e rig down far enough in the yard would be dicey. Not ruling it out a few night from now.",
+    "Got flats done as usual and once on target Guiding was awful. I decided I needed to re-calibrate so I did that and calibrated on M15. It seemed happy so back to The Soul and hopefully get going for an all night smooth session. I will shoot either 180 or 300 seconds depend on my test shot. I am thinking that 300 will be the answer. And I hope to get 8 hours at least and hopefully a bit more. After screwing around with stuff I am finally on target, rotated to an excellent Orientation for the target and starting exposure one of 96 300 second subs.",
+    "10/22/25 NIGHT 2",
+    "Had a very strange Guiding issue that began around frame 34 and persisted to frame 58 or 60. Every other exposure the guiding would go haywire long enough and hard enough to ruin the exposure. I lost an hour. I think it is a hold over issue from the calibration issue earlier. I ended up with 80 good exposures. The following night was cloudy and tonight it is clear but a bit windy. So far so good. Got set up shot 2 sets of Sky Flats and then waited for dark. Alignment was smooth and I slewed home then to M15 and started guiding to force a new calibration. Then I went to IC 1848 from exposure number 5 from last night. Did an auto focus and started a run of hopefully 100 300 second subs.",
+    "— From 120325_The Soul 2.odt (12/03/25) —",
+    "After a very long time I have one very cold night with a very full moon to shoot. It has been so long and there's bad weather coming (snow) so if for no other reason than to practice my skills I set up. Because of the Moon I am shooting a Narrowband target and the only one that I could get on early and stay on is IC 1848 The Soul. I have a good base image I shot not too long ago of about 6.5 hours. I hope to double that at least but Just before bed I am going to check that the Moon isn't over powering everything and that a frost isn't likely. It just isn't worth losing a good sleep over my equipment being out unless the data I am gathering is high quality.",
+    "Set up and 2 sets of flats was done as usual and Polar Alignment was smooth. I slewed to the target and started to guide but the ASIAIR wasn't happy with the altitude, I told it to “ignore” and it calibrated just fine and guiding has been solid under a RMS of 1.",
+    "Ah the best laid plans...not only is the Moon so bright and so directly overhead that when the shadow of the house moved off the telescope it was over. The insult to injury is that there also clouds rolling in that were only supposed to be a slight risk. Being a stalwart kind of guy I slewed to the Home postion after 30 five minute exposures and then slewed to the Moon and fooled around with a variety of gains and exposures and videos to see what I could get . The Seeing was awful and the clouds rolling by didn't help but I did some experiments (keeping in mind I have the L-Extreme filter in) then broke the rig down and brought everything inside so I will sleep well. I know I am not missing out on a great night either way, full moon directly overhead, clouds rolling by and in the 20s is not my idea of a worthwhile night.",
+    "It will be fun to see the results but I am not expecting much.",
+    "The night was a bust except for the Moon shot and particularly the single exposure image below."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": [],
+   "pdf_bytes": 814644,
+   "pdf_pages": 5,
+   "site_entries": [
+    {
+     "id": "soul",
+     "index": 0,
+     "title": "The Soul Nebula",
+     "match": "target",
+     "matched_via": "Gallery entry soul (The Soul Nebula) and soul-foraxx",
+     "site_integration": "17 h total (per log caption)",
+     "site_date_of_record": "2026-11-18",
+     "site_log_field": "111826_TheSoul.odt",
+     "also_related": [
+      "soul-foraxx (index 21, featured-default)",
+      "soul-part (index 20, alternate)"
+     ]
+    }
+   ],
+   "integration_check": "2025-12-03 Dark Star session log for The Soul Nebula & the Full Moon"
+  },
+  {
+   "log_id": "2025-12-16_TheSevenSisters_DarkStar",
+   "source_odt": "2025-12-16_TheSevenSisters_DarkStar.odt",
+   "source_odt_sha256": "1ce1fd917696427eb5c904f46f97c3db4380043935f96fd3d83d0bc7fa68d908",
+   "pdf": "assets/logs/pdf/2025-12-16_TheSevenSisters_DarkStar.pdf",
+   "header": {
+    "target": "The Seven Sisters",
+    "date": "12/16/2025",
+    "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
+    "observer": "Giff",
+    "dates_iso": [
+     "2025-12-16"
+    ]
+   },
+   "equipment": {},
+   "target_info": {
+    "catalog": "M45",
+    "object_type": "Open Star Cluster",
+    "distance": "445 LY",
+    "size": "17 Ly"
+   },
+   "conditions": {
+    "scope": null,
+    "forecast_source": "Not recorded",
+    "sky_clarity": "Clear",
+    "cloud_cover": "5–100% (ERA5)",
+    "wind": "Light",
+    "temperature": "40s dropping to the 30s. Frost is a concern.",
+    "dew_frost": "Frost is a concern",
+    "seeing": "Fair",
+    "transparency": "Good (default)",
+    "astronomical_twilight": "Not recorded",
+    "camera_cooling": "0°C",
+    "moon_phase_illumination": "Not an issue",
+    "moon_altitude": "Not recorded",
+    "moonrise": "Not recorded",
+    "moonset": "Not recorded"
+   },
+   "session_rows": [
+    {
+     "date": "12/16/2025",
+     "filter": "L-Pro",
+     "exposure": "180 s",
+     "subs": "21",
+     "notes": "M33 (before M45 cleared the trees). 121625_data/Lights: 21 × 180 s M33 plus 4 Light_FOV files, to 19:55 ET. 1.05 h."
+    },
+    {
+     "date": "12/16/2025",
+     "filter": "L-Pro",
+     "exposure": "30 s",
+     "subs": "193",
+     "notes": "M45. Night 1/Lights: 193 × 30 s, 20:12–22:43 ET 16 Dec (DATE-OBS UTC). 1.61 h. Journal: torn down after 190 subs when clouds rolled in."
+    }
+   ],
+   "capture_settings": {
+    "EAF FOCUS": "31034"
+   },
+   "total_integration": "M45 1.61 h (193 × 30 s); M33 1.05 h (21 × 180 s)",
+   "total_integration_hours": null,
+   "eaf_focus": null,
+   "result_caption": "The Seven Sisters (M45) – 12/16/25",
+   "journal": [
+    "Once again it has been several weeks since I was last able to shoot. Tonight, although it's cold, is going to be the only night for a another week I think so I am going to collect data.",
+    "My main target, M45, doesn't clear the trees until 8 30 or so. Until then I am shooting M33 to add another few hours. Then when The Pleiades clears I will shoot it for around 6 or 7 hours hopefully.",
+    "Set up was normal and I shot two sets of flats with the L-Pro and then one set with the L-Extreme just in case I want to catch a narrow-band target later, you never know.",
+    "Initially when I got on M33 and began Guiding it went haywire. Very difficult time recovering from Dithers in fact it couldn't. I quit sent the mount home and started the process over with Auto- restore Calibration Off and the seemed to straighten it out even though it didn't re-calibrate. Go figure?",
+    "Now I am 20 shots into a run of 30 until M45 is available and the data looks very, very good and guiding is excellent.",
+    "On M45 a few minutes after 8, trying for 800 30 second subs or about 7.5 hours. We'll see.",
+    "Well clouds rolled in unexpectedly and I tore down after only 190 subs. Still the result was not bad."
+   ],
+   "conditions_source": null,
+   "site_session_differs": false,
+   "public_notes": [],
+   "pdf_bytes": 701920,
+   "pdf_pages": 3,
+   "site_entries": [
+    {
+     "id": "pleiades",
+     "index": 26,
+     "title": "The Pleiades (the Sisters)",
+     "match": "filename",
+     "matched_via": "RAW_I.log lists 121625_TheSeven_Sisters.odt",
+     "site_integration": "6.08 h",
+     "site_date_of_record": "2025-12-16",
+     "site_log_field": "121625_TheSeven_Sisters.odt; 010726_TheSeven_Sisters.odt"
+    }
+   ],
+   "integration_check": "2025-12-16 Dark Star session log for The Seven Sisters (M45)"
+  },
+  {
    "log_id": "2026-01-07_TheSevenSisters_DarkStar",
    "source_odt": "2026-01-07_TheSevenSisters_DarkStar.odt",
-   "source_odt_sha256": "c7c775e4239ffc69b635b97b9a60dd07652613536d752f96976d30af3fc379a1",
+   "source_odt_sha256": "c37d3bf3749b47f0c197bd2c820bcda5a3f74745e969aa28de66cfacdb01c1ad",
    "pdf": "assets/logs/pdf/2026-01-07_TheSevenSisters_DarkStar.pdf",
    "header": {
     "target": "The Seven Sisters",
@@ -40,7 +509,7 @@
      "0.8x reducer - Askar"
     ],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -76,14 +545,12 @@
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 5 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 5 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 5 distance 5",
+    "EAF FOCUS": "31034"
    },
    "total_integration": "Not recorded (see notes)",
    "total_integration_hours": null,
-   "eaf_focus": "31034",
+   "eaf_focus": null,
    "result_caption": "The Seven Sisters – M45",
    "journal": [
     "Well it is the first clear night of 2026. The Seeing is poor but the transparency is very good. I have decided to add more time to M45. The results for only 90 minutes were good. I am hoping to add 4 or 5 hours then, if I stay up late enough I will slew to M42 and start. We'll see.",
@@ -93,6 +560,8 @@
    "conditions_source": "Some conditions from Open-Meteo historical weather (ERA5) for Becky's Creek, 01/07/2026",
    "site_session_differs": false,
    "public_notes": false,
+   "pdf_bytes": 749898,
+   "pdf_pages": 3,
    "site_entries": [
     {
      "id": "pleiades",
@@ -105,9 +574,7 @@
      "site_log_field": "121625_TheSeven_Sisters.odt; 010726_TheSeven_Sisters.odt"
     }
    ],
-   "integration_check": "cannot compare: log total is \"Not recorded\"; site says 6.08 h (entry also covers 121625_TheSeven_Sisters.odt)",
-   "pdf_bytes": 356030,
-   "pdf_pages": 3
+   "integration_check": "cannot compare: log total is \"Not recorded\"; site says 6.08 h (entry also covers 121625_TheSeven_Sisters.odt)"
   },
   {
    "log_id": "2026-01-20_TheTadpoles_DarkStar",
@@ -1048,7 +1515,7 @@
   {
    "log_id": "2026-08-25_TheEagle_DarkStar",
    "source_odt": "2026-08-25_TheEagle_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "b43b2fe3483fb9bfa3161c09d9ed706b96e4f46b0a59547e869fc6c4f4cc133f",
    "pdf": "assets/logs/pdf/2026-08-25_TheEagle_DarkStar.pdf",
    "header": {
     "target": "The Eagle Nebula",
@@ -1056,7 +1523,6 @@
     "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
     "observer": "Giff",
     "dates_iso": [
-     "2026-08-23",
      "2026-08-25"
     ]
    },
@@ -1082,9 +1548,8 @@
     "Accessories": [
      "0.8x reducer - Askar"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -1116,30 +1581,40 @@
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "21",
-     "notes": "M16. Night 1, 21 × 300 s. 1.75 h."
+     "notes": "M16. G:/Astro/2026/M16_TheEagle/Night 1/Lights: 21 × 300 s, 22:17 ET 23 Aug to 00:24 ET 24 Aug (DATE-OBS UTC). 1.75 h."
     },
     {
      "date": "08/25/2026",
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "21",
-     "notes": "M16. Night 2, 21 × 300 s. 1.75 h."
+     "notes": "M16. .../Night 2/Lights: 22 files, 1 is a copy of a Night 1 sub; 21 × 300 s ending 00:23 ET 26 Aug. 1.75 h."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "311816 (as written)"
    },
    "total_integration": "3.5 h (42 × 300 s)",
    "total_integration_hours": 3.5,
-   "eaf_focus": "311816 (as written)",
+   "eaf_focus": null,
    "result_caption": "The Eagle Nebula – 3.5 Hours",
-   "journal": [],
+   "journal": [
+    "Another almost month long stretch with poor weather. Tonight and tomorrow night I will hopefully get time on M16, The Eagle Nebula. It was never possible before because of a huge Oak tree that has been removed. It may still be blocked and it sets early and never rises very high but I have always want to shoot this mainly because it holds the Pillars of Creation on Hubble fame.",
+    "I am trying to use the planning mode in the ASI Air. I will shoot M16 until around 2 AM then move to the Pelican Nebula and shoot until dawn, I am going for 55 five minute exposure on M16 and 50 five minute exposures on the Pelican. Fingers crossed.",
+    "Change of plan, a Maple tree that has grown a lot since I did my Stellarium horizon image is blocking M16. I am going to shoot the Western Veil to add time to that project and in an hour I will see it M16 is available.",
+    "Back to the plan. After shooting 15 180 second exposures to the Western Veil I checked to see if M16 was out from behind the tree and YES! As I write I am shooting what I hope to be a solid 3 plus hours before it gets too low. Then if I have done everything correctly it should slew to The Pelican and shoot until astronomical dawn, then Go Home and wait. That's the plan but what I really care about it getting time on M16.",
+    "Damn, only 4 exposures in an some random clouds are drifting by. I hope I don't loose too many exposures. I am still up babysitting this project. The clouds have lessened but the Guiding is not a good as it was so I think there are still some wispy bits around. My real problem is the Plan I put in place is going to try and shoot 55 5 minute exposures, I am 23 in now and it is 12:20. I am sure I don't have 2 more hours of M16 available. I would like to edit the Plan and cut back the number from 55 to 40 . I paused the run at 23 exposures and reset to shoot 14 more then hopefully it will switch to IC 5070 (The Pelican). I need to go to bed so I am putting my trust in the system and hope everything is okay in the morning",
+    "Change of Plan Again....I went out to look at the cloud situation and the horizon relative to The Eagle and decided to change and go to The Pelican right away. The clouds were thicker by M16 and it was getting too low to be worthwhile. I hope to shoot it again tomorrow night but now I am onto The Pelican. Running an auto focus and then 300 second exposures until Dawn.",
+    "08/25/26 - The Eagle Night 2",
+    "After a poor night in between I have another chance tonight to add data to M16. The Moon is still not great but the results with a little under 2 hours is very encouraging. Also the 50 subs I shot in The Pelican turned out okay as well. So tonight I am going to try and run the Plan again. I will shoot 30 5 minute exposures on M16 then if goes as it should the scope will slew to IC 5070, The Pelican and shoot 50 5 minute exposures. That's if all goes to plan....",
+    "Well I am ready to go but M16 isn't yet. Still needs to clear some trees so I am going to shoot a few exposures of the Pelican while I wait. I am doing this in AutoRun and not in Plan mode. I will switch to Plan mode when I get on M16.Okay up and running on M16 in Plan mode. Hoping for 30 on M16 and 50 on IC 5070."
+   ],
    "conditions_source": null,
    "site_session_differs": false,
    "public_notes": false,
+   "pdf_bytes": 1631494,
+   "pdf_pages": 6,
    "site_entries": [
     {
      "id": "eagle",
@@ -1155,14 +1630,12 @@
      ]
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 1640740,
-   "pdf_pages": 7
+   "integration_check": null
   },
   {
    "log_id": "2026-09-08_TheWizard_DarkStar",
    "source_odt": "2026-09-08_TheWizard_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "588bc12166924e64735090790105fac4ef89516dfb92184cf21ce00af3c596a4",
    "pdf": "assets/logs/pdf/2026-09-08_TheWizard_DarkStar.pdf",
    "header": {
     "target": "The Wizard Nebula",
@@ -1195,9 +1668,8 @@
     "Accessories": [
      "0.8x reducer - Askar"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -1229,23 +1701,26 @@
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "91",
-     "notes": "91 × 300 s. 7.58 h."
+     "notes": "G:/Astro/2026/The Wizard/Lights: 91 × 300 s, 21:06 ET 8 Sep to 05:44 ET 9 Sep (DATE-OBS UTC). 7.58 h."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "31169 (with 0.8× reducer)"
    },
    "total_integration": "7.58 h (91 × 300 s)",
    "total_integration_hours": 7.58,
-   "eaf_focus": "31169 (with 0.8× reducer)",
+   "eaf_focus": null,
    "result_caption": "The Wizard – NGC 7380 · 7.5 Hours",
-   "journal": [],
+   "journal": [
+    "I was hopeful based on the forecast from Stratospheric and The SML site. I set up and it was cloudy, I went to shoot Flats and it was cloudy and now I barely got aligned and focused. Now I am on target and getting the guiding going. Guding settled in at <1.00 Tot RMS. So far so good. If this keeps up and I can get the entire night I will be very happy. I am going to try a 180 second exposure to see if that will be enough. I don't think so but we'll see. !80 seconds is not enough. It will be 96 5 minute exposures tonight for hopefully 8 hours on target.",
+    "Autorun has started but even at 300 seconds the target looks pretty dim. I'm hoping as it get darker it will improve."
+   ],
    "conditions_source": null,
    "site_session_differs": false,
    "public_notes": false,
+   "pdf_bytes": 742793,
+   "pdf_pages": 3,
    "site_entries": [
     {
      "id": "wizard",
@@ -1261,9 +1736,7 @@
      ]
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 750532,
-   "pdf_pages": 4
+   "integration_check": null
   },
   {
    "log_id": "2026-09-16_StephansQuintet_DarkStar",
@@ -1383,7 +1856,7 @@
   {
    "log_id": "2026-10-06_TheDarkShark_DarkStar",
    "source_odt": "2026-10-06_TheDarkShark_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "c9e739a64da35e073ae5f407d940f9fec89f2aca9cc36c1ec314517ebcb5755c",
    "pdf": "assets/logs/pdf/2026-10-06_TheDarkShark_DarkStar.pdf",
    "header": {
     "target": "The Dark Shark",
@@ -1391,7 +1864,6 @@
     "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
     "observer": "Giff",
     "dates_iso": [
-     "2026-10-05",
      "2026-10-06"
     ]
    },
@@ -1417,9 +1889,8 @@
     "Accessories": [
      "0.8x reducer - Askar"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -1451,30 +1922,36 @@
      "filter": "L-Pro",
      "exposure": "300 s",
      "subs": "63",
-     "notes": "63 × 300 s. 5.25 h."
+     "notes": "G:/Astro/2026/The Dark Shark Askar 120/Lights: 63 × 300 s, 21:24 ET 5 Oct to 04:59 ET 6 Oct (DATE-OBS UTC). 5.25 h."
     },
     {
      "date": "10/06/2026",
      "filter": "L-Pro",
      "exposure": "300 s",
      "subs": "72",
-     "notes": "72 × 300 s. 6.0 h."
+     "notes": ".../Night 2/Lights: 72 × 300 s, 20:15 ET 6 Oct to 03:33 ET 7 Oct. 6.0 h. FITS OBJECT reads NGC 7000."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "N1 31149; N2 31068"
    },
    "total_integration": "11.25 h (135 × 300 s)",
    "total_integration_hours": 11.25,
-   "eaf_focus": "N1 31149; N2 31068",
+   "eaf_focus": null,
    "result_caption": "The Dark Shark – 134 - 300 Second Exposures – 11.25 hours",
-   "journal": [],
+   "journal": [
+    "First time on LDN 1235 with the ASI2600 MC. At least I hope so. I am not sure about framing since it is so dark. Set up was normal, sky flats were shot and now I am shooting a 300 second exposure to see if I need to rotate the camera.",
+    "I am a little distracted as I am in an on line guitar lesson while I am trying to get on target. Not easy. Framing is a total crap shoot. I even did a 10 minute exposure to try and see how I had the shark framed but it didn't help. I had to make my best guess based on the stars and hope for the best. I am going for 100 5 minute exposures or a little over 8 hours. I am 7 exposures in and while the subs exhibit no evidence of the shark my guiding is tight, my focus is sharp and the brighter stars are just on the verge of blowing out. If I guessed right on the framing and the !!!! I had a panic attack 8 subs in when I realized, I hope, that I had the framing screwed up. I stopped the Auto-run made what I hope is a good adjustment and the reset to 90 exposures at 300 seconds each. I hope it was the right move. The first 4 exposures are in and I think I did the right thing. The morning will tell.",
+    "NIGHT 2",
+    "Same set up as last night going for more time. I am encouraged and disappointed at the same time. My framing move was correct, just not aggressive enough. I will be okay with cropping. I am slew to the target from one of last night's images so I should be perfect. I am shooting on test exposure at 300 seconds just to be sure. Then I will hopefully get 9 hours tonight.",
+    "Just a quick note, I am 6 exposures in and I have to comment on the transparency and thus the Guiding. I am running around 0.38 to 0.56 RMS which is outstanding. I did tighten the focus a bit tonight. Didn't need much. Coupled with no moon to deal with and this should be good data and a solid bump in integration come tomorrow. I am excited to see the results. I did loose a fair number of subs last night more than an hour. Not sure what the deal was but mostly after the flip. It will be interesting to see what happens tonight."
+   ],
    "conditions_source": null,
    "site_session_differs": true,
    "public_notes": false,
+   "pdf_bytes": 1440610,
+   "pdf_pages": 4,
    "site_entries": [
     {
      "id": "dark-shark",
@@ -1490,9 +1967,7 @@
      ]
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 1448974,
-   "pdf_pages": 5
+   "integration_check": null
   },
   {
    "log_id": "2026-10-13_ThePacMan_DarkStar",
@@ -1619,7 +2094,7 @@
   {
    "log_id": "2026-10-19_Dumbbell_Trifid_DarkStar",
    "source_odt": "2026-10-19_Dumbbell_Trifid_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "5027eab46f145d6c2280a018f5011201a2b3fe6af664cb3baeaea1a0408e4b02",
    "pdf": "assets/logs/pdf/2026-10-19_Dumbbell_Trifid_DarkStar.pdf",
    "header": {
     "target": "The Dumbbell & The Northern Trifid",
@@ -1627,7 +2102,6 @@
     "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
     "observer": "Giff",
     "dates_iso": [
-     "2026-10-18",
      "2026-10-19"
     ]
    },
@@ -1653,9 +2127,8 @@
     "Accessories": [
      "0.8x reducer - Askar"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -1687,44 +2160,54 @@
      "filter": "L-Extreme",
      "exposure": "189 s",
      "subs": "64",
-     "notes": "M27. 3.36 h."
+     "notes": "M27. Dumbell_Askar120/Night 1/Lights, 20:00 ET 18 Oct to 00:25 ET 19 Oct. 3.36 h."
     },
     {
      "date": "10/18/2026",
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "54",
-     "notes": "NGC 1579. 4.5 h."
+     "notes": "NGC 1579. Northern Trifid/Lights, 00:39–05:51 ET 19 Oct. 4.5 h. Caption says 57."
     },
     {
      "date": "10/19/2026",
      "filter": "L-Extreme",
      "exposure": "180 s",
      "subs": "32",
-     "notes": "M27. 1.6 h."
+     "notes": "M27. Dumbell_Askar120/Night 2/Lights, 19:48–23:39 ET 19 Oct. 1.6 h."
     },
     {
      "date": "10/19/2026",
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "51",
-     "notes": "NGC 1579. 4.25 h."
+     "notes": "NGC 1579. Northern Trifid/Night 2/Lights, 23:50 ET 19 Oct to 04:35 ET 20 Oct. 4.25 h."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "31119; 310787 (as written)"
    },
    "total_integration": "M27 4.96 h; NGC 1579 8.75 h",
    "total_integration_hours": null,
-   "eaf_focus": "31119; 310787 (as written)",
+   "eaf_focus": null,
    "result_caption": "M27 – Dumbell – 64 @ 189 secs = 3.3 hours",
-   "journal": [],
+   "journal": [
+    "The forecast looks really good for the next 4 or 5 nights. My plan is shoot M27 for the first 4 hours before it gets too low and then slew to NGC 1579, The Northern Trifid Nebula, and finish out the night. I built a Plan in the ASIAIR to do just that and tonight I wil stay up and watch the change around midnight. If all goes smoothly I can then run this same plan every night for 3 or 4 night and build a bunch of time on two very small targets.",
+    "I originally planed to shoot 5 minute subs but I got on M27 and shoot a test and decided to drop to 3 minutes on M27. I will let NGC1579 go at 5 minute subs for tonight and adjust tomorrow if needed.",
+    "If this works and I can get 12 to 16 hours on each over 4 night that will be awesome!",
+    "Set up was normal and shot two sets of Sky Flats as usual.",
+    "Night One – comments & results",
+    "First lesson learned is don't be too greedy. Zi went for too many subs on M27 and the result was I had to stop that part of the Plan and move the NGC1579 part forward, it was messy but it sort of worked. I have okay data on both targets and I know how to set up for tonight so it goes smoother,,,I hope. I also learned something important. I lost too many subs for trailing stars and so I fed the GrokBot the log and it diagnosed the issue as a cable snag and a light bulb went off. I was thinking that the cables move with the tube and head of the mount, which they do but having them too tight still creates just enough pull in the RA that subs are lost. Tonight will be a good test of my new strategy and of my new cable management. The other mistake was that on M27 when I change the exposures from 300 seconds to 180 seconds I accidentally typed in 189 so I had to shoot a set of Darks to match! I am an idiot sometimes. But at least I caught it before some weird result in processing that would never figure out. Here are the one night results.",
+    "10/19/26 – Night Two",
+    "With the changes I mentioned above I am hoping to be on target shortly before 8 PM if at all possible.",
+    "It's 7:45 and auto focus is running. I rerouted the power and USB cables so they can't be a drag but we'll see if I got it right. Tonight I hope to shoot 68 180 second exposures on M27 and the 65 5 minute exposures or until dawn on NGC 1579. The system is up and running and guiding looks good on this first frame, here's hoping that issue is solved. I think it might be. NOT! Total fail. Well only 20 some subs out of 68 are usable form M7. The rest are trash due to the mystery guiding issue. Strangely the subs for NGC 1579 were fine until early morning. New theory is that because M27 is close to the zenith at the start if I start guiding and thus calibrating there it is too high for the AIR . Tonight I will try getting guiding going on a more middle of the road target. Then slew to M27."
+   ],
    "conditions_source": null,
    "site_session_differs": true,
    "public_notes": false,
+   "pdf_bytes": 984546,
+   "pdf_pages": 5,
    "site_entries": [
     {
      "id": "dumbbell",
@@ -1737,14 +2220,12 @@
      "site_log_field": "090523_dumbell_Heart.odt"
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 993207,
-   "pdf_pages": 6
+   "integration_check": null
   },
   {
    "log_id": "2026-10-21_Dumbbell_California_DarkStar",
    "source_odt": "2026-10-21_Dumbbell_California_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "d38bff20a318537355b35cd43d81fddf93fc6b4812c35b5ccd9eca2c5dfe682d",
    "pdf": "assets/logs/pdf/2026-10-21_Dumbbell_California_DarkStar.pdf",
    "header": {
     "target": "The Dumbbell & The California Nebula",
@@ -1752,7 +2233,6 @@
     "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
     "observer": "Giff",
     "dates_iso": [
-     "2026-10-20",
      "2026-10-21"
     ]
    },
@@ -1781,9 +2261,8 @@
      "0.8x reducer - Askar",
      "2x Barlow"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
@@ -1815,7 +2294,7 @@
      "filter": "L-Extreme",
      "exposure": "180 s",
      "subs": "50",
-     "notes": "M27. 2.5 h."
+     "notes": "M27. Dumbell_Askar120/Night 3/Lights, 19:50–23:37 ET. 2.5 h."
     },
     {
      "date": "10/20/2026",
@@ -1829,37 +2308,46 @@
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "49",
-     "notes": "NGC 1499. 4.08 h."
+     "notes": "NGC 1499. California Nebula/Lights, 00:07–04:46 ET 21 Oct. 4.08 h."
     },
     {
      "date": "10/21/2026",
      "filter": "L-Extreme",
      "exposure": "180 s",
      "subs": "54",
-     "notes": "M27. 2.7 h."
+     "notes": "M27. Dumbell_Askar120/Night 4/Lights, 19:47–23:25 ET. 2.7 h."
     },
     {
      "date": "10/21/2026",
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "57",
-     "notes": "NGC 1499. 4.75 h."
+     "notes": "NGC 1499. California Nebula/Night 2/Lights, 23:38 ET 21 Oct to 04:59 ET 22 Oct. 4.75 h."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "30984 (with 0.8× reducer)"
    },
    "total_integration": "M27 5.2 h; NGC 1499 8.83 h",
    "total_integration_hours": null,
-   "eaf_focus": "30984 (with 0.8× reducer)",
-   "result_caption": "M27 – about 7 hours (no caption in original)",
-   "journal": [],
+   "eaf_focus": null,
+   "result_caption": "",
+   "journal": [
+    "After last night's debacle of loosing 60% of my subs to streaking stars and some guiding bugs I have decided to give the Dumbell one more go tonight to get what I can. My plan tonight is to Polar Align then start to calibrate and guide on a star nearer the meridian and not at the zenith. We'll see. After 68 exposures if it is behaving I intend to switch to The California Nebula NGC 1499. I need to be at the scope to do that because it will require a camera rotation to frame it correctly.",
+    "I am on target and shooting M27 so I hope all goes well tonight I would really like to crush the integration on The Dumbbell, it's coming along nicely at just under 5 hours.",
+    "I am also hoping to get a shot or two of Saturn and the Moon with the NextStar 6SE and the ASI678MC camera. Been a while but I am hopeful.",
+    "Just finished a session with the 6SE, shot the Moon and Saturn and it went okay. The Barlow is tough, hard to get it in the FOV but I finally got it together and did as well as the Seeing and manual focus will allow. We'll see how the data comes out tomorrow.",
+    "Now I am going to cut the M27 session at 62 exposures of a planned 68. Check that the guding seems stable so I am going to let it finish all 68 exposures. I know that some, probably a lot are bad because I saw it happening. But I also know I got some good data too. I will slew home the slew to NGC 1499 and have to rotate the camera for maximum framing of The California Nebula.",
+    "Okay I am on target on NGC 1499, The California Nebula. I am hoping to get 60 300 second exposures. It's late and I am tired but happy with getting more time on M27, getting some moon and Saturn stuff and starting a new target, The California Nebula. It is so nice to have good weather and there is more to come.",
+    "So a successful night. I am going to shoot M27 and NGC1499 again tonight even though guiding issues presist. I now think they are related to dithering. I have changed from 5 pixels to 2 pixels movement but still every 2 subs. I am on target (M27) and shooting. More info to come...time to lay guitar!",
+    "The fisrt 25 or 26 subs were fine but now the issue is back! Damn it! May have found the issue!!! I asked Grok to search the ZWO forums for this issue and one suggestion was that the Max Dec Duration is set too high. It has been at 2000 and this recommended 400 to 600. I think that setting may have changed in a recent update. Anyway I changed it from 2000 to 600 and it seems, so far, to be behaving better. I am hopeful. I still debate if I need to stay up and watch the transition to NGC 1499. I just double checked and the coordinates are correct so not much more I can do."
+   ],
    "conditions_source": null,
    "site_session_differs": true,
    "public_notes": false,
+   "pdf_bytes": 1654622,
+   "pdf_pages": 7,
    "site_entries": [
     {
      "id": "dumbbell",
@@ -1872,14 +2360,12 @@
      "site_log_field": "090523_dumbell_Heart.odt"
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 1664211,
-   "pdf_pages": 8
+   "integration_check": null
   },
   {
    "log_id": "2026-10-26_TheQuestionMark_DarkStar",
    "source_odt": "2026-10-26_TheQuestionMark_DarkStar.odt",
-   "source_odt_sha256": null,
+   "source_odt_sha256": "960776bffb1fd48880f60ec1977acbd1d0f5752fdefb45fd54e4b4d2347c195a",
    "pdf": "assets/logs/pdf/2026-10-26_TheQuestionMark_DarkStar.pdf",
    "header": {
     "target": "The Question Mark Nebula",
@@ -1887,7 +2373,6 @@
     "location": "Becky's Creek, Smith Mountain Lake, Moneta VA",
     "observer": "Giff",
     "dates_iso": [
-     "2026-10-25",
      "2026-10-26"
     ]
    },
@@ -1913,16 +2398,15 @@
     "Accessories": [
      "0.8x reducer - Askar"
     ],
-    "Dew": [],
     "Other": [
-     "Celestron AVX tripod"
+     "Other: Celestron AVX tripod"
     ]
    },
    "target_info": {
     "catalog": "NGC 7822",
     "object_type": "Emission Nebula",
     "distance": "2900 LY",
-    "size": null
+    "size": "Not recorded"
    },
    "conditions": {
     "scope": null,
@@ -1947,30 +2431,37 @@
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "103",
-     "notes": "103 × 300 s. 8.58 h."
+     "notes": "Night 1/Lights: 103 × 300 s, 19:59 ET 25 Oct to 05:13 ET 26 Oct (DATE-OBS UTC). 8.58 h."
     },
     {
      "date": "10/26/2026",
      "filter": "L-Extreme",
      "exposure": "300 s",
      "subs": "98",
-     "notes": "98 × 300 s. 8.17 h."
+     "notes": "Night 2/Lights: 98 × 300 s, 19:38 ET 26 Oct to 05:29 ET 27 Oct. 8.17 h. FITS OBJECT reads NGC 7000."
     }
    ],
    "capture_settings": {
-    "text": "Dither interval 2 distance 5",
-    "gain": null,
-    "offset": null,
-    "dither": "Dither interval 2 distance 5"
+    "CAPTURE SETTINGS": "Dither interval 2 distance 5",
+    "EAF FOCUS": "30984 (with 0.8× reducer)"
    },
    "total_integration": "16.75 h (201 × 300 s)",
    "total_integration_hours": 16.75,
-   "eaf_focus": "30984 (with 0.8× reducer)",
+   "eaf_focus": null,
    "result_caption": "The Question Mark Nebula – 204 @300 Sec. Foraxx Dizzle Crop",
-   "journal": [],
+   "journal": [
+    "I debated whether or not to set up and shoot tonight, The Seeing and Transparency are both forecast to be above average BUT of course there is also The Hunter's Moon. I asked Grok's opinion and it convinced me that with the L-Extreme I would block most of the Moon's influence. The Question Mark allows me to get on target early and stay on target all night. I am shoot 104 exposures of 5 minutes each for a total of 8.6 hours. I am tired so I just can't be chasing problems at midnight.",
+    "Shot my 60 Flats and got aligned and on target but it was too low to start guiding. I slewed to a much higher target, C20, and calibrated there and so far Guiding has been excellent.",
+    "The night turned out to be a success. Out of 104 exposures only 1 had to be culled. I stacked the remaining frames and the result is very good so now I want to add more time but the Seeing is forecast to be excellent and Saturn is in play so I have to decide.",
+    "10/26/26 – Night Two",
+    "I decided to collect more data on The Question Mark. The data from the first night was really great given the Moon. So while I can I will add time. Saturn will only get earlier and I really need to be on my game when working with the C8. Everything is pretty much the same tonight and I hope to get close to 9 hours of subs.",
+    "Guiding started off difficult. I slewed to C20 as I did last night but for some reason it didn't want to hold a star and I am certain the focus was part of the problem. I tightened it up and started over and it settled down nicely. I am now on target, after plate solving one of lasting night's images and shooting and the guiding is running around 0.34 to 0.68. Pretty good!"
+   ],
    "conditions_source": null,
    "site_session_differs": false,
    "public_notes": false,
+   "pdf_bytes": 1102328,
+   "pdf_pages": 4,
    "site_entries": [
     {
      "id": "ngc7822-question",
@@ -1983,9 +2474,7 @@
      "site_log_field": null
     }
    ],
-   "integration_check": null,
-   "pdf_bytes": 1110968,
-   "pdf_pages": 5
+   "integration_check": null
   },
   {
    "log_id": "2026-10-29_TheHeart_DarkStar",
@@ -2648,20 +3137,20 @@
     "Saturn was very good at least I hope so the seeing seemed good and although only the 6SE I did manage to shoot some really high frame rate stuff. We'll see tomorrow."
    ],
    "conditions_source": null,
-    "site_session_differs": true,
-    "public_notes": false,
-    "site_entries": [
-     {
-      "id": "m33-29h",
-      "index": 30,
-      "title": "The Triangulum Galaxy (29 h)",
-      "match": "target",
-      "matched_via": "Gallery entry m33-29h is the site's Triangulum image (date of record 2024-10-21, 29 h). This log is the 1 Dec 2026 session; the journal says the new subs are to be added to last year's data.",
-      "site_integration": "29.08 h",
-      "site_date_of_record": "2024-10-21",
-      "site_log_field": "102124_Askar120_CometA3_night5_M33.odt"
-     }
-    ],
+   "site_session_differs": true,
+   "public_notes": false,
+   "site_entries": [
+    {
+     "id": "m33-29h",
+     "index": 30,
+     "title": "The Triangulum Galaxy (29 h)",
+     "match": "target",
+     "matched_via": "Gallery entry m33-29h is the site's Triangulum image (date of record 2024-10-21, 29 h). This log is the 1 Dec 2026 session; the journal says the new subs are to be added to last year's data.",
+     "site_integration": "29.08 h",
+     "site_date_of_record": "2024-10-21",
+     "site_log_field": "102124_Askar120_CometA3_night5_M33.odt"
+    }
+   ],
    "integration_check": null,
    "pdf_bytes": 2706006,
    "pdf_pages": 5
